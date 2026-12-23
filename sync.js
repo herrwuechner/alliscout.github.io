@@ -170,7 +170,7 @@ const SYNC=(()=>{
     const pasteBox=(lab,act)=>`<details ${err?'open':''}><summary>Code als Text einf\u00fcgen (falls Kamera/Scan nicht klappt)</summary><textarea id="pin" placeholder="VB1:\u2026"></textarea><button data-p="${act}">${lab}</button></details>`;
     const codeBox=`<details><summary>Code als Text anzeigen / kopieren</summary><textarea id="codeTxt" readonly>${h(code)}</textarea><button data-p="copy">Code kopieren</button></details>`;
     if(step==='menu'||step==='connected'){
-      if(open_()){b=`<p><b>Verbunden</b> als ${role==='host'?'Host (Erfassung)':'Leseger\u00e4t'}.</p>${E}<div class="row"><button data-p="resync" class="on">\u21bb Neu synchronisieren</button><button data-p="leave" class="bad">Trennen</button></div><p class="inf">Display bleibt an (Wake Lock, soweit vom Ger\u00e4t unterst\u00fctzt). Bei Verbindungsabbruch: Trennen und neu koppeln, ohne Datenverlust.</p>`}
+      if(open_()){b=`<p><b>Verbunden</b> als ${role==='host'?'Host (Erfassung)':'Leseger\u00e4t'}.</p>${E}<div class="row"><button data-p="resync" class="on">Neu synchronisieren</button><button data-p="leave" class="bad">Trennen</button></div><p class="inf">Display bleibt an (Wake Lock, soweit vom Ger\u00e4t unterst\u00fctzt). Bei Verbindungsabbruch: Trennen und neu koppeln, ohne Datenverlust.</p>`}
       else{b=`<p>Beide Ger\u00e4te m\u00fcssen im selben WLAN oder im pers\u00f6nlichen Hotspot sein. Internet ist nicht n\u00f6tig. Es werden keine Server verwendet.</p>${E}<div class="row"><button data-p="host" class="on">\U0001F4F1 Dieses Ger\u00e4t erfasst (Host, iPad)</button><button data-p="client">\U0001F441 Dieses Ger\u00e4t liest aus (iPhone)</button></div>${VIEW?'<div class="row"><button data-p="leave" class="bad">Lesemodus verlassen, eigene Daten laden</button></div>':''}`}
     }else if(step==='hostOffer'){
       b=`${I}${E}<div id="qrbox"></div>${codeBox}<div class="row"><button data-p="toscan" class="on" ${code?'':'disabled'}>Weiter: Antwort scannen</button></div>${pasteBox('Antwort-Code \u00fcbernehmen','paste')}`;
@@ -185,7 +185,7 @@ const SYNC=(()=>{
     }else if(step==='clientAnswer'){
       b=`${I}${E}<div id="qrbox"></div>${codeBox}`;
     }
-    el.innerHTML=`<div class="pnl"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Geräte koppeln</h3><button data-p="close">\u2715 Schlie\u00dfen</button></div>${b}</div>`;
+    el.innerHTML=`<div class="pnl"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Geräte koppeln</h3><button data-p="close">Schlie\u00dfen</button></div>${b}</div>`;
     const q=document.getElementById('qrbox');if(q&&code)qrInto(q,code);
     if((step==='hostScan'||step==='clientScan')&&stream){startScan(step==='hostScan'?handleAnswer:handleOffer)}
   }

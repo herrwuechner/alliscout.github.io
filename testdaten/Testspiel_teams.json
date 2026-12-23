@@ -1,0 +1,114 @@
+{
+ "app": "laeuferblick",
+ "version": "0.9",
+ "teams": [
+  {
+   "id": "alp3940",
+   "name": "Testteam Heim",
+   "own": 1,
+   "col": {
+    "c": "blau",
+    "s": 1
+   },
+   "players": [
+    {
+     "n": 1,
+     "name": "Anna",
+     "pos": "S"
+    },
+    {
+     "n": 5,
+     "name": "Mia",
+     "pos": "AA"
+    },
+    {
+     "n": 9,
+     "name": "Jana",
+     "pos": "MB"
+    },
+    {
+     "n": 7,
+     "name": "Lea",
+     "pos": "AA"
+    },
+    {
+     "n": 11,
+     "name": "Sara",
+     "pos": "MB"
+    },
+    {
+     "n": 12,
+     "name": "Eva",
+     "pos": "D"
+    },
+    {
+     "n": 3,
+     "name": "Lisa",
+     "pos": "L"
+    },
+    {
+     "n": 14,
+     "name": "Nora",
+     "pos": "AA"
+    },
+    {
+     "n": 2,
+     "name": "Zoe",
+     "pos": "S"
+    }
+   ]
+  },
+  {
+   "id": "h5t82xe",
+   "name": "Testteam Gast",
+   "own": 0,
+   "col": {
+    "c": "rot",
+    "s": 1
+   },
+   "players": [
+    {
+     "n": 21,
+     "name": "Klein",
+     "pos": "S"
+    },
+    {
+     "n": 24,
+     "name": "Brandt",
+     "pos": "AA"
+    },
+    {
+     "n": 26,
+     "name": "Vogel",
+     "pos": "MB"
+    },
+    {
+     "n": 28,
+     "name": "Wolf",
+     "pos": "AA"
+    },
+    {
+     "n": 30,
+     "name": "Keller",
+     "pos": "MB"
+    },
+    {
+     "n": 33,
+     "name": "Roth",
+     "pos": "D"
+    },
+    {
+     "n": 35,
+     "name": "Hahn",
+     "pos": "L"
+    },
+    {
+     "n": 22,
+     "name": "Peters",
+     "pos": "AA"
+    }
+   ]
+  }
+ ],
+ "games": []
+}

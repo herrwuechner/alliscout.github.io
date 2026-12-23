@@ -1,6 +1,6 @@
-/* Service Worker: Cache-First. Bei jeder neuen App-Version CACHE hochz\u00e4hlen. */
-const CACHE='vbscout-v1';
-const ASSETS=['./','index.html','style.css','app.js','sync.js','manifest.json','libs/lz-string.min.js','libs/qrcode.js','libs/jsQR.js','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+/* Service Worker: Cache-First. Bei jeder neuen App-Version CACHE hochzählen. */
+const CACHE='alliscout-v0.9-13';
+const ASSETS=['./','index.html','style.css','app.js','sync.js','manifest.json','libs/lz-string.min.js','libs/qrcode.js','libs/jsQR.js','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','fonts/barlow-semi-condensed-latin-400-normal.woff2','fonts/barlow-semi-condensed-latin-600-normal.woff2','fonts/barlow-semi-condensed-latin-700-normal.woff2','testdaten/Testspiel_voll.json','testdaten/Testspiel_halb.json','testdaten/Testspiel_teams.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
