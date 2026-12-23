@@ -1,129 +1,162 @@
 # AlliScout
 
-Volleyball-Scouting für die Trainerbank: Aufschlag, Annahme, Angriff, Block und Abwehr per Liniengeste auf einem Spielfeld erfassen, Statistikbogen mit Effizienz und Radar auswerten und auf einem zweiten Gerät live mitverfolgen. Die App läuft als Progressive Web App (PWA) komplett im Browser, funktioniert nach dem ersten Laden **ohne Internet** und speichert alle Daten ausschließlich auf dem eigenen Gerät.
+Volleyball-Scouting für die Trainerbank. Aufschlag, Annahme, Angriff, Block und Abwehr werden mit Linien auf einem Spielfeld erfasst, die Auswertung steht sofort bereit, und ein zweites Gerät kann live mitlesen.
 
-Version 0.9 (erste Beta) · Lizenz der App: nach Wahl des Repository-Inhabers (siehe „Lizenz“)
+AlliScout ist eine Web-App (PWA). Sie läuft im Browser, funktioniert nach dem ersten Laden **ohne Internet** und speichert alle Daten ausschließlich auf dem eigenen Gerät.
+
+**Version 0.9** (erste Beta)
+
+## Startseite
+
+- **Weiter scouten**, **Neues Spiel**, **Teams und Kader**, **Nur analysieren** (Spieldatei laden und direkt auswerten)
+- **Scouting lernen** für neue Scouts und Co-Trainerinnen und Co-Trainer
+- Liste aller gespeicherten Spiele mit Weiter, Analyse, Export, Löschen
+- Teamanalyse über alle gespeicherten Spiele eines Teams, zum Beispiel zur Gegnervorbereitung
+- Alle Daten als Datei sichern und wieder laden
+- Alle Spiele aus dem Speicher des Geräts löschen, mit Rückfrage; Teams und Einstellungen bleiben
+- Ganz unten Testspiele: nur Mannschaften, angefangenes Spiel, fertiges Spiel über fünf Sätze. Beim Laden werden die beiden Testteams und das Spiel-Setup zurückgesetzt, eigene Teams bleiben unberührt
+
+## Scouting lernen
+
+1. Sechs kurze Grundlagen-Seiten (Aufgabe des Scouts, Zonen, Ballwechsel, Bewertung, Rotation, Kennzahlen)
+2. Geführtes Üben auf dem echten Erfassungsfeld in 17 Schritten, mit „Zeig es mir“ bei jedem Schritt
+3. Bewertungstrainer mit 14 Spielsituationen in gemischter Reihenfolge; die Lösung zeigt die Bewertungslogik
+4. Checkliste für das erste Spiel
+
+Die Übung arbeitet mit eigenen Übungsteams und verändert keine gespeicherten Spiele.
+
+## Profile
+
+| | Einfach | Standard | Fortgeschritten |
+|---|---|---|---|
+| Bewertung | einfach (+ ! - =) | ausführlich (# + ! - / =) | ausführlich |
+| Aufschlag- und Angriffsart | aus | an | an |
+| Block, Abwehr | aus | aus | an |
+| Zuspiel-Tempo | aus | aus | an |
+| Zahl der Blockspielerinnen (0–3) | aus | aus | an |
+| Laufweg der Mittelblockerin | aus | aus | an |
+
+Jeder Punkt lässt sich in den Einstellungen einzeln schalten. Dort gibt es auch „Alle Einstellungen auf Standard“, mit Rückfrage. Das Spielformat wird getrennt eingestellt: 3 oder 2 Gewinnsätze, 25 oder 20 Punkte je Satz, Entscheidungssatz bis 15.
+
+Empfehlung: Mit „Einfach“ erfasst eine Person allein Aufschlag, Annahme und Angriff. Für „Fortgeschritten“ sind Übung oder eine zweite Person sinnvoll.
 
 ## Funktionen
 
-**Neu in Version 0.9 (erste Beta)**
-- Ball als sauber ausgeschnittenes Foto (Molten V5M5000) in Spielsetup, Erfassung und App-Logo
-- Pfeil in der Erfassung schmal, über den Spielerkreisen; Heatmaps zeigen gleiche Pfeile nebeneinander
-- Statistikbogen im Aufbau des VBL-Matchreports (Startpositionen je Satz, Summen je Satz, Punktdifferenz-Diagramm, Positions- und Situationstabellen)
-- Neuer Statistik-Tab Zuspiel (Verteilung je Läufer nach Annahme oder Abwehr)
-- Testspiele mit Aufschlagarten und Angriffsarten
-- Art-Auswahl (Aufschlag / Angriff) klein am unteren Feldrand, wechselt je nach Aktion; Linie schwarz mit Punkt am Start und Pfeil am Ende, nur die Linienart folgt der Wahl
-- Aufschlagrecht per Ball an Position 1 antippen (Spielsetup und Erfassung), Rotationsbuttons am Feldrand im Setup
-- Spielbericht nach dem Vorbild des VBL-Matchreports: Punkte je Satz, Spieler-Tabellen, Angriff nach Spielsituation
-- Spielfeld mit eckigen Linien, nur die Freizone ist abgerundet; Feld, Bänke und Statistik passen sich Tablet und Handy an
-- Aufschlag- und Angriffsart unter dem Feld (farbig, Seite des Ballziels aktiv, Startseite ausgegraut); Linienfarbe folgt der Art
-- Satzende-Popup, danach automatisch Startaufstellung für den nächsten Satz, nach dem letzten Satz die Statistik
-- Spielsetup mit schlichtem Feld und Rotationsbuttons
-- Startaufstellungen im Statistikbogen als Spielbericht (Feldgrafik, Aufstellungsliste, Bank)
-- Neuer Ball im Molten-Stil, neues App-Logo
-- Ausgewechselte MB bei Libero-Tausch mit Namen und kleinem L
-
-**Neu in Version 9 (Vorstufe)**
-- Aufschlagart Float (Standard), Jump-Float, Topspin; Angriffsart Hart (durchgezogene Linie, Standard), Shot (gestrichelt), Tipp (Bogen zum Zielort); Auswertung im Statistikbogen
-- Teams: Trikotfarbe und separate Libero-Trikotfarbe über ein aufklappbares Farbmenü; Farben stehen im Kader-Export; Kader lässt sich pro Team importieren
-- Einstellungsmenü in der Kopfzeile: Erfassungsmodi, Annahmeriegel, Export und Import der Einstellungen
-- Apple-artige Rundungen (iOS-Radien, kontinuierliche Ecken, wo der Browser es unterstützt)
-- Beim Laden einer Spieldatei: alte Sätze behalten oder löschen
-
-**Neu in Version 8**
-- Name AlliScout, Vereinsfarben (Allianz-Blau #003781, Weiß, Rot als Kontrast) dezent im Design
-- Erfassungsmodi: Bewertungstiefe ausführlich (# + ! - / =) oder einfach (+ ! - =), Aufstellung bei Angriff/Abwehr als Rollen-Schema oder reguläre Position; die Modi stehen in allen Exporten und werden beim Import wieder gesetzt
-- Annahme-Standard-Assistent für alle 6 Läufer (Teams, Annahme-Standard einrichten)
-- Zweiter Libero mit Libero-Regeln; ausgewechselte Mittelblockerin bleibt ausgegraut auf der Bank sichtbar
-- Startaufstellungen je Satz im Statistikbogen
-- Zweistufige Hilfe: Kurzhilfe und Grundlagen
-
 **Teams**
-- Zwei Kader nebeneinander bearbeiten (Nummer, Name, Position Z/AA/MB/D/L), Trikotfarbe (6 Farben × 3 Töne)
-- Kader einzeln als JSON exportieren, Kader oder ganze Spiele importieren
-- Testdaten (Vollspiel mit 4 Sätzen, Halbspiel mit 1,5 Sätzen) mit einem Klick laden
+- Kader mit Nummer, Name und Position (Z, AA, MB, D, L), Trikot- und Libero-Trikotfarbe, „Unsere Mannschaft“
+- Kader einzeln als Datei exportieren und laden, samt eigener Annahmepositionen
 
 **Spiel-Setup**
-- Spielfeld mit Aufstellung beider Teams, Auswechselspielerinnen per Ziehen oder Antippen platzieren
-- Zuspielerin (Z) wird automatisch erkannt; bei zwei Zuspielerinnen auf dem Feld Rückfrage (Vorschlag: Hinterfeld)
-- Seiten tauschen wirkt sofort auf die Feldansicht
-- Startaufstellung des letzten Satzes wird für den nächsten Satz vorbelegt
+- Startaufstellung per Ziehen oder Antippen, eigenes Feld für den Libero
+- Zuspielerin wird erkannt, optional zweite Zuspielerin (6-2)
+- Seiten tauschen, Aufstellung drehen, Satznummer und Aufstellung werden fortgeschrieben
 
 **Spiel-Erfassung**
-- Aufschlag, Angriff als Linie ziehen; Start, Zonen 1–9 und Unterfelder A–D werden erkannt
-- Läufer-System (Läufer 1–6) mit Rollen relativ zur Zuspielerin, Libero-Automatik, Auswechslungen mit Bestätigung, Rotation, Sätze (25 / 15), Seitenwechsel im 5. Satz
-- Annahmeaufstellung je Läufer, per Ziehen fein einstellbar (Raster: Zonenmitten, Unterfelder, Linienkreuze), wird pro Team und Läufer gespeichert
-- Optional einschaltbar: Block, Abwehr, Zuspiel-Tempo
-- Korrekturmenü, unbegrenztes Rückgängig, Hilfefenster
+- Aufschlag und Angriff als Linie; Zonen 1–9 und Unterfelder A–D werden für Start und Ziel erkannt
+- Die Angreiferin wird aus der Startzone vorgewählt
+- Läufer 1–6 (benannt nach der Zone der Zuspielerin), Libero-Automatik, Tausch zwischen zwei Libero, Regelprüfung bei Wechseln
+- Annahme-Standard je Läufer, für eine oder zwei Zuspielerinnen (6-2), allgemein, je Team oder an einen Namen gebunden, mit Libero statt Mittelblocker im Hinterfeld; Anpassung auch während des Spiels durch Ziehen
+- Korrekturmenü, Rückgängig, Seitenwechsel im Entscheidungssatz
+- **Coach-Info** für Auszeit und Satzpause: die wichtigsten Auffälligkeiten in wenigen Sätzen
+- Bildschirm bleibt während der Erfassung an, soweit der Browser das unterstützt
 
 **Statistik**
-- Statistikbogen (Punkte, Aufschlag, Annahme, Angriff, Block, Sideout/Breakpoint je Läufer)
-- Effizienz-Balken und Radar je Mannschaft und Spielerin
-- Heatmaps für Angriff und Aufschlag, beste Quote zuerst
-- Zuspielerentscheidungen (Setter Distribution) nach Annahme-/Abwehrqualität und Läufer
+- Heatmaps für Angriff und Aufschlag: Kill und Ass grün, Fehler rot, alles andere grau
+- Balken für Kill, Standard und Fehler
+- Statistikbogen mit Werten je Satz, Punktverlauf, Läufer- und Situationstabellen
+- Effizienz, Angriff nach Annahme und im Gegenangriff, Angriff gegen den Block
+- Zuspielverteilung je Läufer, nach Annahmequalität und nach Laufweg der Mittelblockerin
+- Radar je Mannschaft und Spielerin
 
 **Export**
-- ZIP mit DVW, vollständigem JSON, CSV und Statistikbogen
-- Statistikbogen drucken bzw. als PDF sichern, oder als HTML-Datei speichern
-- Einzeldateien, Kader einzeln
+- ZIP mit vollständigen Spieldaten (JSON), Kader-Dateien, CSV mit Zeitangaben für den Videoabgleich, DVW-Datei und Statistikbogen
+- DVW-Export für Programme, die dieses Format lesen
+- Statistikbogen drucken, als PDF sichern oder als HTML-Datei speichern
 
-**Zweites Gerät (Live-Ansicht)**
-- Kopplung ohne Server per QR-Code (WebRTC im selben WLAN oder Hotspot), schreibgeschützte Statistikansicht auf dem iPhone
+**Zweites Gerät**
+- Live mitlesen: Kopplung ohne Server per QR-Code, nur lesend
+- Stand teilen: Spieldatei per AirDrop übergeben und auf dem zweiten Gerät unter „Nur analysieren“ laden; ein neuerer Stand ersetzt den alten
+
+## Zwei Geräte verbinden
+
+| Netz | Live-Verbindung |
+|---|---|
+| Beide Geräte sind Gast im selben WLAN (Router, Reise-Router, Hotspot eines dritten Handys) | ja |
+| Ein Gerät stellt selbst den Hotspot für das andere | meist nicht |
+| Kein gemeinsames Netz | nein, dafür „Stand teilen“ per AirDrop |
+
+- Hat das WLAN kein Internet (zum Beispiel ein Reise-Router), auf beiden Geräten die Mobilen Daten ausschalten.
+- Manche Hallen- und Gast-WLANs sperren die Verbindung zwischen Geräten.
+- Hintergrund zum Hotspot: Safari nutzt für solche Direktverbindungen im Wesentlichen nur die Verbindung, über die das Gerät ins Internet geht. Beim Hotspot-Geber ist das der Mobilfunk, nicht der eigene Hotspot.
+
+## Dateien benennen und ablegen
+
+| Datei | Name (Beispiel) |
+|---|---|
+| Spiel (JSON, ZIP, DVW, CSV) | `2026-27_2026-12-23_Heim_vs_Gast` mit passender Endung |
+| Statistikbogen | `2026-27_2026-12-23_Heim_vs_Gast_Statistikbogen` |
+| Kader, wenn das Team heute spielt | `2026-27_2026-12-23_Heim_vs_Gast_Kader_Heim` |
+| Kader ohne Spiel | `2026-27_2026-12-23_Kader_Heim` |
+
+Nach Namen sortiert stehen die Dateien so in zeitlicher Reihenfolge. Die Saison läuft von Juli bis Juni, das Datum ist bei Spielen der Spieltag.
+
+Zum Ordner:
+- Chrome und Edge: Die App öffnet und speichert im zuletzt benutzten Ordner.
+- iPad und iPhone: Safari lässt eine Web-App keinen Ordner vorgeben. Beim Speichern erscheint das Teilen-Menü („In Dateien sichern“). Am schnellsten geht es mit einem Ordner „AlliScout“, der in der Dateien-App zu den Favoriten hinzugefügt ist.
 
 ## Installation
 
-1. Alle Dateien dieses Ordners in ein GitHub-Repository hochladen (Branch `main`, Ordner-Wurzel).
+1. Alle Dateien dieses Ordners in ein GitHub-Repository hochladen (Branch `main`, oberste Ebene).
 2. Im Repository unter *Settings → Pages* „Deploy from a branch“, Branch `main`, Ordner `/ (root)` wählen.
-3. Die Adresse `https://<benutzer>.github.io/<repository>/` im Safari (iPad/iPhone) oder Chrome (Android) öffnen.
-4. iPad/iPhone: Teilen → „Zum Home-Bildschirm“. Android: Menü → „App installieren“.
-5. Einmal online öffnen und die App neu starten; danach funktioniert sie offline.
+3. Die Adresse `https://<benutzer>.github.io/<repository>/` in Safari (iPad, iPhone) oder Chrome (Android) öffnen.
+4. iPad, iPhone: Teilen → „Zum Home-Bildschirm“. Android: Menü → „App installieren“.
 
-Jedes statische Hosting (Netlify, eigener Webserver) funktioniert ebenso. Es gibt keinen Build-Schritt.
+5. Einmal online öffnen und die App neu starten. Danach funktioniert sie offline.
+
+**Verlauf über der Menüleiste (iPad):** Ab iPadOS 26 legt das System in Home-Bildschirm-Apps einen Unschärfe-Verlauf über den oberen Rand. AlliScout verhindert das ab dieser Version. Nach dem Hochladen die App einmal mit Internet öffnen, komplett schließen und erneut öffnen. Das Symbol **nicht** vorschnell löschen: Dabei können die gespeicherten Spiele verloren gehen – vorher immer eine Sicherung erstellen.
+
+Jedes andere statische Hosting funktioniert ebenso. Es gibt keinen Build-Schritt.
 
 ## Aktualisieren (GitHub, ohne Kommandozeile)
 
-1. Neues ZIP entpacken.
-2. Im Repository *Add file → Upload files*, den **Inhalt** des Ordners hineinziehen (Ordner `libs`, `icons`, `fonts`, `testdaten` mit hochladen). Dateien mit gleichem Namen werden überschrieben.
-3. Dateien, die es in der neuen Version nicht mehr gibt, im Repository einzeln löschen (Datei öffnen → Papierkorb-Symbol).
-4. *Commit changes*. Nach ein bis zwei Minuten ist Pages aktualisiert.
-5. App online öffnen und zweimal komplett schließen und neu starten (Service Worker ersetzt den Cache). Die Versionsnummer steht neben dem Namen in der Kopfzeile.
+1. Vorher in der App unter *Start → Alles als Datei sichern* eine Sicherung speichern.
+2. Neues ZIP entpacken.
+3. Im Repository *Add file → Upload files* und den **Inhalt** des Ordners hineinziehen, samt der Ordner `libs`, `icons`, `fonts`, `testdaten`.
+4. *Commit changes*. Nach ein bis zwei Minuten ist die Seite aktualisiert.
+5. App online öffnen, vollständig schließen und neu starten, bei Bedarf zweimal.
 
-Der Cache-Name in `sw.js` (`CACHE`) wird bei jeder Version erhöht; nur dadurch erkennt der Browser die Änderung.
+Bei eigenen Änderungen an den Dateien den Namen `CACHE` in `sw.js` hochzählen, sonst zeigt der Browser den alten Stand.
 
 ## Dateien
 
 | Datei | Inhalt |
 |---|---|
-| `index.html`, `style.css`, `app.js`, `sync.js` | App, Oberfläche, Logik, Gerätekopplung |
-| `sw.js`, `manifest.json` | Offline-Betrieb, Installation |
-| `libs/` | qrcode-generator, jsQR, lz-string (lokal) |
-| `fonts/` | Barlow Semi Condensed (SIL Open Font License 1.1) |
-| `icons/` | App-Symbole |
-| `testdaten/` | `Testspiel_voll.json`, `Testspiel_halb.json`, `Testspiel_teams.json` (nur Mannschaften, Start im Spiel-Setup) |
+| `index.html`, `style.css` | Seite und Gestaltung |
+| `app.js` | Erfassung, Regeln, Statistik, Export |
+| `home.js` | Startseite, Teamanalyse, Coach-Info |
+| `learn.js` | Grundlagen, Übung, Bewertungstrainer |
+| `sync.js` | Kopplung zweier Geräte |
+| `sw.js`, `manifest.json` | Offline-Betrieb und Installation |
+| `libs/` | qrcode-generator, jsQR, lz-string |
+| `fonts/` | Barlow Semi Condensed |
+| `icons/`, `testdaten/` | App-Symbole, Testspiele |
 
 ## Datenschutz
 
-Alle Spieldaten bleiben im Speicher des Geräts (localStorage und IndexedDB). Es gibt keine Konten, keinen Server und keine Analyse. Zwischen zwei gekoppelten Geräten werden Daten direkt übertragen. Exportdateien enthalten Namen und Nummern der Spielerinnen; bei Jugendteams am besten nur Vornamen und Trikotnummern verwenden und Dateien nicht in offene Gruppen weitergeben.
+Alle Daten bleiben auf dem Gerät. Es gibt keine Konten, keinen Server und keine Analyse-Dienste. Zwischen zwei gekoppelten Geräten werden Daten direkt übertragen.
 
-## Bedienung in Kurzform
+Sicherungen und Exporte enthalten Namen und Trikotnummern. Bei Jugendteams nur Vornamen und Nummern eintragen und Dateien nicht in offene Gruppen stellen.
 
-Setup: Aufstellung legen, „Satz starten“. Erfassung: Aufschlaglinie ziehen, Annahme bewerten, Angriffslinie ziehen, Wirkung bewerten. Das Fragezeichen oben rechts öffnet die ausführliche Hilfe.
+## Noch nicht auf allen Geräten erprobt
 
-## Ungeprüfte Funktionen
-
-Diese Funktionen sind umgesetzt, aber noch nicht in der Praxis auf allen Zielgeräten oder mit der jeweiligen Fremdsoftware geprüft:
-
-- Kopplung per Kamera-QR auf echten iPad-/iPhone-/Android-Geräten (Textcode als Ersatz vorhanden)
-- Drag-and-drop der Auswechselspielerinnen im Setup per Touch (Antippen als Ersatz vorhanden)
-- Drucken bzw. PDF-Sicherung des Statistikbogens auf iPadOS
-- ZIP-Download auf iOS
-- Block-, Abwehr- und Zuspiel-Logik im echten Spielbetrieb
-- Standard-Annahmeaufstellungen je Läufer gegenüber den Aufstellungen der eigenen Mannschaft
-- Anzeige im Home-Bildschirm-Modus ohne Verlauf am oberen Rand (iOS)
-- Aufschlag-/Annahme-Zuordnung (Annahme # und + → Aufschlag -; ! → !; - → +; / → /; = → Ass) gegenüber der eigenen Auswertungspraxis
+- Kopplung per Kamera und QR-Code auf echten Geräten außerhalb des Heim-WLANs (ein Textcode dient als Ersatz)
+- „Stand teilen“ per AirDrop
+- Ziehen der Spielerinnen per Finger im Setup (Antippen dient als Ersatz)
+- Drucken, PDF-Sicherung und ZIP-Download auf iPadOS und iOS
+- Bildschirm-an-Funktion
 
 ## Lizenz und Drittkomponenten
 
 - qrcode-generator (MIT), jsQR (Apache-2.0), lz-string (MIT)
-- Barlow Semi Condensed (SIL Open Font License 1.1, Lizenztext in `fonts/LICENSE-OFL.txt`)
-- Der Name „AlliScout“ wurde per Websuche geprüft; eine rechtliche Markenprüfung ist nicht erfolgt.
+- Barlow Semi Condensed (SIL Open Font License 1.1, Text in `fonts/LICENSE-OFL.txt`)
+- Die Lizenz der App legt der Inhaber des Repositorys fest. Eine Markenprüfung des Namens „AlliScout“ ist nicht erfolgt.

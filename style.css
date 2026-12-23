@@ -153,7 +153,7 @@ th{background:#e3edf8!important;color:#003781}
 .bn.gr{opacity:.45;filter:grayscale(1)}
 .seg.hs{margin-bottom:6px}.hbody{overflow:auto;max-height:68vh}.hl{padding-left:20px;line-height:1.35}.hl li{margin:4px 0}.hlt td,.hlt th{text-align:left;white-space:normal}
 .tgl2{margin:6px 0}.tgl2 small{display:block;color:#587089;margin-bottom:4px}.pnl.modes{width:min(94vw,520px)}
-.pnl.wz{width:min(96vw,980px)}.pnl.wz .ct{width:min(92vw,calc(62vh*20/11));height:auto;aspect-ratio:20/11;margin:0 auto;touch-action:none;container-type:inline-size;position:relative}
+.pnl.wz{width:min(96vw,980px)}.pnl.wz .ct{width:min(100%,max(340px,calc((92vh - 340px)*20/11)));flex:none;height:auto;aspect-ratio:20/11;margin:0 auto;touch-action:none;container-type:inline-size;position:relative}
 .wzp{pointer-events:none}.wzgh{position:absolute;transform:translate(-50%,-50%);width:8%;aspect-ratio:1;border-radius:50%;border:3px dashed #003781;background:#ffffff90;font:700 2.2cqw/1 inherit;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}
 .pc.zz{box-shadow:0 0 0 4px #fff}
 .pnl.wz,.ct{user-select:none;-webkit-user-select:none}
@@ -340,3 +340,83 @@ td,th{font-variant-numeric:tabular-nums lining-nums}
 small,.fine,.msg{font-weight:600}
 .tydock button{font-weight:700;letter-spacing:.01em}
 .tqs{display:flex;flex-direction:column;gap:1px;margin:3px 0 5px;font-size:12px;font-weight:600;color:#0b1b2e}.tq b{font-weight:700}
+.warnbox{background:#fff3d6;border-left:5px solid #e0a800;border-radius:var(--r-s,8px);padding:8px 10px;margin:8px 0;color:#3d2c00}
+
+/* ===== Startseite ===== */
+.home{max-width:1000px;margin:0 auto;padding-bottom:30px}
+.resume{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 18px;background:#003781!important;color:#fff!important;border-color:#003781!important;margin-bottom:12px}
+.resume .ic{width:40px;height:40px;flex:none}.resume span{display:flex;flex-direction:column}.resume small{opacity:.8;font-size:14px}.resume b{font-size:22px}.resume i{font-style:normal;opacity:.9}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:14px;min-height:132px;background:#fff!important;border:1px solid #b9c9db!important;border-top:6px solid #003781!important;border-radius:var(--r-l,14px);cursor:pointer;color:#10253d}
+.tile .ic{width:32px;height:32px;color:#003781;margin:0}.tile b{font-size:20px}.tile span{font-size:14px;color:#587089;line-height:1.25}
+.hsec{background:#fff;border:1px solid #cdd9e6;border-radius:var(--r-l,14px);padding:10px 14px;margin-top:12px}.hsec h3{margin:2px 0 8px;font-size:17px;color:#003781}
+.hsec>.seg{margin-right:8px;vertical-align:middle}.hsec .row{flex-wrap:wrap}
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tests button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 12px}.tests span{font-size:13px;color:#587089;line-height:1.2}
+.mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #e2eaf3;padding:8px 0;flex-wrap:wrap}.mi{display:flex;flex-direction:column;min-width:220px;flex:1}.mi b{font-size:18px}.mi span{font-size:14px;color:#587089}
+.mb{display:flex;gap:6px;flex-wrap:wrap}.mb button{min-height:44px}.mb button.bad,.row button.bad{color:#b3202e}
+@media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}.tests{grid-template-columns:1fr}}
+.vh{font-size:20px;color:#003781;align-self:center}.own{display:flex;gap:8px;align-items:center;min-height:36px;font-weight:600}.own input{width:22px;height:22px;min-height:0}
+.fmtb{font-size:14px}
+/* ===== Zusatzzeile der Erfassung ===== */
+.optrow{display:flex;gap:14px;flex-wrap:wrap}.optrow .strip{flex:1;min-width:260px}.optrow .strip button{max-width:110px}.nbs button{min-width:44px}
+/* ===== Coach-Info ===== */
+.pnl.brief{width:min(94vw,640px)}.brief .tips{margin:4px 0;padding-left:22px;font-size:18px;line-height:1.35}.brief .tips li{margin:6px 0;font-weight:600}.bf{width:100%;font-size:15px}.bf td{text-align:center}.bf td:first-child{text-align:left}
+/* ===== Lernen ===== */
+.learn{max-width:760px;margin:0 auto;padding-bottom:30px;font-size:17px;line-height:1.4}
+.lcard{display:flex;gap:12px;background:#fff;border:1px solid #cdd9e6;border-radius:var(--r-l,14px);padding:10px 14px;margin:10px 0}.lcard h3{margin:4px 0;color:#003781}.lcard p{margin:4px 0 8px}
+.ln{flex:none;width:36px;height:36px;border-radius:50%;background:#003781;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px}
+.lesson{background:#fff;border:1px solid #cdd9e6;border-radius:var(--r-l,14px);padding:6px 18px 14px;margin:10px 0}.lesson h2{color:#003781;margin:10px 0}
+.lpic{display:block;width:100%;max-width:520px;margin:6px auto;border-radius:10px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chain span{background:#e2eaf3;border-radius:16px;padding:6px 12px;font-weight:700}.chain i{font-style:normal;color:#587089}
+.chk{list-style:none;padding:0;margin:0}.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.chk input{width:22px;height:22px;min-height:0;flex:none}
+.scen{font-size:20px;font-weight:600}.qzr button.ok{outline:4px solid #1e9e4a}.qzr button.no{outline:4px solid #d62839}.qzr button.dim{opacity:.35}
+.fb{border-radius:var(--r-m,10px);padding:8px 12px}.fb.ok{background:#e3f5e9}.fb.no{background:#fde8e8}
+/* ===== Üben am Feld ===== */
+main.tutm{display:flex;flex-direction:column}main.tutm>.live{flex:1;min-height:0;height:auto}
+.tutcard{margin:5px 8px 0;background:#fff8e1;border:2px solid #e0a800;border-radius:var(--r-l,14px);padding:6px 12px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;flex:none}
+.tutcard .th1{grid-column:1/-1;display:flex;gap:10px;align-items:center}.tutcard .tp{flex:1;height:6px;background:#f0e2b0;border-radius:3px;overflow:hidden}.tutcard .tp i{display:block;height:100%;background:#003781}
+.tutcard p{margin:4px 0;font-size:16px;line-height:1.3}.tutcard .tb{display:flex;gap:6px}.tutcard button{min-height:44px;white-space:nowrap}.tutcard.warn{background:#fdeaea;border-color:#d62839}
+@media(max-width:700px){.tutcard{grid-template-columns:1fr}}
+.tpulse{animation:tp 1s ease-in-out infinite;position:relative;z-index:6}@keyframes tp{50%{box-shadow:0 0 0 7px #e0a800}}
+.tpulse.sbl,.ct .tydock .tpulse{position:relative}
+.tdemo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.tdemo path{stroke:#ffb300;stroke-width:.18;stroke-dasharray:.45 .3;fill:none}.tdemo .s,.tdemo .e{fill:none;stroke:#ffb300;stroke-width:.14;animation:tdb 1s ease-in-out infinite}.tdemo .m{fill:#ffb300;stroke:#000;stroke-width:.05}@keyframes tdb{50%{opacity:.25}}
+/* Kopfzeile: Reiter dürfen nie unter das Logo rutschen */
+nav{justify-content:safe center;min-width:0}
+@media(max-width:700px){header{flex-wrap:wrap;row-gap:2px}header .brand{margin-right:auto}nav{order:10;flex:0 0 100%;justify-content:space-between}nav button{flex:1;justify-content:center;padding:6px 2px}#st.off{display:none}}
+/* Schmalere Tablets (hochkant): Kopfzeile ohne Beschriftungen, damit alle Reiter passen */
+@media(max-width:900px){#st.off{display:none}#qb span,#tg span{display:none}header{gap:6px}nav button{padding-left:8px;padding-right:8px}}
+/* Niedrige Bildschirme (Telefon quer): Feld behält seine Größe, die Seite lässt sich scrollen */
+@media (max-height:500px){
+ .live,main.tutm>.live{height:auto;min-height:100%;flex:none}
+ .stage{flex:none;height:auto;container-type:inline-size}
+ .stage .ct{width:min(calc(100cqw - 236px),calc((100vh - 70px)*20/11));height:auto}
+ .bench{max-height:calc(100vh - 80px)}
+ header{padding-top:3px;padding-bottom:3px}
+}
+/* Üben am Feld auf schmalen Geräten: nichts übereinander schieben */
+@media(max-width:900px){main.tutm>.live{flex:none;height:auto;min-height:auto}}
+
+/* ===== Kill, Standard, Fehler ===== */
+.tk{color:#007a31!important;font-weight:800}.tf{color:#c40018!important;font-weight:800}
+.leg3{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;font-weight:700;margin:4px 0}
+.leg3 i{display:inline-flex;align-items:center;gap:6px;font-style:normal}.leg3 span{width:22px;height:6px;border-radius:3px}.mk{background:#00913a}.ms{background:#7d8ea6}.mf{background:#e3001b}
+.ebr.mx{grid-template-columns:130px 1fr 130px}.mix{display:flex;height:18px;border-radius:5px;overflow:hidden;background:#e8eef5}
+.mix i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;min-width:3px}.mix .mk{background:#00913a}.mix .ms{background:#c5cfdc;color:#10253d}.mix .mf{background:#e3001b}
+.hc canvas{background:#dbe2ea}
+/* ===== Bewertungslogik ===== */
+.logic h4{margin:14px 0 6px;color:#003781}.logic table{width:100%;font-size:15px}.logic td,.logic th{text-align:left;white-space:normal}.logic tr.ok td{background:#d9f2e2!important;font-weight:700}.logic tr.no td{background:#fde0e0!important}
+.rfl{min-height:34px;font-size:13px;white-space:nowrap}
+.pnl.wz select{max-width:100%}
+/* ===== Koppeln: Netzhinweise ===== */
+.netz{border-top:1px solid #d5deea;margin-top:10px;font-size:14px}.netz h4{margin:10px 0 4px;color:#003781}.netz p{margin:6px 0}.netz .ja{color:#007a31}.netz .nein{color:#c40018}
+@media(max-width:700px){.g2{grid-template-columns:1fr!important}}
+.wz .ct{order:0}
+.learn .rate2{flex-wrap:wrap}.learn .rate2 button{flex:1 1 92px;min-width:0}
+/* ===== Loeschen, Zuruecksetzen ===== */
+.delrow{margin-top:8px;padding-top:10px;border-top:1px solid #d5deea}
+.pnl.cfd{width:min(92vw,460px)}.pnl.cfd .col{display:flex;flex-direction:column;gap:8px}
+
+/* iPadOS 26+ (Home-Bildschirm-App): verhindert den Unschärfe-Verlauf über der Menüleiste.
+   Das System liest die Farbe eines fixierten Elements am oberen Rand; .sbband selbst bleibt unsichtbar. */
+@media screen{header{position:sticky;top:0;z-index:8}
+.sbband{position:fixed;top:0;left:0;right:0;height:12px;z-index:2147483647;pointer-events:none;background-color:#fff;-webkit-background-clip:text;background-clip:text}}

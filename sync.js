@@ -43,14 +43,22 @@ const SYNC=(()=>{
   }
 
   /* ---------- SDP kuerzen und kodieren ---------- */
+  /* IPv6-Adressen bleiben drin (ausser fe80): am iPhone-Hotspot ist das unter Umstaenden der einzige Weg */
   function slim(sdp){
-    const out=[];let nc=0;
+    const out=[];let nc=0,n6=0;
     sdp.split(/\r?\n/).forEach(l=>{if(!l)return;
       if(l.indexOf('a=ice-options:trickle')===0)return;
-      if(l.indexOf('a=candidate:')===0){const p=l.split(' ');if(p[2]&&p[2].toLowerCase()!=='udp')return;if((p[4]||'').indexOf(':')>=0)return;nc++}
+      if(l.indexOf('a=candidate:')===0){const p=l.split(' ');if(p[2]&&p[2].toLowerCase()!=='udp')return;const ip=(p[4]||'').toLowerCase();if(ip.indexOf(':')>=0){if(ip.indexOf('fe80')===0||++n6>3)return}nc++}
       out.push(l)});
     return{sdp:out.join('\r\n')+'\r\n',nc};
   }
+  /* Netzlage aus den Adressen beider Seiten: 172.20.10.2 bis .14 sind Geraete an einem iPhone/iPad-Hotspot.
+     Der Hotspot-Geber selbst meldet diese Adresse nicht, weil iOS der Web-App nur die Mobilfunk-Verbindung gibt. */
+  const addr=sdp=>String(sdp||'').split(/\r?\n/).filter(l=>l.indexOf('a=candidate:')===0).map(l=>l.split(' ')[4]||'');
+  const onHot=sdp=>addr(sdp).some(a=>a.indexOf('172.20.10.')===0);
+  function hotWarn(){const a=pc&&pc.localDescription&&pc.localDescription.sdp,b=pc&&pc.remoteDescription&&pc.remoteDescription.sdp;if(!a||!b)return'';
+    if(onHot(a)===onHot(b))return'';
+    return(onHot(a)?'Das andere Ger\u00e4t':'Dieses Ger\u00e4t')+' stellt offenbar selbst den Hotspot. Dann gibt iOS der App dort nur die Mobilfunk-Verbindung, und die Direktverbindung klappt meistens nicht.'}
   const enc=(k,sdp)=>'VB1:'+LZString.compressToEncodedURIComponent(JSON.stringify({k,s:sdp}));
   function dec(txt){
     txt=String(txt||'');const i=txt.indexOf('VB1:');if(i<0)throw new Error('Kein g\u00fcltiger Kopplungscode (muss mit VB1: beginnen).');
@@ -69,9 +77,10 @@ const SYNC=(()=>{
   function closePc(){gen++;try{if(dc)dc.close()}catch(e){}try{if(pc)pc.close()}catch(e){}dc=null;pc=null;clearInterval(hb);hb=0}
   function newPc(){
     closePc();const my=gen;pc=new RTCPeerConnection({iceServers:[]});
-    pc.oniceconnectionstatechange=()=>{setState();if(my===gen)draw()};pc.onconnectionstatechange=()=>setState();
+    pc.oniceconnectionstatechange=()=>{setState();if(my!==gen)return;if(pc&&pc.iceConnectionState==='failed'&&role==='host'&&!open_()&&step==='connecting')fail();else draw()};pc.onconnectionstatechange=()=>setState();
     return pc;
   }
+  function fail(){err=(hotWarn()||'Verbindung kommt nicht zustande. Sind beide Ger\u00e4te im selben WLAN?')+' L\u00f6sungen stehen unter \u201eNeu starten\u201c.';info='';draw()}
   function wireDc(ch){
     dc=ch;
     ch.onopen=()=>{step='connected';err='';info='';camOff();stopScan();wlReq();lastMsg=Date.now();setState();
@@ -109,7 +118,7 @@ const SYNC=(()=>{
     if(m.t==='CH'){const c=chunks[m.id]||(chunks[m.id]=[]);c[m.i]=m.d;if(c.filter(Boolean).length===m.n){delete chunks[m.id];onMsg(c.join(''))}return}
     if(role==='host'){if(m.t==='REQ')sendFull();return}
     if(m.t==='PING')return;
-    if(m.t==='FULL'){S={teams:m.teams,games:m.games,cur:m.cur,fl:0};VIEW=true;tab='stats';render();setState();return}
+    if(m.t==='FULL'){if(!VIEW)own=S;S={teams:m.teams,games:m.games,cur:m.cur,fl:0};VIEW=true;tab='stats';render();setState();return}
     if(m.t==='ADD_EVENT'||m.t==='UNDO'||m.t==='SCORE_UPDATE'){
       const g=S.games.find(x=>x.id===m.gid);
       if(!g||g.ev.length<m.e0||g.pts.length<m.p0){send({t:'REQ'});return}
@@ -117,11 +126,12 @@ const SYNC=(()=>{
       Object.assign(g,m.m);S.cur=m.gid;render();setState();
     }
   }
+  let own=null;
   function resync(){if(role==='host')sendFull();else send({t:'REQ'})}
   function leave(){
     const wasClient=role==='client';closePc();camOff();stopScan();role='';step='menu';code='';err='';info='';
-    if(wasClient||VIEW){let r=null;try{r=localStorage.getItem(KEY)}catch(e){}try{S=JSON.parse(r)}catch(e){S=null}
-      if(!S||!Array.isArray(S.teams))S={teams:[],games:[],cur:''};VIEW=false;tab=(S.teams.length<2||!G())?'teams':'live';render()}
+    if(VIEW){/* eigene Daten dieses Geräts wiederherstellen */
+      if(own)S=own;own=null;VIEW=false;tab='home';render()}
     setState();draw();
   }
 
@@ -138,8 +148,8 @@ const SYNC=(()=>{
       newPc();wireDc(pc.createDataChannel('vb',{ordered:true}));
       await pc.setLocalDescription(await pc.createOffer());await gather(pc);
       const r=slim(pc.localDescription.sdp);
-      if(!r.nc){err='Keine lokalen Netzwerkadressen gefunden. WLAN oder pers\u00f6nlichen Hotspot einschalten (Mobilfunk muss nicht aktiv sein) und erneut versuchen.';code='';draw();return}
-      code=enc('O',r.sdp);info='Schritt 1: Dieses iPad zeigt den Angebots-Code. Das iPhone scannt ihn.';
+      if(!r.nc){err='Keine lokalen Netzwerkadressen gefunden. Mit einem WLAN verbinden und erneut versuchen.';code='';draw();return}
+      code=enc('O',r.sdp);info='Schritt 1: Dieses Ger\u00e4t zeigt den Angebots-Code. Das zweite Ger\u00e4t scannt ihn.';
     }catch(e){err='Fehler beim Erzeugen des Codes: '+(e&&e.message||e)}
     draw();
   }
@@ -148,7 +158,7 @@ const SYNC=(()=>{
     try{const d=dec(txt);if(d.k!=='A')throw new Error('Das ist ein Angebots-Code. Hier wird der Antwort-Code vom iPhone erwartet.');
       if(!pc||pc.signalingState!=='have-local-offer')throw new Error('Kein offenes Angebot. Bitte neu starten.');
       await pc.setRemoteDescription({type:'answer',sdp:d.s});step='connecting';err='';info='Verbinde \u2026';draw();
-      setTimeout(()=>{if(role==='host'&&!open_()&&step==='connecting'){err='Verbindung kommt nicht zustande. Beide Ger\u00e4te im selben WLAN/Hotspot? Dann neu koppeln.';draw()}},15000);
+      setTimeout(()=>{if(role==='host'&&!open_()&&step==='connecting')fail()},15000);
     }catch(e){err=e.message||String(e);draw();if(step==='hostScan'&&stream)startScan(handleAnswer)}
   }
   async function clientStart(){role='client';step='clientScan';err='';code='';info='';draw();await cam();draw();if(stream)startScan(handleOffer)}
@@ -158,12 +168,18 @@ const SYNC=(()=>{
       newPc();pc.ondatachannel=e=>wireDc(e.channel);
       await pc.setRemoteDescription({type:'offer',sdp:d.s});await pc.setLocalDescription(await pc.createAnswer());await gather(pc);
       const r=slim(pc.localDescription.sdp);if(!r.nc)throw new Error('Keine lokalen Netzwerkadressen. WLAN/Hotspot pr\u00fcfen.');
-      code=enc('A',r.sdp);camOff();step='clientAnswer';info='Schritt 2: Zeige diesen Code dem iPad (Button \u201eAntwort scannen\u201c).';draw();
+      code=enc('A',r.sdp);camOff();step='clientAnswer';info='Schritt 2: Zeige diesen Code dem Erfassungsger\u00e4t (dort \u201eWeiter: Antwort scannen\u201c).';err=hotWarn();draw();
     }catch(e){err=e.message||String(e);step='clientScan';draw();if(stream)startScan(handleOffer)}
   }
 
   /* ---------- Oberflaeche ---------- */
   const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  /* Welche Netze funktionieren */
+  const GUIDE=()=>`<div class="netz"><h4>So klappt die Verbindung</h4>
+   <p><b class="ja">Live, zuverl\u00e4ssig:</b> Beide Ger\u00e4te sind <b>Gast im selben WLAN</b>: Router zu Hause, ein kleiner Reise-Router an der Powerbank oder der Hotspot eines <b>dritten</b> Handys. Hat das WLAN kein Internet, auf beiden Ger\u00e4ten die <b>Mobilen Daten ausschalten</b>. Manche Hallen-WLANs sperren die Verbindung zwischen Ger\u00e4ten.</p>
+   <p><b class="nein">Meist nicht:</b> iPad oder iPhone stellt selbst den Hotspot f\u00fcr das andere. iOS l\u00e4sst eine Web-App auf dem Hotspot-Geber nur \u00fcber den Mobilfunk senden, nicht in den eigenen Hotspot.</p>
+   <p><b>Ohne gemeinsames Netz (Satzpause):</b> Stand als Datei per <b>AirDrop</b> \u00fcbergeben. Auf dem zweiten Ger\u00e4t in \u201eDateien\u201c sichern, dann in AlliScout \u201eNur analysieren\u201c. Ein neuerer Stand ersetzt den alten.</p>
+   ${!VIEW&&typeof G==='function'&&G()?'<div class="row"><button data-p="share">Aktuellen Spielstand teilen (AirDrop)</button></div>':''}</div>`;
   function draw(){
     const el=P();if(!el||el.hidden)return;let b='';
     const E=err?`<div class="err">${h(err)}</div>`:'',I=info?`<div class="inf">${h(info)}</div>`:'';
@@ -171,15 +187,15 @@ const SYNC=(()=>{
     const codeBox=`<details><summary>Code als Text anzeigen / kopieren</summary><textarea id="codeTxt" readonly>${h(code)}</textarea><button data-p="copy">Code kopieren</button></details>`;
     if(step==='menu'||step==='connected'){
       if(open_()){b=`<p><b>Verbunden</b> als ${role==='host'?'Host (Erfassung)':'Leseger\u00e4t'}.</p>${E}<div class="row"><button data-p="resync" class="on">Neu synchronisieren</button><button data-p="leave" class="bad">Trennen</button></div><p class="inf">Display bleibt an (Wake Lock, soweit vom Ger\u00e4t unterst\u00fctzt). Bei Verbindungsabbruch: Trennen und neu koppeln, ohne Datenverlust.</p>`}
-      else{b=`<p>Beide Ger\u00e4te m\u00fcssen im selben WLAN oder im pers\u00f6nlichen Hotspot sein. Internet ist nicht n\u00f6tig. Es werden keine Server verwendet.</p>${E}<div class="row"><button data-p="host" class="on">\U0001F4F1 Dieses Ger\u00e4t erfasst (Host, iPad)</button><button data-p="client">\U0001F441 Dieses Ger\u00e4t liest aus (iPhone)</button></div>${VIEW?'<div class="row"><button data-p="leave" class="bad">Lesemodus verlassen, eigene Daten laden</button></div>':''}`}
+      else{b=`<p>Das zweite Ger\u00e4t zeigt die Statistik live, nur lesend. Die Daten gehen direkt von Ger\u00e4t zu Ger\u00e4t, ohne Server.</p>${E}<div class="row"><button data-p="host" class="on">\U0001F4F1 Dieses Ger\u00e4t erfasst (Host, iPad)</button><button data-p="client">\U0001F441 Dieses Ger\u00e4t liest mit (iPhone)</button></div>${VIEW?'<div class="row"><button data-p="leave" class="bad">Lesemodus verlassen, eigene Daten laden</button></div>':''}${GUIDE()}`}
     }else if(step==='hostOffer'){
       b=`${I}${E}<div id="qrbox"></div>${codeBox}<div class="row"><button data-p="toscan" class="on" ${code?'':'disabled'}>Weiter: Antwort scannen</button></div>${pasteBox('Antwort-Code \u00fcbernehmen','paste')}`;
     }else if(step==='hostScan'){
-      b=`<p><b>Schritt 3:</b> Kamera auf den Antwort-Code des iPhones halten.</p>${E}<video id="vid"></video>${pasteBox('Antwort-Code \u00fcbernehmen','paste')}<div class="row"><button data-p="backoffer">\u2190 Zur\u00fcck zum Angebots-Code</button></div>`;
+      b=`<p><b>Schritt 3:</b> Kamera auf den Antwort-Code des zweiten Ger\u00e4ts halten.</p>${E}<video id="vid"></video>${pasteBox('Antwort-Code \u00fcbernehmen','paste')}<div class="row"><button data-p="backoffer">\u2190 Zur\u00fcck zum Angebots-Code</button></div>`;
     }else if(step==='connecting'){
       b=`${I}${E}<div class="row"><button data-p="restart">Neu starten</button></div>`;
     }else if(step==='clientScan'){
-      b=`<p><b>Schritt 1:</b> Kamera auf den Angebots-Code des iPads halten.</p>${E}<video id="vid"></video>${pasteBox('Angebots-Code \u00fcbernehmen','paste')}`;
+      b=`<p><b>Schritt 1:</b> Kamera auf den Angebots-Code des Erfassungsger\u00e4ts halten.</p>${E}<video id="vid"></video>${pasteBox('Angebots-Code \u00fcbernehmen','paste')}`;
     }else if(step==='clientWork'){
       b=`${I}${E}`;
     }else if(step==='clientAnswer'){
@@ -199,7 +215,7 @@ const SYNC=(()=>{
     else if(a==='toscan')hostScan();
     else if(a==='backoffer'){stopScan();step='hostOffer';draw()}
     else if(a==='paste'){const t=(document.getElementById('pin')||{}).value;if(role==='host')handleAnswer(t);else handleOffer(t)}
-    else if(a==='copy')copyCode();else if(a==='resync'){resync();info='Neu synchronisiert.';draw()}
+    else if(a==='share'){A7.share()}else if(a==='copy')copyCode();else if(a==='resync'){resync();info='Neu synchronisiert.';draw()}
     else if(a==='leave'){leave()}
     else if(a==='restart'){leave();step='menu';draw()}
   }
