@@ -22,7 +22,7 @@ const LESSONS=[
   <tr><td><b>/</b></td><td>Ball fliegt direkt übers Netz</td><td>geblockt, Punkt für den Gegner</td></tr><tr><td><b>=</b></td><td>Fehler, Ball ist tot</td><td>Fehler: Aus oder Netz</td></tr></table>
   <p>Bewertet wird immer das <b>Ergebnis</b>, nicht wie schön die Technik war. Am Anfang reicht die einfache Stufung (Profil „Einfach“): <b>+ ! - =</b>.</p>`},
  {t:'Rotation, Läufer, Libero',h:()=>rotPic()+`<p>Gewinnt eine Mannschaft das Aufschlagrecht zurück, rückt jede Spielerin eine Position weiter. Der <b>Läufer</b> heißt nach der Zone, auf der die Zuspielerin steht (Läufer 1 = Zuspielerin auf Zone 1, Läufer 6 = Zone 6). Sie folgen in der Reihenfolge 1, 6, 5, 4, 3, 2.</p>
-  <p>Der <b>Libero</b> kommt nur ins Hinterfeld, meist für die Mittelblockerin, und zählt nicht als Wechsel. Die App wechselt ihn selbst ein und aus.</p>`},
+  <p>Der <b>Libero</b> kommt nur ins Hinterfeld, meist für die Mittelblockerin, und zählt nicht als Wechsel. Die App wechselt ihn nach dem Libero-Plan selbst ein und aus. Von Hand geht es durch Ziehen oder über den Knopf „Libero“.</p>`},
  {t:'Was die Zahlen sagen',h:()=>`<ul><li><b>Punktquote (Kill %):</b> Angriffe, die direkt Punkt sind.</li><li><b>Effizienz:</b> (Punkte − Fehler − geblockt) geteilt durch alle Angriffe. Kann negativ sein.</li><li><b>Annahme positiv:</b> Anteil # und +. Darunter wird das eigene Spiel berechenbar.</li><li><b>Side-out:</b> Punkt, wenn der Gegner aufschlägt. <b>Breakpoint:</b> Punkt bei eigenem Aufschlag.</li></ul>
   <p>Vorsicht bei kleinen Zahlen: 2 von 2 ist noch keine Stärke. In der Pause hilft der Knopf <b>Coach-Info</b>, er nennt nur, was auffällt.</p>`}];
 
@@ -101,7 +101,7 @@ const STEPS=[
  {t:'Vertippt? Rückgängig',x:'Du hast dich geirrt, der Ball war doch drin. Tipp auf „Rückgängig“. Die letzte Aktion samt Punkt verschwindet.',mark:"[data-a='undo']",need:()=>tcount('A')<UI.tut.n,auto:()=>{undo();pend={}}},
  {t:'Noch einmal richtig',x:'Zieh den Angriff erneut aus Zone 8 und bewerte mit „#“.',demo:[5.4,5.5,17.5,2.5],mark:rateBtn('#'),need:()=>{const e=G().ev[G().ev.length-1];return!!e&&e.act=='A'&&e.k=='H'&&e.res=='#'},auto:()=>{ovEnd(5.4,5.5,17.5,2.5);resolve(G(),'#')}},
  {t:'Coach-Info',x:'In Auszeit und Satzpause hilft „Coach-Info“: Sie fasst zusammen, was auffällt. Tipp darauf und schließ das Fenster wieder.',mark:"[data-a='brief']",need:()=>!!UI.tut.brief&&!UI.brief,auto:()=>{UI.tut.brief=1;UI.brief=null}},
- {t:'Fertig',x:'Du kannst Aufschlag, Annahme, Angriff und Korrigieren. Mehr braucht ein erstes Spiel nicht. Als Nächstes: Bewertungstrainer oder auf der Startseite „Angefangenes Spiel“ laden.',btn:'Übung beenden',end:1}];
+ {t:'Fertig',x:'Du kannst Aufschlag, Annahme, Angriff und Korrigieren. Mehr braucht ein erstes Spiel nicht. Fehler, die du erst ein paar Punkte später merkst, behebst du mit „Korrigieren“. Als Nächstes: Bewertungstrainer oder auf der Startseite „Angefangenes Spiel“ laden.',btn:'Übung beenden',end:1}];
 
 function practiceState(){const mk=(id,name,own,first,col)=>({id,name,own,col:{c:col,s:1},players:[[1,'Anna','S'],[5,'Mia','AA'],[9,'Jana','MB'],[11,'Sara','D'],[7,'Lea','AA'],[12,'Eva','MB'],[3,'Lisa','L']].map(([n,nm,pos])=>({n:n+first,name:nm,pos}))});
  const s={teams:[mk('_th','Übungsteam',1,0,'allianz'),mk('_ta','Übungsgegner',0,20,'rot')],games:[],cur:'',rfd:{},tutDone:S.tutDone,

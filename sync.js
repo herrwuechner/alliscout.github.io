@@ -2,19 +2,19 @@
    Host (Erfassung, iPad) erzeugt Angebot-QR, Lesegeraet (iPhone) scannt und zeigt Antwort-QR, Host scannt diese. */
 const SYNC=(()=>{
   const P=()=>document.getElementById('pp'),ST=()=>document.getElementById('st');
-  let pc=null,dc=null,role='',stream=null,wl=null,raf=0,step='menu',code='',err='',info='',lastEv=0,lastPn=0,lastGid='',lastTeams='',chunks={},cid=0,lastMsg=0,hb=0,gen=0;
+  let pc=null,dc=null,role='',stream=null,wl=null,raf=0,step='menu',code='',err='',info='',lastEv=0,lastPn=0,lastGid='',lastTeams='',lastSig='',chunks={},cid=0,lastMsg=0,hb=0,gen=0;
   const open_=()=>!!dc&&dc.readyState==='open';
 
   /* ---------- Status ---------- */
   function setState(){
-    const s=ST();if(!s)return;let c='off',t='\u25cf nicht gekoppelt';
+    const s=ST();if(!s)return;let c='off',t='';
     if(open_()){const age=lastMsg?Math.round((Date.now()-lastMsg)/1000):0;
       if(role==='client'&&lastMsg&&age>12){c='warn';t='\u25cf verbunden, keine Daten seit '+age+' s'}
       else{c='ok';t='\u25cf verbunden'+(role==='client'&&lastMsg?' (vor '+age+' s)':role==='host'?' (Host)':'')}}
     else if(pc){const i=pc.iceConnectionState;
       if(['failed','disconnected','closed'].includes(i)||(dc&&dc.readyState==='closed')){c='bad';t='\u25cf getrennt \u2013 tippen zum Neu-Koppeln'}
       else{c='warn';t='\u25cf koppelt \u2026'}}
-    s.className=c;s.textContent=t;
+    s.className=c;if(c=='off')s.innerHTML=ic('link')+'<span>Koppeln</span>';else s.textContent=t;
   }
   setInterval(setState,2000);
 
@@ -96,17 +96,19 @@ const SYNC=(()=>{
     const id=++cid,n=Math.ceil(s.length/15000);
     for(let i=0;i<n;i++)dc.send(JSON.stringify({t:'CH',id,i,n,d:s.slice(i*15000,(i+1)*15000)}));
   }
+  /* Aendert sich rueckwirkend etwas (Korrektur, Satz beendet oder geloescht), wird alles neu gesendet */
+  const sig=g=>S.games.filter(x=>(x.m||x.id)===(g.m||g.id)).map(x=>x.id+':'+(x.rev||0)+':'+(x.end?1:0)).join();
   function meta(g){const m=Object.assign({},g);delete m.ev;delete m.pts;delete m.hist;return m}
   function sendFull(){
     const g=G(),mid=g?(g.m||g.id):'';
     const games=S.games.filter(x=>g&&(x.m||x.id)===mid).map(x=>Object.assign({},x,{hist:[]}));
     send({t:'FULL',teams:S.teams,games,cur:S.cur});
-    lastGid=g?g.id:'';lastTeams=JSON.stringify(S.teams);lastEv=g?g.ev.length:0;lastPn=g?g.pts.length:0;
+    lastSig=g?sig(g):'';lastGid=g?g.id:'';lastTeams=JSON.stringify(S.teams);lastEv=g?g.ev.length:0;lastPn=g?g.pts.length:0;
   }
   function push(){
     if(role!=='host'||!open_())return;
     try{const g=G();if(!g)return;const teams=JSON.stringify(S.teams);
-      if(g.id!==lastGid||teams!==lastTeams){sendFull();return}
+      if(g.id!==lastGid||teams!==lastTeams||sig(g)!==lastSig){sendFull();return}
       const e0=Math.min(lastEv,g.ev.length),p0=Math.min(lastPn,g.pts.length),evs=g.ev.slice(e0),pts=g.pts.slice(p0);
       send({t:evs.length?'ADD_EVENT':(g.ev.length<lastEv?'UNDO':'SCORE_UPDATE'),gid:g.id,e0,evs,p0,pts,m:meta(g)});
       lastEv=g.ev.length;lastPn=g.pts.length;
@@ -175,11 +177,11 @@ const SYNC=(()=>{
   /* ---------- Oberflaeche ---------- */
   const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   /* Welche Netze funktionieren */
-  const GUIDE=()=>`<div class="netz"><h4>So klappt die Verbindung</h4>
+  const GUIDE=()=>`<div class="netz"><p><b>Beide Ger\u00e4te ins selbe WLAN</b> (Router daheim oder Hotspot eines dritten Handys).</p><details><summary>Verbindung klappt nicht?</summary>
    <p><b class="ja">Live, zuverl\u00e4ssig:</b> Beide Ger\u00e4te sind <b>Gast im selben WLAN</b>: Router zu Hause, ein kleiner Reise-Router an der Powerbank oder der Hotspot eines <b>dritten</b> Handys. Hat das WLAN kein Internet, auf beiden Ger\u00e4ten die <b>Mobilen Daten ausschalten</b>. Manche Hallen-WLANs sperren die Verbindung zwischen Ger\u00e4ten.</p>
    <p><b class="nein">Meist nicht:</b> iPad oder iPhone stellt selbst den Hotspot f\u00fcr das andere. iOS l\u00e4sst eine Web-App auf dem Hotspot-Geber nur \u00fcber den Mobilfunk senden, nicht in den eigenen Hotspot.</p>
    <p><b>Ohne gemeinsames Netz (Satzpause):</b> Stand als Datei per <b>AirDrop</b> \u00fcbergeben. Auf dem zweiten Ger\u00e4t in \u201eDateien\u201c sichern, dann in AlliScout \u201eNur analysieren\u201c. Ein neuerer Stand ersetzt den alten.</p>
-   ${!VIEW&&typeof G==='function'&&G()?'<div class="row"><button data-p="share">Aktuellen Spielstand teilen (AirDrop)</button></div>':''}</div>`;
+   </details>${!VIEW&&typeof G==='function'&&G()?'<div class="row"><button data-p="share">Aktuellen Spielstand teilen (AirDrop)</button></div>':''}</div>`;
   function draw(){
     const el=P();if(!el||el.hidden)return;let b='';
     const E=err?`<div class="err">${h(err)}</div>`:'',I=info?`<div class="inf">${h(info)}</div>`:'';
@@ -187,7 +189,7 @@ const SYNC=(()=>{
     const codeBox=`<details><summary>Code als Text anzeigen / kopieren</summary><textarea id="codeTxt" readonly>${h(code)}</textarea><button data-p="copy">Code kopieren</button></details>`;
     if(step==='menu'||step==='connected'){
       if(open_()){b=`<p><b>Verbunden</b> als ${role==='host'?'Host (Erfassung)':'Leseger\u00e4t'}.</p>${E}<div class="row"><button data-p="resync" class="on">Neu synchronisieren</button><button data-p="leave" class="bad">Trennen</button></div><p class="inf">Display bleibt an (Wake Lock, soweit vom Ger\u00e4t unterst\u00fctzt). Bei Verbindungsabbruch: Trennen und neu koppeln, ohne Datenverlust.</p>`}
-      else{b=`<p>Das zweite Ger\u00e4t zeigt die Statistik live, nur lesend. Die Daten gehen direkt von Ger\u00e4t zu Ger\u00e4t, ohne Server.</p>${E}<div class="row"><button data-p="host" class="on">\U0001F4F1 Dieses Ger\u00e4t erfasst (Host, iPad)</button><button data-p="client">\U0001F441 Dieses Ger\u00e4t liest mit (iPhone)</button></div>${VIEW?'<div class="row"><button data-p="leave" class="bad">Lesemodus verlassen, eigene Daten laden</button></div>':''}${GUIDE()}`}
+      else{b=`<p>Das zweite Ger\u00e4t zeigt die Statistik live, nur lesend. Die Daten gehen direkt von Ger\u00e4t zu Ger\u00e4t, ohne Server.</p>${E}<div class="row"><button data-p="host" class="on">Dieses Ger\u00e4t erfasst (Host, iPad)</button><button data-p="client">Dieses Ger\u00e4t liest mit (iPhone)</button></div>${VIEW?'<div class="row"><button data-p="leave" class="bad">Lesemodus verlassen, eigene Daten laden</button></div>':''}${GUIDE()}`}
     }else if(step==='hostOffer'){
       b=`${I}${E}<div id="qrbox"></div>${codeBox}<div class="row"><button data-p="toscan" class="on" ${code?'':'disabled'}>Weiter: Antwort scannen</button></div>${pasteBox('Antwort-Code \u00fcbernehmen','paste')}`;
     }else if(step==='hostScan'){
