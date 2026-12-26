@@ -45,29 +45,30 @@ function markSaved(ids){const t=Date.now();let n=0;S.games.forEach(g=>{if(ids.in
 const teamMatches=tid=>matchList().filter(m=>(m.h==tid||m.a==tid)&&m.ss.some(x=>x.ev.length)).sort((a,b)=>matchDay(a.ss[0])-matchDay(b.ss[0]));
 function teamGame(tid,ids){const gs=S.games.filter(x=>(x.h==tid||x.a==tid)&&x.ev.length&&(!ids||ids.includes(x.m||x.id))).sort((a,b)=>a.ev[0].t-b.ev[0].t),ev=[],pts=[],sc={H:0,A:0};
  gs.forEach(g=>{const s=g.h==tid?'H':'A',map=k=>k==s?'H':'A',mir=p=>s=='H'?p:[20-p[0],11-p[1],20-p[2],11-p[3]].map(r2);
-  g.ev.forEach(e=>{const c=Object.assign({},e,{k:map(e.k),s:map(e.s)});if(e.pt)c.pt=map(e.pt);if(e.p)c.p=mir(e.p);ev.push(c)});
+  evQ(g).forEach(e=>{const c=Object.assign({},e,{k:map(e.k),s:map(e.s)});if(e.pt)c.pt=map(e.pt);if(e.p)c.p=mir(e.p);if(e.d)c.d=mir(e.d);ev.push(c)});
   g.pts.forEach(p=>pts.push({w:map(p.w),s:map(p.s),r:{H:p.r[s],A:p.r[opp(s)]}}));sc.H+=g.sc[s];sc.A+=g.sc[opp(s)]});
  return{vir:1,id:'vg',h:tid,a:'_opp',ev,pts,sc,set:1,ns:gs.length,nm:new Set(gs.map(g=>g.m||g.id)).size,st:{},lu:{H:[],A:[]},rot:{H:0,A:0},lib:{},sw:0,sel:ids||null,sets:gs.map(g=>({g,k:g.h==tid?'H':'A'}))}}
 function openTeam(tid,ids){const all=teamMatches(tid).map(m=>m.id);let sel=ids?all.filter(x=>ids.includes(x)):null;if(sel&&(!sel.length||sel.length==all.length))sel=null;
  UI.vg=teamGame(tid,sel);UI.stT='H';UI.an=1;tab='stats';lastTab7='stats'}
 const dshort=t=>new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});
 function tmBar(g0){const ms=teamMatches(g0.h);if(ms.length<2)return'';const sel=g0.sel||ms.map(m=>m.id),
+ /* Wie genau erfasst: nur zeigen, wenn sich die Spiele darin unterscheiden */tags=ms.map(m=>covTag(m.ss.filter(x=>x.ev.some(e=>e.act!='P')))),mixed=new Set(tags).size>1,
  isLast=n=>{const l=ms.slice(-n).map(m=>m.id);return!!g0.sel&&sel.length==l.length&&l.every(x=>sel.includes(x))},
  q=(v,l,on)=>`<button data-a='tmf' data-v='${v}' class='${on?'on':''}'>${l}</button>`;
- return`<div class='row mfil'><div class='seg'>${q('all','Alle '+ms.length+' Spiele',!g0.sel)}${ms.length>3?q(3,'Letzte 3',isLast(3)):''}${q(1,'Letztes',isLast(1))}</div>${ms.map(m=>{const home=m.h==g0.h;return`<button data-a='tmm' data-v='${m.id}' class='mchip${sel.includes(m.id)?' on':''}' aria-pressed='${sel.includes(m.id)}'><small>${dshort(matchDay(m.ss[0]))}</small> ${esc(tnm(home?m.a:m.h))} <b>${home?m.wH:m.wA}:${home?m.wA:m.wH}</b></button>`}).join('')}</div>`}
+ return`<div class='row mfil'><div class='seg'>${q('all','Alle '+ms.length+' Spiele',!g0.sel)}${ms.length>3?q(3,'Letzte 3',isLast(3)):''}${q(1,'Letztes',isLast(1))}</div>${ms.map((m,i)=>{const home=m.h==g0.h;return`<button data-a='tmm' data-v='${m.id}' class='mchip${sel.includes(m.id)?' on':''}' aria-pressed='${sel.includes(m.id)}'><small>${dshort(matchDay(m.ss[0]))}</small> ${esc(tnm(home?m.a:m.h))} <b>${home?m.wH:m.wA}:${home?m.wA:m.wH}</b>${mixed?` <em class='cov'>${tags[i]}</em>`:''}</button>`}).join('')}</div>`}
 
 /* ---------- Spielerinnen: Vergleich und Verlauf ---------- */
 /* list = [{g: Satz, k: Seite des Teams}]. Die Ereignisse werden auf Seite H vereinheitlicht */
 function plData(list){const R=new Map(),row=n=>{let r=R.get(n);if(!r)R.set(n,r={n,ev:[],sets:new Set(),ms:new Set()});return r};
- list.forEach(({g,k})=>{const part=new Set();((startLU(g)||{})[k]||[]).slice(1).forEach(n=>n&&part.add(n));((g.pair&&g.pair[k])||[]).forEach(p=>part.add(p.b));
-  g.ev.forEach(e=>{if(e.k==k&&e.pl&&e.act!='P'){row(e.pl).ev.push(Object.assign({},e,{k:'H',mid:g.m||g.id,sid:g.id}));part.add(e.pl)}});
+ list.forEach(({g,k})=>{const part=new Set(),evs=evQ(g);((startLU(g)||{})[k]||[]).slice(1).forEach(n=>n&&part.add(n));((g.pair&&g.pair[k])||[]).forEach(p=>part.add(p.b));
+  evs.forEach(e=>{if(e.k==k&&e.pl&&e.act!='P'){row(e.pl).ev.push(Object.assign({},e,{k:'H',mid:g.m||g.id,sid:g.id}));part.add(e.pl)}});
   if(g.ev.length)part.forEach(n=>{const r=row(n);r.sets.add(g.id);r.ms.add(g.m||g.id)})});
  return[...R.values()].map(r=>(r.s=pstat(r.ev,'H'),r))}
 const rate=(a,b)=>b?a/b:null;
 /* k Schluessel, g Gruppe, t Kopf, l Langname, v Wert, at Versuche (fuer Quoten), p Prozent, best hervorheben */
 const PM=[{k:'m',g:'',t:'Spiele',v:r=>r.ms.size},{k:'st',g:'',t:'Sätze',v:r=>r.sets.size},{k:'pts',g:'',t:'Pkt',l:'Punkte',v:r=>r.s.pts,best:1},{k:'pps',g:'',t:'Pkt/Satz',l:'Punkte je Satz',v:r=>rate(r.s.pts,r.sets.size),best:1,f:1},
  {k:'sn',g:'Aufschlag',t:'Ges',l:'Aufschläge',v:r=>r.s.S_},{k:'ace',g:'Aufschlag',t:'Ass',l:'Asse',v:r=>r.s.ace,best:1},{k:'se',g:'Aufschlag',t:'Fhl',l:'Aufschlagfehler',v:r=>r.s.se},{k:'sdr',g:'Aufschlag',t:'Druck',l:'Aufschlag mit Druck',v:r=>rate(r.s.sp,r.s.S_),at:r=>r.s.S_,p:1,best:1},
- {k:'rn',g:'Annahme',t:'Ges',l:'Annahmen',v:r=>r.s.R_},{k:'rpos',g:'Annahme',t:'Pos',l:'Annahme positiv',v:r=>rate(r.s.rpos,r.s.R_),at:r=>r.s.R_,p:1,best:1},{k:'rperf',g:'Annahme',t:'Perf',l:'Annahme perfekt',v:r=>rate(r.s.rperf,r.s.R_),at:r=>r.s.R_,p:1,best:1},{k:'re',g:'Annahme',t:'Fhl',l:'Annahmefehler',v:r=>r.s.re},
+ {k:'rn',g:'Annahme',t:'Ges',l:'Annahmen',v:r=>r.s.R_},{k:'rpos',g:'Annahme',t:'Pos',l:'Annahme positiv',v:r=>rate(r.s.rpos,r.s.R_),at:r=>r.s.R_,p:1,best:1},{k:'rperf',g:'Annahme',t:'Perf',l:'Annahme perfekt',v:r=>rate(r.s.rperf,r.s.Rf),at:r=>r.s.Rf,p:1,best:1},{k:'re',g:'Annahme',t:'Fhl',l:'Annahmefehler',v:r=>r.s.re},
  {k:'an',g:'Angriff',t:'Ges',l:'Angriffe',v:r=>r.s.A_},{k:'kill',g:'Angriff',t:'Kill',l:'Angriff Punktquote',v:r=>rate(r.s.ak,r.s.A_),at:r=>r.s.A_,p:1,best:1},{k:'eff',g:'Angriff',t:'Eff',l:'Angriff Effizienz',v:r=>r.s.A_?r.s.eff:null,at:r=>r.s.A_,p:1,best:1},
  {k:'bp',g:'Block',t:'Pkt',l:'Blockpunkte',v:r=>r.s.bp,best:1},{k:'dn',g:'Abwehr',t:'Ges',l:'Abwehraktionen',v:r=>r.s.D_},{k:'dpos',g:'Abwehr',t:'Pos',l:'Abwehr positiv',v:r=>rate(r.s.dpos,r.s.D_),at:r=>r.s.D_,p:1,best:1}];
 const MINQ=5,PCC=['#003781','#e8710a','#0a8f5b','#8e44ad'];
@@ -78,15 +79,18 @@ function plSorted(g0,k){const rows=plData(plList(g0,k)),o=UI.ps||{c:'pts',d:-1},
  rows.sort((a,b)=>{if(!m)return(a.n-b.n)*o.d;const x=m.v(a),y=m.v(b);if(x==null||y==null)return(x==null)-(y==null)||a.n-b.n;return(x-y)*o.d||a.n-b.n});return rows}
 function playersHtml(g0,k){const rows=plSorted(g0,k),side=g0.vir?'H':k;if(!rows.length)return`<p class='fine'>Noch keine Aktionen erfasst.</p>`;
  const cols=plCols(rows),o=UI.ps||{c:'pts',d:-1},pick=(UI.pc||[]).filter(n=>rows.some(r=>r.n==n)),nm=n=>esc(pn(g0,side,n))||'';
- const best={};cols.forEach(m=>{if(!m.best)return;const vs=rows.filter(r=>!m.at||m.at(r)>=MINQ).map(m.v).filter(v=>v!=null&&v>0);if(vs.length>1)best[m.k]=Math.max(...vs)});
+ /* Block oder Abwehr nicht ueberall erfasst: Spalten markieren, bei gemischter Erfassung keinen Bestwert hervorheben */
+ const part=depth(covSets(g0)).part,inc=m=>part.blk&&['pts','pps','bp'].includes(m.k)?part.blk:part.dig&&['dn','dpos'].includes(m.k)?part.dig:0;
+ const best={};cols.forEach(m=>{if(!m.best||inc(m)==2&&m.k!='dpos')return;const vs=rows.filter(r=>!m.at||m.at(r)>=MINQ).map(m.v).filter(v=>v!=null&&v>0);if(vs.length>1)best[m.k]=Math.max(...vs)});
  const groups=cols.reduce((a,m)=>{const l=a[a.length-1];if(l&&l.g==m.g)l.n++;else a.push({g:m.g,n:1});return a},[]),
  th=(key,label,cls)=>`<th data-a='pss' data-v='${key}' class='srt ${cls||''}${o.c==key?' cur':''}'>${label}${o.c==key?(o.d<0?' ▼':' ▲'):''}</th>`,
  td=(m,r)=>{const v=m.v(r),few=m.at&&m.at(r)>0&&m.at(r)<MINQ;return`<td class='${best[m.k]!==undefined&&v==best[m.k]&&!few?'top':''}${few?' few':''}'>${pfmt(m,v)}</td>`},
  all={n:0,sets:new Set(plList(g0,k).filter(x=>x.g.ev.length).map(x=>x.g.id)),ms:new Set(plList(g0,k).filter(x=>x.g.ev.length).map(x=>x.g.m||x.g.id)),s:pstat([].concat(...rows.map(r=>r.ev)),'H')};
  let h=`<p class='fine'>Spalte antippen zum Sortieren. Zwei bis vier Spielerinnen antippen für den direkten Vergleich. Fett unterlegt = Bestwert (Quoten ab ${MINQ} Versuchen, darunter blass).</p>
- <div class='sx'><table class='pt'><tr><th></th>${groups.map(x=>`<th colspan='${x.n}' class='grp'>${x.g}</th>`).join('')}</tr><tr>${th('n','Spielerin','l')}${cols.map(m=>th(m.k,m.t)).join('')}</tr>
+ <div class='sx'><table class='pt'><tr><th></th>${groups.map(x=>`<th colspan='${x.n}' class='grp'>${x.g}</th>`).join('')}</tr><tr>${th('n','Spielerin','l')}${cols.map(m=>th(m.k,m.t+(inc(m)&&m.k!='dpos'?'*':''))).join('')}</tr>
  ${rows.map(r=>{const i=pick.indexOf(r.n);return`<tr data-a='pcmp' data-n='${r.n}' class='${i>=0?'sel':''}'><td class='l'>${i>=0?`<i class='dot' style='background:${PCC[i]}'></i>`:''}<b>#${r.n}</b> ${nm(r.n)} <small>${posOf(g0,side,r.n)||''}</small></td>${cols.map(m=>td(m,r)).join('')}</tr>`}).join('')}
  <tr class='tot'><td class='l'><b>Team</b></td>${cols.map(m=>`<td>${pfmt(m,m.v(all))}</td>`).join('')}</tr></table></div>
+ ${cols.some(m=>inc(m)&&m.k!='dpos')?`<p class='fine'>* unvollständig: ${part.blk?'Block':''}${part.blk&&part.dig?' und ':''}${part.dig?'Abwehr':''} nicht in allen Sätzen erfasst.</p>`:''}
  <div class='row'><button data-a='pcsv'>${ic('export')}Tabelle als CSV</button>${pick.length?`<button data-a='pcx'>Auswahl aufheben</button>`:''}</div>`;
  /* Direktvergleich */
  if(pick.length>1){const sel=pick.map(n=>rows.find(r=>r.n==n));
@@ -103,7 +107,8 @@ function playersHtml(g0,k){const rows=plSorted(g0,k),side=g0.vir?'H':k;if(!rows.
   <div class='sx'><table class='pt trm'><tr><th class='l'>Spielerin</th>${tc.map(c=>`<th>${c.l}<small>${esc(c.s)}</small></th>`).join('')}</tr>${grid.map(x=>`<tr><td class='l'><b>#${x.r.n}</b> ${nm(x.r.n)}</td>${x.c.map(c=>cell(c,1)).join('')}</tr>`).join('')}<tr class='tot'><td class='l'><b>Team</b></td>${team.map(c=>cell(c,0)).join('')}</tr></table></div>`}
  return h}
 function plCsv(g0,k){const rows=plSorted(g0,k),side=g0.vir?'H':k,cols=plCols(rows),q=v=>'"'+String(v).replace(/"/g,'""')+'"';
- return'\ufeff'+[['Nr','Name','Position',...cols.map(m=>(m.l||m.t)+(m.p?' %':''))]].concat(rows.map(r=>[r.n,pn(g0,side,r.n),posOf(g0,side,r.n)||'',...cols.map(m=>{const v=m.v(r);return v==null?'':m.p?Math.round(v*100):m.f?v.toFixed(2).replace('.',','):v})])).map(l=>l.map(q).join(';')).join('\n')}
+ const part=depth(covSets(g0)).part,inc=m=>part.blk&&['pts','pps','bp'].includes(m.k)||part.dig&&m.k=='dn';
+ return'\ufeff'+[['Nr','Name','Position',...cols.map(m=>(m.l||m.t)+(m.p?' %':'')+(inc(m)?' (unvollstaendig)':''))]].concat(rows.map(r=>[r.n,pn(g0,side,r.n),posOf(g0,side,r.n)||'',...cols.map(m=>{const v=m.v(r);return v==null?'':m.p?Math.round(v*100):m.f?v.toFixed(2).replace('.',','):v})])).map(l=>l.map(q).join(';')).join('\n')}
 
 /* ---------- Coach-Info: was jetzt ansagen? ---------- */
 function briefData(g,k){const o=opp(k),ev=g.ev,st=pstat(ev,k),so=pstat(ev,o),name=(s,n)=>'#'+n+' '+pn(g,s,n),
@@ -130,9 +135,10 @@ function briefHtml(){const g0=G();if(!g0){UI.brief=null;return''}const b=UI.brie
  return`<div class='ov'><div class='pnl brief'><h3>Coach-Info</h3><div class='row'><div class='seg'>${['H','A'].map(x=>`<button data-a='bk' data-v='${x}' class='${k==x?'on':''}'>für ${esc(teamName(g0,x))}</button>`).join('')}</div><div class='seg'>${[['set','Satz '+g0.set],['match','ganzes Spiel']].map(([v,l])=>`<button data-a='bsc' data-v='${v}' class='${b.sc==v?'on':''}'>${l}</button>`).join('')}</div></div>
  ${d.h.length?`<ol class='tips'>${d.h.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<p class='fine'>Noch keine auffälligen Muster. Die Hinweise erscheinen, sobald genug Aktionen erfasst sind.</p>`}
  <table class='bf'><tr><th></th><th>${esc(teamName(g,k))}</th><th>${esc(teamName(g,d.o))}</th></tr>
- ${row('Punkte',g.sc[k],g.sc[d.o])}${row('Aufschlag Ass / Fehler',s.ace+' / '+s.se,t.ace+' / '+t.se)}${row('Annahme positiv',pc(s.rpos,s.R_),pc(t.rpos,t.R_))}${row('Angriff Punktquote',pc(s.ak,s.A_),pc(t.ak,t.A_))}${row('Angriff Fehler + geblockt',s.ae+s.ab,t.ae+t.ab)}${row('Blockpunkte',s.bp,t.bp)}</table>
+ ${row('Punkte',g.sc[k],g.sc[d.o])}${row('Aufschlag Ass / Fehler',s.ace+' / '+s.se,t.ace+' / '+t.se)}${row('Annahme positiv',pc(s.rpos,s.R_),pc(t.rpos,t.R_))}${row('Angriff Punktquote',pc(s.ak,s.A_),pc(t.ak,t.A_))}${row('Angriff Fehler + geblockt',s.ae+s.ab,t.ae+t.ab)}${row('Blockpunkte',t.ab,s.ab)}</table>
+ ${(dp=>dp.short.length?`<p class='fine'>Erfassung: ${dp.short.join(', ')}.</p>`:'')(depth(b.sc=='match'?covSets(g0):[g0].filter(x=>x.ev.length)))}
  <p class='fine'>Punkte durch eigene Fehler verschenkt: ${ops}. Die Hinweise sind Faustregeln aus den erfassten Zahlen, kein Ersatz für den Blick aufs Feld.</p>
- <div class='row'>${VIEW?'':"<button data-a='qrsnd'>Ans Handy (QR-Code)</button>"}<button class='on' data-a='bx'>Schließen</button></div></div></div>`}
+ <div class='row'>${VIEW?'':"<button data-a='qrsnd'>Ans Handy (QR-Code) <em class='xp'>experimentell</em></button>"}<button class='on' data-a='bx'>Schließen</button></div></div></div>`}
 
 /* ---------- Aktionen ---------- */
 function anImport(txt){let j;try{j=JSON.parse(txt)}catch(e){msg='Import fehlgeschlagen: kein gültiges JSON.';render();return}
@@ -180,8 +186,8 @@ const winOf=e=>e.act=='P'?e.k:e.res=='='&&'SABD'.includes(e.act)?opp(e.k):e.res=
 function toSteps(g,jr){jr=jr||g.jr||[];const out=[];let cur=null,ji=0;
  const flush=i=>{while(ji<jr.length&&jr[ji].at<=i){const j=Object.assign({},jr[ji++]);delete j.at;(cur?cur.ev:out).push({j})}};
  for(let i=0;i<g.ev.length;i++){const e=g.ev[i];flush(i);if(!cur){cur={ev:[],w:''}}cur.ev.push(copy(e));
-  if(e.pt){/* Ass: die Annahme steht hinter dem Punkt und gehoert noch dazu */
-   const nx=g.ev[i+1];if(e.act=='S'&&nx&&nx.act=='R'&&!nx.pt&&nx.k!=e.k){cur.ev.push(copy(nx));i++}
+  if(e.pt){/* Ass: die Annahme steht hinter dem Punkt und gehoert noch dazu. Ebenso der Block hinter einem Punktangriff (Block-Aus) */
+   const nx=g.ev[i+1];if(nx&&!nx.pt&&nx.k!=e.k&&(e.act=='S'&&nx.act=='R'||e.act=='A'&&nx.act=='B')){cur.ev.push(copy(nx));i++}
    cur.w=e.pt;out.push(cur);cur=null}}
  if(cur)out.push(cur);cur=null;flush(1e9);return out}
 
@@ -263,7 +269,7 @@ function korApply(d,steps,mut){const base=copy(d.g);if(mut)mut(base);const{x,war
  UI.kor.undo.push(JSON.stringify(d.g0));if(UI.kor.undo.length>20)UI.kor.undo.shift();x.rev=(d.g0.rev||0)+1;S.games[i]=x;pend={};UI.se=null;
  msg='Korrigiert: '+teamName(x,'H')+' '+x.sc.H+':'+x.sc.A+' '+teamName(x,'A')+'.'+(warn.length?' Bitte die markierten Ballwechsel prüfen.':'')+(d.g0.done&&!x.done?' Der Satz ist damit wieder offen.':'')}
 function korClose(){const o=UI.kor;if(!o)return;UI.kor=null;const g=S.games.find(x=>x.id==o.id);if(g&&g.done&&(o.fromSe||!o.wasDone)&&g.id==S.cur&&!g.end)UI.se=g.id}
-const evHtml=e=>e.act=='P'?`<i class='kev ${e.k}'>Punkt ohne Aktion</i>`:`<i class='kev ${e.k}'>${kl(e.k)} #${e.pl} ${AL7[e.act]||e.act} <b style='color:${QC[e.res]||'inherit'}'>${e.res}</b></i>`;
+const evHtml=e=>e.act=='P'?`<i class='kev ${e.k}'>Punkt ohne Aktion</i>`:`<i class='kev ${e.k}'>${kl(e.k)} #${e.pl} ${AL7[e.act]||e.act} <b style='color:${QC[e.res]||'inherit'}'>${e.res}</b>${e.d?' (Block)':''}</i>`;
 const rallyHtml=st=>st.ev.filter(q=>!q.j&&q.act!='E').map(evHtml).join('')+st.ev.filter(q=>q.j).map(q=>`<i class='kev'>${jText(korG,q.j)}</i>`).join('');
 let korG=null;
 /* Stand vor jedem Schritt */
@@ -280,8 +286,8 @@ function endEv(ed){const a=acts(ed);for(let i=a.length-1;i>=0;i--){const e=a[i];
 function couple(ed,e){const list=ed.ev,i=list.indexOf(e),drop=q=>{const j=list.indexOf(q);if(j>=0)list.splice(j,1)};
  if(e.act=='R'){const s=acts(ed).find(q=>q.act=='S');if(s)s.res=R2S[e.res]}
  if(e.act=='S'){let r=acts(ed).find(q=>q.act=='R');if(e.res=='='){if(r)drop(r)}else{if(!r){r={t:e.t,k:opp(e.k),pl:ed.pre.lu[opp(e.k)][6],act:'R',res:'',to:e.to||0};list.splice(i+1,0,r)}if(!(e.res=='-'&&'#+'.includes(r.res||'?')))r.res=S2R[e.res]}}
- if(e.act=='A'){const b=list[i+1];if(b&&b.act=='B'){if(e.res=='/')b.res='#';else if(b.res=='#')drop(b)}}
- if(e.act=='B'){const a=list.slice(0,i).reverse().find(q=>q.act=='A');if(a){if(e.res=='#')a.res='/';else if(a.res=='/')a.res='-'}}}
+ if(e.act=='A'){const b=list[i+1];if(b&&b.act=='B'){if(e.res=='/')b.res='#';else if(b.res=='#')drop(b);else if(e.res=='#'){if(b.res!='/')b.res='-'}else if(b.res=='/')b.res=e.res=='!'?'!':'+'}}
+ if(e.act=='B'){const a=list.slice(0,i).reverse().find(q=>q.act=='A');if(a){if(e.res=='#')a.res='/';else if(e.res=='/')a.res='#';else if(a.res=='/')a.res='-'}}}
 function setWin(ed,w){ed.w=w;const e=endEv(ed);if(!e||winE(e)==w)return;
  if(e.k==w)e.res='SAB'.includes(e.act)?'#':'!';else e.res='=';couple(ed,e)}
 /* Bearbeiteten Ballwechsel in die Schrittliste uebernehmen */

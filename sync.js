@@ -305,10 +305,10 @@ const SYNC=(()=>{
     const g=!VIEW&&typeof G==='function'?G():null,send_=!!g;
     const reading=VIEW?`<p><b>Dieses Ger\u00e4t liest nur.</b> ${rx?'Stand von '+hm(rx.ts)+' Uhr.':''}</p><div class="row"><button data-p="qrscan" class="on">Neu scannen</button><button data-p="leave" class="bad">Beenden, eigene Daten laden</button></div>`:'';
     if(VIEW)return`${E}${reading}`;
-    return`${E}<section class="pk"><h4>Per QR-Code <small>geht immer</small></h4>
+    return`${E}<section class="pk"><h4>Per QR-Code <small>ohne Netz</small> <em class="xp">experimentell</em></h4>
       <p>Ohne WLAN, ohne Hotspot, ohne Internet. Der Stand wird auf Knopfdruck \u00fcbertragen, z. B. in Auszeit und Satzpause.</p>
       <div class="row"><button data-p="qrshow" class="${send_?'on':''}">Stand zeigen<small>Ger\u00e4t, das erfasst</small></button><button data-p="qrscan" class="${send_?'':'on'}">Stand scannen<small>Ger\u00e4t, das liest</small></button></div></section>
-      <section class="pk"><h4>Live mitlesen <small>nur im gemeinsamen WLAN</small></h4>
+      <section class="pk"><h4>Live mitlesen <small>nur im gemeinsamen WLAN</small> <em class="xp">experimentell</em></h4>
       <p>Beide Ger\u00e4te sind Gast im selben WLAN: Router oder Hotspot eines <b>dritten</b> Ger\u00e4ts. <b>Nicht</b> m\u00f6glich, wenn iPad oder iPhone selbst den Hotspot stellt.</p>
       <div class="row"><button data-p="host">Live erfassen<small>iPad</small></button><button data-p="client">Live mitlesen<small>iPhone</small></button></div>
       <details><summary>Live klappt nicht?</summary><p>Hat das WLAN kein Internet, auf beiden Ger\u00e4ten die Mobilen Daten ausschalten. Manche Hallen-WLANs sperren die Verbindung zwischen Ger\u00e4ten. Dann per QR-Code \u00fcbertragen.</p></details></section>

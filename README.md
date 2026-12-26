@@ -4,9 +4,9 @@ Volleyball-Scouting für die Trainerbank. Aufschlag, Annahme, Angriff, Block und
 
 AlliScout ist eine Web-App (PWA) für iPad, iPhone, Android und Desktop-Browser. Nach dem ersten Laden funktioniert sie **ohne Internet**, alle Daten bleiben auf dem eigenen Gerät.
 
-**Version 0.9 (Beta)** · Stand 26.12.2026 · [Versionshistorie](#versionshistorie)
+**Version 1.0** · Stand 26.12.2026 · [Versionshistorie](#versionshistorie)
 
-Noch nicht in der Halle getestet, deshalb noch keine 1.0.
+Was als *experimentell* gekennzeichnet ist, hängt von Netz, Kamera oder fremden Programmen ab und ist noch nicht unter echten Bedingungen bestätigt.
 
 ## Was die App kann
 
@@ -17,6 +17,7 @@ Noch nicht in der Halle getestet, deshalb noch keine 1.0.
 
 **Erfassen**
 - Aufschlag und Angriff als Linie, Zonen 1–9 mit Unterfeldern A–D
+- Ball am Block: eine zweite Linie zeigt, wohin er abprallt (Profil Fortgeschritten)
 - Rotation, Läufer, Aufschlagrecht, Libero und Satzende führt die App selbst
 - Wechsel mit Regelprüfung, auch die außergewöhnliche Auswechslung nach dem 6. Wechsel
 - Auszeiten, Coach-Info für Auszeit und Satzpause
@@ -27,11 +28,13 @@ Noch nicht in der Halle getestet, deshalb noch keine 1.0.
 - Statistikbogen, Effizienz, Zuspielverteilung, Radar
 - Spielerinnen vergleichen (Tabelle, Direktvergleich, Verlauf)
 - Teamanalyse über mehrere Spiele, fürs eigene Team oder den Gegner
+- Ausgang am Block je Angreiferin
+- Hinweis, wenn Sätze oder Spiele unterschiedlich genau erfasst sind
 
 **Sichern und teilen**
-- Ein ZIP mit allem (Spieldaten, Kader, CSV für den Videoabgleich, DVW, Statistikbogen)
+- Ein ZIP mit allem (Spieldaten, Kader, CSV für den Videoabgleich, DVW *(experimentell)*, Statistikbogen)
 - Statistikbogen als PDF, Übergabe per AirDrop
-- Stand auf ein zweites Gerät per QR-Code, ganz ohne Netz, oder live im gemeinsamen WLAN
+- *Experimentell:* Stand auf ein zweites Gerät per QR-Code, ganz ohne Netz, oder live im gemeinsamen WLAN
 
 **Lernen**
 - Grundlagen, geführtes Üben am Spielfeld, Bewertungstrainer, Checkliste fürs erste Spiel
@@ -59,6 +62,22 @@ Zum Ausprobieren liegen unten auf der Startseite drei Testspiele. Beim Laden wer
 | Seiten wechseln | **Seiten** |
 | Spiel vorzeitig beenden | **Beenden** |
 
+## Ball am Block
+
+Gilt mit eingeschaltetem Block (Profil Fortgeschritten).
+
+1. Angriffslinie bis zum Netz ziehen.
+2. Zweite Linie vom Netz dorthin ziehen, wo der Ball landet.
+3. Einen von zwei Knöpfen antippen:
+
+| Ball fliegt | Knöpfe |
+|---|---|
+| ins Aus | Block-Aus · Noch erreicht |
+| ins Feld hinter dem Block | Punkt · Abgewehrt |
+| zurück zur Angreiferin | Blockpunkt · Gesichert |
+
+Die Blockerin schlägt die App vor, ein Antippen am Netz wählt eine andere. **Ohne Block** verwirft die zweite Linie. Ohne Berührung bleibt alles wie bisher: eine Linie, eine Bewertung.
+
 ## Fehler korrigieren
 
 | Situation | Weg |
@@ -85,17 +104,27 @@ Nach jeder Änderung rechnet die App den Satz neu durch. Mit ⚠ markierte Ballw
 | | Einfach | Standard | Fortgeschritten |
 |---|---|---|---|
 | Bewertung | + ! - = | # + ! - / = | # + ! - / = |
-| Aufschlag- und Angriffsart | – | ja | ja |
-| Block, Abwehr, Zuspiel-Tempo | – | – | ja |
+| Aufschlag- und Angriffsart | ja | ja | ja |
+| Block mit Abpraller, Abwehr, Zuspiel-Tempo | – | – | ja |
 | Anzahl Blockspielerinnen, Laufweg Mittelblock | – | – | ja |
+
+Float und Hart sind vorgewählt und zählen ohne Antippen. Eine andere Art tippst du nur an, wenn es auf dem Feld anders war.
 
 Jeder Punkt lässt sich einzeln schalten. „Einfach“ schafft eine Person allein, für „Fortgeschritten“ braucht es Übung oder eine zweite Person.
 
+**Vergleichbarkeit:** Die App merkt sich bei jeder Aktion, was eingeschaltet war. Sind Sätze oder Spiele unterschiedlich genau erfasst, steht über der Auswertung ein Hinweis, und unvollständige Spalten sind mit * markiert.
+
+- In jedem Profil vergleichbar: Spielstand, Kill-Quote, Angriffseffizienz, Asse, Fehler, positive Annahme
+- Ohne Block fehlen Blockpunkte je Spielerin, auch in den Punkten. 0 heißt dann nicht „kein Block“
+- Die einfache Bewertung kennt keine perfekte Annahme und keinen Überpass
+
 ## Zwei Geräte verbinden
+
+*Experimentell:* Beide Wege sind noch nicht mit echten Geräten in der Halle bestätigt.
 
 Oben auf **Koppeln** tippen. Beide Wege kommen ohne Internet und ohne Server aus.
 
-**Stand per QR-Code (geht immer)**
+**Stand per QR-Code (ohne Netz)**
 
 1. Erfassungsgerät: **Stand zeigen**. Die Codes wechseln von selbst.
 2. Zweites Gerät: **Stand scannen** und draufhalten, bis alle Teile da sind.
@@ -146,12 +175,27 @@ Sicherungen und Exporte enthalten Namen und Trikotnummern:
 
 ## Bekannte Grenzen
 
+- Noch nicht in der Halle erprobt.
 - An echten Geräten noch nicht bestätigt: Ziehen mit dem Finger, Drucken und PDF, ZIP-Download, AirDrop, QR-Übertragung mit echter Kamera, Bildschirm-an. Antippen geht immer als Ersatz zum Ziehen.
-- Die DVW-Datei ist noch nicht in einem Zielprogramm geprüft.
+- Der DVW-Export ist *experimentell*: noch nicht in einem Zielprogramm geprüft.
+- Wohin der Ball vom Block abprallt, steht in der CSV, nicht in der DVW-Datei.
 - Nur ein Gerät erfasst, das zweite liest nur.
 - Die App nur in einem Fenster oder Tab öffnen.
 
 ## Versionshistorie
+
+### 1.0 (26.12.2026)
+
+- Float und Hart sind in jedem Profil vorgewählt; die Art-Knöpfe gibt es jetzt auch im Profil „Einfach“
+- Stand per QR-Code, Live mitlesen und DVW-Export als *experimentell* gekennzeichnet
+
+### 0.9, Block und Vergleichbarkeit (26.12.2026)
+
+- **Neu:** Ball am Block mit zweiter Linie erfassen: Block-Aus, Punkt ins Feld, abgewehrt, gesichert, Blockpunkt
+- Abpraller in den Heatmaps, eigene Tabelle unter „Effizienz“, neue Spalte in der CSV
+- **Neu:** Hinweise, wenn die Auswertung Sätze oder Spiele mit unterschiedlicher Erfassungstiefe mischt
+- Behoben: Die vorgeschlagene Blockerin passt jetzt zur Position am Netz
+- Behoben: Blockpunkte in der Coach-Info ohne Block-Erfassung
 
 ### 0.9, Kopplung überarbeitet (26.12.2026)
 
@@ -181,9 +225,7 @@ Sicherungen und Exporte enthalten Namen und Trikotnummern:
 
 Erste Beta: Erfassung mit Linien und Zonen, Rotation und Libero, Profile, Statistik und Teamanalyse, Export, zweites Gerät, Lernbereich.
 
-### Bis zur 1.0
-
-Die App ist noch nicht in der Halle getestet, deshalb bleibt es bei 0.9. 1.0 wird die Version, die diese Punkte besteht:
+### Noch zu prüfen
 
 - [ ] Ein ganzes Testspiel auf dem iPad ohne Datenverlust und ohne Neuladen
 - [ ] Spielstand, Sätze und Wechsel stimmen mit dem Spielberichtsbogen überein

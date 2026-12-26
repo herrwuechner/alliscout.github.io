@@ -96,7 +96,7 @@ nav button .navs{display:none}
 .bn i{font-style:normal}
 /* Popover */
 .ov .pnl{max-width:92vw;max-height:92vh;overflow:auto}.pnl.help{width:min(94vw,760px);font-size:16px;gap:8px}.pnl.help h3{margin:0}
-.tgl{display:flex;gap:10px;align-items:flex-start}.tgl input{width:26px;height:26px;margin-top:4px}.tgl small{display:block;color:#587089}
+.tgl{display:flex;gap:10px;align-items:flex-start}.tgl input{margin-top:2px}.tgl small{display:block;color:#587089}
 .kor{min-width:min(92vw,520px)}
 details>summary{cursor:pointer;padding:8px 2px;min-height:40px}
 /* Statistik */.seg button{min-height:42px}
@@ -141,7 +141,8 @@ th{background:#e3edf8!important;color:#003781}
 /* v9: Apple-Rundungen (kontinuierliche Ecken, iOS-Radien) */
 :root{--r-s:10px;--r-m:14px;--r-l:20px;--r-xl:28px}
 button,input,select,textarea,.filebtn,.seg,.kb{border-radius:var(--r-m)}
-input[type=checkbox]{border-radius:6px}
+/* ein Mass fuer alle Haekchen: sonst staucht langer Text daneben die Kaestchen unterschiedlich stark */
+input[type=checkbox]{border-radius:6px;width:24px;height:24px;min-width:24px;min-height:0;flex:none;padding:0;accent-color:#003781}
 .tc,.sb2,.guide,.strip,.bn,details,.sx,.cell,.tick span,.live .strip button,.pnl .tgl,.tgl2{border-radius:var(--r-l)}
 .bn,.tick span,.strip button,.rate2 button{border-radius:var(--r-m)}
 .pnl{border-radius:var(--r-xl)}
@@ -303,7 +304,7 @@ small,.fine,.msg{font-weight:600}
 .mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #e2eaf3;padding:8px 0;flex-wrap:wrap}.mi{display:flex;flex-direction:column;min-width:220px;flex:1}.mi b{font-size:18px}.mi span{font-size:14px;color:#587089}
 .mb{display:flex;gap:6px;flex-wrap:wrap}.mb button{min-height:44px}.mb button.bad,.row button.bad{color:#b3202e}
 @media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}.tests{grid-template-columns:1fr}}
-.vh{font-size:20px;color:#003781;align-self:center}.own{display:flex;gap:8px;align-items:center;min-height:36px;font-weight:600}.own input{width:22px;height:22px;min-height:0}
+.vh{font-size:20px;color:#003781;align-self:center}.own{display:flex;gap:8px;align-items:center;min-height:36px;font-weight:600}
 .fmtb{font-size:14px}
 /* ===== Zusatzzeile der Erfassung ===== */
 .optrow{display:flex;gap:14px;flex-wrap:wrap}.optrow .strip{flex:1;min-width:260px}.optrow .strip button{max-width:110px}.nbs button{min-width:44px}
@@ -316,7 +317,7 @@ small,.fine,.msg{font-weight:600}
 .lesson{background:#fff;border:1px solid #cdd9e6;border-radius:var(--r-l,14px);padding:6px 18px 14px;margin:10px 0}.lesson h2{color:#003781;margin:10px 0}
 .lpic{display:block;width:100%;max-width:520px;margin:6px auto;border-radius:10px}
 .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chain span{background:#e2eaf3;border-radius:16px;padding:6px 12px;font-weight:700}.chain i{font-style:normal;color:#587089}
-.chk{list-style:none;padding:0;margin:0}.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.chk input{width:22px;height:22px;min-height:0;flex:none}
+.chk{list-style:none;padding:0;margin:0}.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
 .scen{font-size:20px;font-weight:600}.qzr button.ok{outline:4px solid #1e9e4a}.qzr button.no{outline:4px solid #d62839}.qzr button.dim{opacity:.35}
 .fb{border-radius:var(--r-m,10px);padding:8px 12px}.fb.ok{background:#e3f5e9}.fb.no{background:#fde8e8}
 /* ===== Üben am Feld ===== */
@@ -422,7 +423,7 @@ table.trm th small{display:block;margin:0 auto;font-weight:400;font-size:10.5px;
 .pnl.dlg .col{margin-top:12px}
 .pnl.dlg ul{margin:6px 0;padding-left:20px}
 .dchk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
-.dchk input{width:22px;height:22px;min-height:0;flex:none;margin:0}
+.dchk input{margin:0}
 .dchk b{display:block;font-weight:600}
 .dchk small{display:block;color:var(--mu)}
 .dchk.dis{opacity:.55}
@@ -495,3 +496,12 @@ table.trm th small{display:block;margin:0 auto;font-weight:400;font-size:10.5px;
 .det{flex-shrink:0;border:1px solid #cdd9e6;background:#f6f9fc;padding:0 12px;margin:8px 0}.det>summary{padding:11px 0;color:#003781;font-weight:700}.det>div{padding:0 0 12px}
 .mini button{width:auto;min-height:32px;padding:0 10px;gap:5px}.mini small{font-size:13px;font-weight:600}
 .det .kquick{border:0;padding:0;margin:0}.det .row{margin:6px 0}
+
+/* Block-Abpraller und Erfassungstiefe */
+.rate2.dfl button{min-height:64px}.rate2.dfl button.dflx{flex:0 0 auto;--c:#8a98a8;font-weight:600}.rate2 .dflx .ic{margin:0 auto 2px;display:block}
+.depth{margin:6px 0;padding:8px 10px;border:1px solid #cfd9e6;border-radius:10px;background:#f4f7fb;font-size:14px;color:#10253d}.depth.warn{background:#fff5d6;border-color:#e2b33a}
+.depth summary{cursor:pointer}.depth ul{margin:6px 0 0;padding-left:18px}.depth p{margin:6px 0 0}
+.mchip .cov{font-style:normal;font-size:12px;border:1px solid currentColor;border-radius:6px;padding:0 4px;opacity:.8}
+
+/* v1.0: Kennzeichnung experimenteller Funktionen */
+.xp{display:inline-block;vertical-align:middle;font:700 .72rem/1 'Barlow Semi Condensed',sans-serif;font-style:normal;letter-spacing:.02em;text-transform:none;color:#6b4300;background:#ffe9b8;border:1px solid #e0b154;border-radius:999px;padding:3px 7px;margin-left:4px;white-space:nowrap}
