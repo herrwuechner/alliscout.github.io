@@ -132,7 +132,7 @@ function briefHtml(){const g0=G();if(!g0){UI.brief=null;return''}const b=UI.brie
  <table class='bf'><tr><th></th><th>${esc(teamName(g,k))}</th><th>${esc(teamName(g,d.o))}</th></tr>
  ${row('Punkte',g.sc[k],g.sc[d.o])}${row('Aufschlag Ass / Fehler',s.ace+' / '+s.se,t.ace+' / '+t.se)}${row('Annahme positiv',pc(s.rpos,s.R_),pc(t.rpos,t.R_))}${row('Angriff Punktquote',pc(s.ak,s.A_),pc(t.ak,t.A_))}${row('Angriff Fehler + geblockt',s.ae+s.ab,t.ae+t.ab)}${row('Blockpunkte',s.bp,t.bp)}</table>
  <p class='fine'>Punkte durch eigene Fehler verschenkt: ${ops}. Die Hinweise sind Faustregeln aus den erfassten Zahlen, kein Ersatz für den Blick aufs Feld.</p>
- <div class='row'><button class='on' data-a='bx'>Schließen</button></div></div></div>`}
+ <div class='row'>${VIEW?'':"<button data-a='qrsnd'>Ans Handy (QR-Code)</button>"}<button class='on' data-a='bx'>Schließen</button></div></div></div>`}
 
 /* ---------- Aktionen ---------- */
 function anImport(txt){let j;try{j=JSON.parse(txt)}catch(e){msg='Import fehlgeschlagen: kein gültiges JSON.';render();return}

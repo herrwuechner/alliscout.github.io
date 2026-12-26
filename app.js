@@ -368,7 +368,7 @@ function setEnd(g){UI.se=null;
   const s=startLU(g);UI.su={h:g.h,a:g.a,set:g.set+1,srv:g.f=='H'?'A':'H',lh:s.H.slice(),la:s.A.slice(),sh:g.st.H,sa:g.st.A,sw:g.sw?0:1,m:g.m||g.id,zm:{H:g.st.H,A:g.st.A},s2:Object.assign({},g.s2||{}),lo:Object.assign({},g.lout||{}),lp:{}};for(const k of['H','A']){const P=libPlan(g,k);UI.su.lp[k]={t:k=='H'?g.h:g.a,a:P.a,d:P.d,sa:P.sa.slice(),sd:P.sd.slice(),on:P.on}}
   tab='setup';msg='Satz '+g.set+' beendet ('+g.sc.H+':'+g.sc.A+'). Startaufstellung des letzten Satzes ist vorbelegt, Seiten sind getauscht. Bitte Aufstellung für Satz '+UI.su.set+' prüfen und starten.'}
 function sePanel(g){const ss=setsOf(g),wH=ss.filter(x=>x.done&&x.sc.H>x.sc.A).length,wA=ss.filter(x=>x.done&&x.sc.A>x.sc.H).length,fin=wH>=fmtOf(g).w||wA>=fmtOf(g).w||g.set>=maxSets(fmtOf(g)),w=g.sc.H>g.sc.A?'H':'A';
- return`<div class='ov'><div class='pnl se'><h3>${fin?'Spielende':'Satz '+g.set+' beendet'}</h3><p class='big'>${esc(teamName(g,'H'))} <b>${g.sc.H}:${g.sc.A}</b> ${esc(teamName(g,'A'))}</p><p>${fin?`Spiel beendet nach Sätzen ${wH}:${wA}. Weiter zu den Statistiken.`:`${esc(teamName(g,w))} gewinnt Satz ${g.set} (Sätze ${wH}:${wA}). Weiter zur Startaufstellung für Satz ${g.set+1}.`}</p><div class='col'>${fin?`<button class='${isSaved(ss)?'':'on'}' data-a='share'>${ic('export')}${isSaved(ss)?'✓ Gesichert · nochmals teilen':'Spiel als Datei sichern'}</button>`:`<button data-a='share'>${ic('sync')}Stand teilen (AirDrop)</button>`}<button data-a='brief'>${ic('bulb')}${fin?'Coach-Info':'Coach-Info zur Pause'}</button><button class='${fin&&!isSaved(ss)?'':'on'}' data-a='sec'>${fin?'Spiel beenden, zu den Statistiken':'Satzende bestätigen, Aufstellung Satz '+(g.set+1)}</button><button data-a='sex'>Letzten Ballwechsel zurücknehmen</button><button data-a='kor' data-v='${g.id}'>${ic('fix')}Korrigieren</button>${fin?'':`<button data-a='mend' data-v='${g.m||g.id}'>${ic('flag')}Spiel hier beenden</button>`}</div></div></div>`}
+ return`<div class='ov'><div class='pnl se'><h3>${fin?'Spielende':'Satz '+g.set+' beendet'}</h3><p class='big'>${esc(teamName(g,'H'))} <b>${g.sc.H}:${g.sc.A}</b> ${esc(teamName(g,'A'))}</p><p>${fin?`Spiel beendet nach Sätzen ${wH}:${wA}. Weiter zu den Statistiken.`:`${esc(teamName(g,w))} gewinnt Satz ${g.set} (Sätze ${wH}:${wA}). Weiter zur Startaufstellung für Satz ${g.set+1}.`}</p><div class='col'>${fin?`<button class='${isSaved(ss)?'':'on'}' data-a='share'>${ic('export')}${isSaved(ss)?'✓ Gesichert · nochmals teilen':'Spiel als Datei sichern'}</button>`:`<button data-a='qrsnd'>${ic('link')}Stand ans Handy (QR-Code)</button><button data-a='share'>${ic('sync')}Stand teilen (AirDrop)</button>`}<button data-a='brief'>${ic('bulb')}${fin?'Coach-Info':'Coach-Info zur Pause'}</button><button class='${fin&&!isSaved(ss)?'':'on'}' data-a='sec'>${fin?'Spiel beenden, zu den Statistiken':'Satzende bestätigen, Aufstellung Satz '+(g.set+1)}</button><button data-a='sex'>Letzten Ballwechsel zurücknehmen</button><button data-a='kor' data-v='${g.id}'>${ic('fix')}Korrigieren</button>${fin?'':`<button data-a='mend' data-v='${g.m||g.id}'>${ic('flag')}Spiel hier beenden</button>`}</div></div></div>`}
 
 /* ---------- Eingabe auf dem Feld ---------- */
 function ovEnd(x0,y0,x1,y1){const g=G();if(!g||g.done)return;msg='';UI.rfl=null;if(Math.hypot(x1-x0,y1-y0)>1.2)g.hint='';const a=geo(x0,y0),b=geo(x1,y1),c0=chipAt(x0,y0),rch=!!(c0&&g.ph!='A'&&!pend.sv&&!UI.bp&&c0.k!=g.srv),ov=$('#ov'),slop=ov?22/(ov.getBoundingClientRect().width/20):.6,far=Math.hypot(x1-x0,y1-y0)>(rch?Math.max(.5,slop):1.2),o=opt();if(far)UI.bp=null;
@@ -888,7 +888,9 @@ const HELPK=`<h3>Kurzhilfe</h3><details open><summary>Ablauf je Ballwechsel (von
 <li><b>Start:</b> neues Spiel, weiter scouten, Spieldateien nur analysieren (ohne sie auf dem Gerät zu speichern), Teamanalyse, gespeicherte Spiele, Sicherung, Testspiele. Spiele, die noch nicht als Datei gesichert sind, sind mit <b>nicht gesichert</b> markiert.</li>
 <li><b>Löschen:</b> Beim Löschen eines Spiels fragt die App, ob die Kader mit den Namen auch gelöscht werden sollen. Gespeicherte Dateien bleiben in der Dateien-App, bis du sie dort löschst.</li>
 <li><b>Spielende:</b> im Tab „Export“ „Spiel sichern“. Auf iPad und iPhone dann „In Dateien sichern“ wählen.</li>
-<li><b>Stand teilen</b> (Export, „Teilen“): übergibt das Spiel per AirDrop an ein zweites Gerät, auch ohne gemeinsames Netz.</li>
+<li><b>Stand aufs zweite Gerät</b> („Koppeln“): <b>Per QR-Code</b> geht immer, auch ohne Netz. Erfassungsgerät: „Stand zeigen“. Zweites Gerät: „Stand scannen“, draufhalten, bis alle Teile da sind. Auch in Satzpause und Coach-Info.</li>
+<li><b>Live mitlesen:</b> nur wenn beide Geräte Gast im selben WLAN sind (Router oder Hotspot eines dritten Geräts), nicht mit iPad oder iPhone als Hotspot.</li>
+<li><b>Stand teilen</b> (Export, „Teilen“): übergibt das Spiel als Datei per AirDrop, auch ohne gemeinsames Netz.</li>
 <li><b>Coach-Info:</b> fasst in Auszeit und Satzpause zusammen, was auffällt.</li>
 <li><b>Teamanalyse:</b> Spiele einzeln an- und abwählen. Reiter <b>Spielerinnen</b>: Spalte antippen zum Sortieren, zwei bis vier Spielerinnen antippen für den Direktvergleich, darunter der Verlauf je Spiel.</li>
 </ul></details>
@@ -955,6 +957,7 @@ function dlgHtml(){const d=UI.dlg;return`<div class='ov dlgov'><div class='pnl d
 document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.dc;if(i!=null&&UI.dlg)UI.dlg.chk[+i].on=e.target.checked?1:0});
 const A7={
  qr:()=>{if(window.SYNC)SYNC.open();return 0},
+ qrsnd:()=>{if(window.SYNC)SYNC.show();return 0},qrx:()=>{if(window.SYNC)SYNC.scan();return 0},vleave:()=>{if(window.SYNC)SYNC.leave();return 0},
  tab:(a,d)=>{tab=d.v},
  undo:()=>{undo();pend={}},
  pt:(a,d,g)=>{if(!g||g.done)return;snap(g);g.ev.push({t:Date.now(),k:d.v,pl:0,act:'P',res:'',z:0,to:0,s:g.srv,r:g.rot[d.v],set:g.set,pt:d.v});award(g,d.v);pend={};chkSet(g)},
@@ -1055,7 +1058,7 @@ function render(){if(!VIEW&&tab=='stats'&&lastTab7!='stats'){UI.sv='heat';if(!UI
  const tc=VIEW?'':tutCard();
  const spot=e=>e.className+'|'+(((e.closest('.pnl')||e).querySelector('h3')||{}).firstChild||{}).textContent,sc={};
  document.querySelectorAll('#v .pnl,#v .klist,#v .hbody').forEach(e=>{if(e.scrollTop)sc[spot(e)]=e.scrollTop});
- $('#v').innerHTML=(VIEW?(g?vBoard7(g)+vTick7(g)+vStats():"<div class='pad'>Warte auf Daten vom Erfassungsgerät …</div>"):(tc+({home:vHome,learn:vLearn,teams:vTeams,setup:vSetupX,live:vLive,stats:vStats,exp:vExp})[tab]()))+overlays();if(UI.peek&&!VIEW)$('#v').insertAdjacentHTML('afterbegin',peekBar());
+ $('#v').innerHTML=(VIEW?(g?(window.SYNC?SYNC.bar():'')+vBoard7(g)+vTick7(g)+vStats():"<div class='pad'>Warte auf Daten vom Erfassungsgerät …</div>"):(tc+({home:vHome,learn:vLearn,teams:vTeams,setup:vSetupX,live:vLive,stats:vStats,exp:vExp})[tab]()))+overlays();if(UI.peek&&!VIEW)$('#v').insertAdjacentHTML('afterbegin',peekBar());
  document.querySelectorAll('#v .pnl,#v .klist,#v .hbody').forEach(e=>{const y=sc[spot(e)];if(y)e.scrollTop=y});
  if(UI.tut)tutMarks();document.querySelectorAll('.tick').forEach(e=>e.scrollLeft=e.scrollWidth);wake(!VIEW&&tab=='live');
  if(tab=='stats'||VIEW)heat();if(tab=='live'&&!VIEW)bindOv();document.querySelectorAll('#v .bench').forEach(b=>b.classList.toggle('scrolls',b.scrollHeight>b.clientHeight+4));if(UI.wz)bindWz();if(tab=='teams')bindSwipe()}

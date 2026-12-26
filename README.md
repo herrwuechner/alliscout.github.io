@@ -1,10 +1,10 @@
 # AlliScout
 
-Volleyball-Scouting für die Trainerbank. Aufschlag, Annahme, Angriff, Block und Abwehr werden mit Linien auf einem Spielfeld erfasst, die Auswertung steht sofort bereit, und ein zweites Gerät kann live mitlesen.
+Volleyball-Scouting für die Trainerbank. Aufschlag, Annahme, Angriff, Block und Abwehr werden mit Linien auf einem Spielfeld erfasst, die Auswertung steht sofort bereit, und ein zweites Gerät bekommt den Stand per QR-Code oder liest live mit.
 
 AlliScout ist eine Web-App (PWA) für iPad, iPhone, Android und Desktop-Browser. Nach dem ersten Laden funktioniert sie **ohne Internet**, alle Daten bleiben auf dem eigenen Gerät.
 
-**Version 0.9 (Beta)** · Stand 25.12.2026 · [Versionshistorie](#versionshistorie)
+**Version 0.9 (Beta)** · Stand 26.12.2026 · [Versionshistorie](#versionshistorie)
 
 Noch nicht in der Halle getestet, deshalb noch keine 1.0.
 
@@ -31,7 +31,7 @@ Noch nicht in der Halle getestet, deshalb noch keine 1.0.
 **Sichern und teilen**
 - Ein ZIP mit allem (Spieldaten, Kader, CSV für den Videoabgleich, DVW, Statistikbogen)
 - Statistikbogen als PDF, Übergabe per AirDrop
-- Live mitlesen auf einem zweiten Gerät, Kopplung per QR-Code ohne Server
+- Stand auf ein zweites Gerät per QR-Code, ganz ohne Netz, oder live im gemeinsamen WLAN
 
 **Lernen**
 - Grundlagen, geführtes Üben am Spielfeld, Bewertungstrainer, Checkliste fürs erste Spiel
@@ -93,13 +93,25 @@ Jeder Punkt lässt sich einzeln schalten. „Einfach“ schafft eine Person alle
 
 ## Zwei Geräte verbinden
 
-| Netz | Live-Verbindung |
-|---|---|
-| Beide Geräte im selben WLAN (Router, Reise-Router, Hotspot eines dritten Handys) | ja |
-| Eines der beiden Geräte stellt den Hotspot | meist nicht |
-| Kein gemeinsames Netz | nein, dafür **Teilen (AirDrop)** |
+Oben auf **Koppeln** tippen. Beide Wege kommen ohne Internet und ohne Server aus.
 
-Manche Hallen- und Gast-WLANs sperren die Verbindung zwischen Geräten. Hat das WLAN kein Internet, auf beiden Geräten die Mobilen Daten ausschalten.
+**Stand per QR-Code (geht immer)**
+
+1. Erfassungsgerät: **Stand zeigen**. Die Codes wechseln von selbst.
+2. Zweites Gerät: **Stand scannen** und draufhalten, bis alle Teile da sind.
+3. Für den nächsten Stand **Neu scannen**.
+
+Ein Satz braucht wenige Sekunden, ein ganzes Fünf-Satz-Spiel etwa zehn. Mit **Nur Satz** geht es schneller. Übertragen wird der Stand in diesem Moment, passend für Auszeit und Satzpause. Den Knopf gibt es auch am Satzende und in der Coach-Info. Das lesende Gerät speichert nichts dauerhaft, seine eigenen Daten bleiben erhalten.
+
+**Live mitlesen (nur im gemeinsamen WLAN)**
+
+| Netz | Live | QR-Code |
+|---|---|---|
+| Beide Geräte Gast im selben WLAN (Router, Reise-Router, Hotspot eines dritten Handys) | ja | ja |
+| iPad oder iPhone stellt selbst den Hotspot | nein | ja |
+| Gar kein Netz | nein | ja |
+
+Auf dem Gerät, das den Hotspot stellt, nutzt Safari für eine solche Direktverbindung nur den Mobilfunk und nicht das eigene Hotspot-Netz. Eine Einstellung dafür gibt es nicht. Manche Hallen- und Gast-WLANs sperren außerdem die Verbindung zwischen Geräten. Hat das WLAN kein Internet, auf beiden Geräten die Mobilen Daten ausschalten.
 
 ## Dateien
 
@@ -119,7 +131,7 @@ Dateinamen beginnen mit Saison und Datum, zum Beispiel `2026-27_2026-12-23_Heim_
 **Aktualisieren**
 1. In der App **Alles als Datei sichern**.
 2. Im Repository *Add file → Upload files*, den Inhalt des neuen Ordners samt Unterordnern hineinziehen, *Commit changes*.
-3. Nach ein bis zwei Minuten die App online öffnen, vollständig schließen, neu starten.
+3. Nach ein bis zwei Minuten die App online öffnen, vollständig schließen, neu starten. Für die Kopplung beide Geräte auf denselben Stand bringen.
 
 Das Symbol auf dem Home-Bildschirm dabei nicht löschen, sonst können gespeicherte Spiele verloren gehen. Bei eigenen Änderungen an den Dateien `CACHE` in `sw.js` hochzählen.
 
@@ -134,12 +146,18 @@ Sicherungen und Exporte enthalten Namen und Trikotnummern:
 
 ## Bekannte Grenzen
 
-- An echten Geräten noch nicht bestätigt: Ziehen mit dem Finger, Drucken und PDF, ZIP-Download, AirDrop, Kamera-Kopplung außerhalb des Heim-WLANs, Bildschirm-an. Antippen geht immer als Ersatz zum Ziehen.
+- An echten Geräten noch nicht bestätigt: Ziehen mit dem Finger, Drucken und PDF, ZIP-Download, AirDrop, QR-Übertragung mit echter Kamera, Bildschirm-an. Antippen geht immer als Ersatz zum Ziehen.
 - Die DVW-Datei ist noch nicht in einem Zielprogramm geprüft.
-- Nur ein Gerät erfasst, das zweite liest mit.
+- Nur ein Gerät erfasst, das zweite liest nur.
 - Die App nur in einem Fenster oder Tab öffnen.
 
 ## Versionshistorie
+
+### 0.9, Kopplung überarbeitet (26.12.2026)
+
+- **Neu:** Stand per QR-Code auf das zweite Gerät, ohne jedes Netz, also auch wenn das iPad den Hotspot stellt
+- Koppeln-Fenster in „Per QR-Code“ und „Live mitlesen“ geteilt
+- Lesegerät mit eigener Leiste: Neu scannen, Coach-Info, Beenden
 
 ### 0.9, Nachbesserungen (24./25.12.2026)
 
@@ -170,7 +188,7 @@ Die App ist noch nicht in der Halle getestet, deshalb bleibt es bei 0.9. 1.0 wir
 - [ ] Ein ganzes Testspiel auf dem iPad ohne Datenverlust und ohne Neuladen
 - [ ] Spielstand, Sätze und Wechsel stimmen mit dem Spielberichtsbogen überein
 - [ ] Sichern, Sicherung laden und PDF auf iPad und iPhone
-- [ ] Kopplung iPad–iPhone in der Halle
+- [ ] Stand-Übertragung iPad–iPhone in der Halle
 - [ ] Eine zweite Person kommt mit „Scouting lernen“ allein zurecht
 - [ ] Mit dem Verein geklärt: Name der App, Spielerinnendaten, Impressum
 
@@ -190,7 +208,7 @@ Mit Unterstützung von KI programmiert.
 | `app.js` | Erfassung, Regeln, Statistik, Export |
 | `home.js` | Startseite, Korrigieren, Teamanalyse, Coach-Info |
 | `learn.js` | Grundlagen, Übung, Bewertungstrainer |
-| `sync.js` | Kopplung zweier Geräte |
+| `sync.js` | Übertragung per QR-Code und Live-Kopplung |
 | `recht.html` | Impressum und Datenschutzerklärung |
 | `sw.js`, `manifest.json` | Offline-Betrieb und Installation |
 | `libs/`, `fonts/`, `icons/`, `testdaten/` | Bibliotheken, Schrift, Symbole, Testspiele |
