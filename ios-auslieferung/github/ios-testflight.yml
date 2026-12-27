@@ -1,0 +1,55 @@
+# AlliScout als iOS-App bauen und nach TestFlight laden (Weg B in ANLEITUNG.md).
+# Diese Datei gehoert im Repository nach  .github/workflows/ios-testflight.yml
+# Noch nie gelaufen: beim ersten Mal mit Fehlern rechnen.
+name: iOS-App nach TestFlight
+on:
+  workflow_dispatch:            # nur von Hand starten: Actions -> iOS-App nach TestFlight -> Run workflow
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Xcode-Projekt erzeugen
+        working-directory: ios-auslieferung
+        run: |
+          npm install --no-audit --no-fund
+          npm run einrichten
+      - name: Schluessel fuer App Store Connect ablegen
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
+      - name: Bauen
+        working-directory: ios-auslieferung/ios/App
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild archive -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/AlliScout.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey_$KEY_ID.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+      - name: Signieren und hochladen
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          sed "s/TEAM_ID_HIER/$TEAM_ID/" ios-auslieferung/werkzeug/ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/AlliScout.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey_$KEY_ID.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+      - name: Schluessel loeschen
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8

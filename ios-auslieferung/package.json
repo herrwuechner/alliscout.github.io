@@ -1,0 +1,24 @@
+{
+  "name": "alliscout-ios",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Huelle, um AlliScout als iOS-App auszuliefern",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "web": "node werkzeug/web-kopieren.mjs",
+    "anpassen": "node werkzeug/anpassen.mjs",
+    "einrichten": "npm run web && (test -d ios || npx cap add ios) && npx cap sync ios && npm run anpassen",
+    "oeffnen": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
+    "@capgo/capacitor-printer": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

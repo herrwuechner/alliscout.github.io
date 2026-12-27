@@ -1,0 +1,14 @@
+{
+  "name": "alliscout-tests",
+  "private": true,
+  "description": "Automatische Tests fuer AlliScout",
+  "scripts": {
+    "einrichten": "npm install && npx playwright install chromium",
+    "test": "node start.js",
+    "schnell": "node start.js --schnell"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  },
+  "engines": { "node": ">=20" }
+}

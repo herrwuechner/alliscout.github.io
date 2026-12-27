@@ -1,0 +1,43 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const out=process.argv[2],W=+process.argv[3]||1180,H=+process.argv[4]||820;
+ const p=await b.newPage({viewport:{width:W,height:H},hasTouch:true});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()=='error')errs.push(m.text())});
+ await p.goto(process.env.ALLI_URL);await p.waitForTimeout(400);
+ const shot=async n=>{await p.waitForTimeout(250);await p.screenshot({path:`${out}/${n}.png`})};
+ const click=async s=>{await p.click(s,{timeout:4000});await p.waitForTimeout(150)};
+ const yes=async()=>{const y=p.locator(".dlg button.on");if(await y.count()){console.log('Dialog:',(await p.locator('.dlg h3').innerText()).slice(0,60));await y.first().click();await p.waitForTimeout(400)}};
+ const drag=async(x0,y0,x1,y1)=>{const r=await p.locator('#ov').boundingBox();const X=v=>r.x+v/20*r.width,Y=v=>r.y+v/11*r.height;await p.mouse.move(X(x0),Y(y0));await p.mouse.down();await p.mouse.move(X((x0+x1)/2),Y((y0+y1)/2));await p.mouse.move(X(x1),Y(y1));await p.mouse.up();await p.waitForTimeout(150)};
+ await shot('01_start_leer');
+ // Tutorial komplett mit echten Zeigereingaben
+ await click("[data-v='learn'].tile");await shot('02_lernen');
+ await click("[data-a='tutgo']");await click("[data-a='tutnx']");await shot('03_tut_aufschlag');
+ await drag(19.5,8,4.2,5.5);await click(".tydock:visible button[data-v='J']");await shot('04_tut_annahme');
+ await click("[data-a='res'][data-v='+']");await shot('05_tut_angriff');await drag(9.1,2.9,16,8.8);await shot('05b_tut_zone');await click("[data-a='tutnx']");await click("[data-a='res'][data-v='#']");await click("[data-a='tutnx']");
+ await drag(.5,8.5,15.5,5.5);await click("[data-a='res'][data-v='#']");await drag(11.5,8.5,4,3);await click("[data-a='res'][data-v='-']");await drag(8.5,8.5,17.5,2.5);await click("[data-a='res'][data-v='=']");
+ await click("[data-a='undo']");await drag(8.5,8.5,17.5,2.5);await click("[data-a='res'][data-v='#']");await shot('06_tut_coach');
+ await click(".tools2 [data-a='brief']");await shot('07_brief');await click("[data-a='bx']");await shot('08_tut_fertig');await click("[data-a='tutdone']");
+ console.log('nach Tutorial',JSON.stringify(await p.evaluate(()=>({g:S.games.length,t:S.teams.length,done:S.tutDone,tab}))));
+ // Bewertungstrainer
+ await click("[data-a='qzs']");await click("[data-a='qzr'][data-v='#']");await shot('09_trainer');await click("[data-a='qzx']");await click("[data-a='ls'][data-v='0']");await click("[data-a='ls'][data-v='1']");await shot('10_lektion');
+ await click("#tabs [data-v='home']");
+ // Profil 3. Liga, Testspiel
+ await click(".hsec [data-a='prof'][data-v='l3']");await click("[data-a='htest'][data-v='halb']");await p.waitForTimeout(600);await yes();await shot('11_live_l3');
+ let ph=await p.evaluate(()=>({tab,ph:G().ph,srv:G().srv,sw:G().sw}));console.log(JSON.stringify(ph));
+ if(await p.locator("[data-a='sec']").count())await click("[data-a='sec']");
+ const atk=async()=>{const s=await p.evaluate(()=>({ph:G().ph,srv:G().srv,sw:!!G().sw}));const left=k=>(k=='H')!=s.sw;
+  if(s.ph!='A'){const l=left(s.srv);await drag(l?.5:19.5,8.5,l?15.5:4.5,5.5);if(await p.locator("[data-a='call'][data-v='V']").count())await click("[data-a='call'][data-v='V']");await shot('12_annahme_l3');await click("[data-a='res'][data-v='+']")}};
+ await atk();
+ const s=await p.evaluate(()=>({rc:(G().ev.filter(e=>e.k=='R').pop()||{}).t,sw:!!G().sw}));const l=(s.rc=='H')!=s.sw;await drag(l?8.5:11.5,l?2.5:8.5,l?16:4,l?8.8:2.2);await click("[data-a='nbl'][data-v='2']");await shot('13_angriff_l3');await click("[data-a='res'][data-v='-']");await shot('14_abwehr_l3');
+ console.log(JSON.stringify(await p.evaluate(()=>G().ev.slice(-4).map(e=>[e.k,e.pl,e.act,e.res,e.nb,e.call,e.tp]))));
+ await click(".tools2 [data-a='brief']");await shot('15_brief_l3');await click("[data-a='bsc'][data-v='match']");await click("[data-a='bx']");
+ await click("#gb");await shot('16_einstellungen');await click(".pnl.gp [data-a='prof'][data-v='ll']");await click(".pnl.gp [data-a='gp']");await shot('17_live_ll');
+ await click("#tabs [data-v='home']");await shot('18_start_voll');
+ await click("[data-a='htest'][data-v='voll']");await p.waitForTimeout(600);await yes();await shot('19_analyse');
+ console.log('analyse tabs',await p.locator('#tabs button').allInnerTexts());
+ await click("[data-v='eff']");await shot('20_effizienz');await click("[data-v='zu']");await shot('21_zuspiel');await click("[data-v='bogen']");await click("[data-v='radar']");
+ await click("#tabs [data-v='home']");await click("[data-a='hteam'] >> nth=0");await shot('22_teamanalyse');await click("[data-v='eff']");await click("[data-v='zu']");await click("[data-v='radar']");await shot('23_teamradar');
+ await click("#tabs [data-v='home']");await click("[data-a='hcont'] >> nth=0");await shot('24_weiter');console.log(await p.evaluate(()=>tab));
+ await click("#tabs [data-v='home']");await click("[data-a='hnew']");await shot('25_neu');await click("[data-a='start']");await shot('25b_startfrage');await yes();await shot('26_neu_start');
+ console.log(JSON.stringify(await p.evaluate(()=>({tab,msg,fmt:G()&&G().fmt,n:S.games.length,kb:Math.round(JSON.stringify(S).length/1024)}))));
+ await click("#tabs [data-v='teams']");await shot('27_teams');
+ await p.reload();await p.waitForTimeout(700);const nr=await p.evaluate(()=>S.games.length);console.log((nr==8?'ok   ':'FAIL ')+'nach Neuladen sind alle 8 Saetze noch da',nr);console.log('nach Reload',JSON.stringify(await p.evaluate(()=>({tab,n:S.games.length}))));
+ if(errs.length)process.exitCode=1;console.log('errors',errs.length,JSON.stringify([...new Set(errs)].slice(0,8)));await b.close()})();

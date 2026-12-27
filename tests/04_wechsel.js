@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),errs=[];let fails=0;const ok=(t,v,x)=>{if(!v)fails++;console.log((v?'ok   ':'FAIL ')+t+(v?'':' '+JSON.stringify(x)))};
+const c=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block',hasTouch:true}),p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(process.env.ALLI_URL);await p.waitForTimeout(400);
+const E=(f,a)=>p.evaluate(f,a),w=()=>p.waitForTimeout(150),tap=async s=>{await p.locator(s).first().tap();await w()};
+await E(async()=>{importR(await (await fetch('testdaten/Testspiel_halb.json')).text());UI.dlg=null;tab='setup';UI.su=null;render();UI.su.sh=UI.su.lh[1];UI.su.sa=UI.su.la[1];A7.start0();msg='';save();render()});
+const who=await E(()=>{const g=G(),k='A',out=g.lu[k][4],inn=T(g.a).players.find(p=>!g.lu[k].includes(p.n)&&!isLib(g,k,p.n)&&!(g.lib[k]&&g.lib[k].mb==p.n)).n;g.subs.A=6;UI.pm={k,n:out};render();return{out,inn}});
+ok('Spielerin nach 6 Wechseln waehlbar',await p.locator(`[data-a='pmdo'][data-n='${who.inn}']`).isEnabled());
+await tap(`[data-a='pmdo'][data-n='${who.inn}']`);ok('Rueckfrage nennt die aussergewoehnliche Auswechslung',await E(()=>/außergewöhnliche Auswechslung/.test(document.querySelector('#v').innerText)&&!/Regelverstoß/.test(document.querySelector('#v').innerText)));
+await tap("[data-a='qa'][data-v='1']");ok('Erfasst, Zaehler bleibt bei 6',await E(q=>G().lu.A.includes(q.inn)&&!G().lu.A.includes(q.out)&&G().subs.A==6,who),await E(()=>[G().lu.A,G().subs]));
+const r=await E(()=>{korOpen(G().id);const d=korData(),g=G(),r={x:JSON.stringify([d.x.lu,d.x.subs]),g:JSON.stringify([g.lu,g.subs])};korClose();render();return r});
+ok('Korrektur rechnet denselben Stand (Zaehler nur mit echten Wechseln)',JSON.parse(r.x)[0].A.join()==JSON.parse(r.g)[0].A.join(),r);
+await tap("[data-a='undo']");ok('Rueckgaengig',await E(q=>G().lu.A.includes(q.out)&&G().subs.A==6,who));
+console.log('Fehlschlaege',fails,'Seitenfehler',errs);await b.close()})();

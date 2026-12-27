@@ -4,7 +4,7 @@ Volleyball-Scouting für die Trainerbank. Aufschlag, Annahme, Angriff, Block und
 
 AlliScout ist eine Web-App (PWA) für iPad, iPhone, Android und Desktop-Browser. Nach dem ersten Laden funktioniert sie **ohne Internet**, alle Daten bleiben auf dem eigenen Gerät.
 
-**Version 1.0** · Stand 26.12.2026 · [Versionshistorie](#versionshistorie)
+**Version 1.1** · Stand 27.12.2026 · [Versionshistorie](#versionshistorie)
 
 Was als *experimentell* gekennzeichnet ist, hängt von Netz, Kamera oder fremden Programmen ab und ist noch nicht unter echten Bedingungen bestätigt.
 
@@ -29,12 +29,14 @@ Was als *experimentell* gekennzeichnet ist, hängt von Netz, Kamera oder fremden
 - Spielerinnen vergleichen (Tabelle, Direktvergleich, Verlauf)
 - Teamanalyse über mehrere Spiele, fürs eigene Team oder den Gegner
 - Ausgang am Block je Angreiferin
+- Für beendete Spiele: Satzverlauf, Video, Gegnerblatt und Spielerinnenbogen ([Nach dem Spiel](#nach-dem-spiel))
 - Hinweis, wenn Sätze oder Spiele unterschiedlich genau erfasst sind
 
 **Sichern und teilen**
 - Ein ZIP mit allem (Spieldaten, Kader, CSV für den Videoabgleich, DVW *(experimentell)*, Statistikbogen)
 - Statistikbogen als PDF, Übergabe per AirDrop
-- *Experimentell:* Stand auf ein zweites Gerät per QR-Code, ganz ohne Netz, oder live im gemeinsamen WLAN
+- Stand auf ein zweites Gerät per QR-Code, ganz ohne Netz
+- *Experimentell:* live mitlesen im gemeinsamen WLAN
 
 **Lernen**
 - Grundlagen, geführtes Üben am Spielfeld, Bewertungstrainer, Checkliste fürs erste Spiel
@@ -99,6 +101,26 @@ Nach jeder Änderung rechnet die App den Satz neu durch. Mit ⚠ markierte Ballw
 - **Alles als Datei sichern** und **Sicherung laden** übertragen den gesamten Bestand.
 - Gelöscht wird nur in der App. Gespeicherte Dateien in der Dateien-App extra löschen.
 
+## Nach dem Spiel
+
+Sobald ein Spiel beendet ist, gibt es in der Analyse drei weitere Reiter. Während des Scoutings sind sie nicht zu sehen.
+
+| Reiter | Inhalt |
+|---|---|
+| **Satzverlauf** | Punktekurve je Satz, Serien, Auszeiten und Wechsel |
+| **Video** | Die Aufnahme zum Spiel, mit Sprung zu jeder erfassten Aktion |
+| **Bögen** | Gegnerblatt (zwei Seiten fürs Trainerteam) und je Spielerin eine Seite |
+
+Die Bögen lassen sich drucken, als PDF sichern oder als Datei speichern. In der Teamanalyse gibt es sie auch über mehrere Spiele. Spielerinnenbögen enthalten Vornamen und Nummern: nur persönlich weitergeben.
+
+**Video zuordnen**
+
+1. Reiter **Video → Video wählen** (aus Mediathek oder Dateien).
+2. Bei einer Aktion anhalten, die du sicher erkennst, und in der Liste bei dieser Aktion **Jetzt** tippen.
+3. Danach nach Satz, Team, Aktion, Ergebnis oder Spielerin filtern, einzeln antippen oder **Gefilterte nacheinander** abspielen. Der Vorlauf ist einstellbar, „ab dem Aufschlag“ zeigt den ganzen Ballwechsel.
+
+Wurde die Aufnahme zwischendurch angehalten, läuft die Zuordnung auseinander: nach der Pause erneut bei einer Aktion **Jetzt** tippen. Das Video bleibt auf dem Gerät und wird weder gespeichert noch übertragen, nach einem Neustart wählst du es wieder aus. Spielt es nicht ab, in MP4 (H.264) aufnehmen: *Einstellungen → Kamera → Formate → Maximale Kompatibilität*.
+
 ## Profile
 
 | | Einfach | Standard | Fortgeschritten |
@@ -120,11 +142,9 @@ Jeder Punkt lässt sich einzeln schalten. „Einfach“ schafft eine Person alle
 
 ## Zwei Geräte verbinden
 
-*Experimentell:* Beide Wege sind noch nicht mit echten Geräten in der Halle bestätigt.
+Oben auf **Koppeln** tippen. Beide Wege kommen ohne eigenen Server und ohne Internetdienst aus.
 
-Oben auf **Koppeln** tippen. Beide Wege kommen ohne Internet und ohne Server aus.
-
-**Stand per QR-Code (ohne Netz)**
+### Stand per QR-Code (ohne Netz)
 
 1. Erfassungsgerät: **Stand zeigen**. Die Codes wechseln von selbst.
 2. Zweites Gerät: **Stand scannen** und draufhalten, bis alle Teile da sind.
@@ -132,15 +152,35 @@ Oben auf **Koppeln** tippen. Beide Wege kommen ohne Internet und ohne Server aus
 
 Ein Satz braucht wenige Sekunden, ein ganzes Fünf-Satz-Spiel etwa zehn. Mit **Nur Satz** geht es schneller. Übertragen wird der Stand in diesem Moment, passend für Auszeit und Satzpause. Den Knopf gibt es auch am Satzende und in der Coach-Info. Das lesende Gerät speichert nichts dauerhaft, seine eigenen Daten bleiben erhalten.
 
-**Live mitlesen (nur im gemeinsamen WLAN)**
+### Live mitlesen (*experimentell*)
+
+Beide Geräte müssen Gast im selben WLAN sein und direkt miteinander sprechen dürfen.
 
 | Netz | Live | QR-Code |
 |---|---|---|
-| Beide Geräte Gast im selben WLAN (Router, Reise-Router, Hotspot eines dritten Handys) | ja | ja |
+| Beide im selben WLAN (Router, Reise-Router, Hotspot eines dritten Handys) | ja, wenn der Router es erlaubt | ja |
 | iPad oder iPhone stellt selbst den Hotspot | nein | ja |
 | Gar kein Netz | nein | ja |
 
-Auf dem Gerät, das den Hotspot stellt, nutzt Safari für eine solche Direktverbindung nur den Mobilfunk und nicht das eigene Hotspot-Netz. Eine Einstellung dafür gibt es nicht. Manche Hallen- und Gast-WLANs sperren außerdem die Verbindung zwischen Geräten. Hat das WLAN kein Internet, auf beiden Geräten die Mobilen Daten ausschalten.
+#### Einstellungen am Router
+
+| Was | So muss es sein |
+|---|---|
+| Geräte untereinander | Erlaubt. **FRITZ!Box:** `fritz.box` → *WLAN → Sicherheit* → „Die … angezeigten (aktiven) WLAN-Geräte dürfen untereinander kommunizieren“ anhaken → *Übernehmen* |
+| Gäste-WLAN | Nicht benutzen. Geht es nicht anders: *WLAN → Gastzugang* → „WLAN-Geräte dürfen untereinander kommunizieren“ anhaken |
+| Telekom Speedport | Die Option heißt ebenfalls „… WLAN-Geräte dürfen untereinander kommunizieren“ |
+| Andere Router | **AP-Isolation** (auch Client-, Wireless- oder Station-Isolation) ausschalten |
+| Zweiter Router | Er bildet ein eigenes Netz. Als *Access Point* betreiben oder beide Geräte mit demselben Router verbinden. Repeater sind in Ordnung |
+
+Menünamen unterscheiden sich je nach Modell und Softwarestand.
+
+**Auf den Geräten**
+- Beide mit demselben WLAN verbinden. Unter *Einstellungen → WLAN → (i)* sollten die IP-Adressen gleich beginnen, zum Beispiel beide mit `192.168.178.`
+- VPN ausschalten.
+- Die Kamera erlauben, auch für Live: ohne sie finden sich die Geräte oft nicht.
+- Hat das WLAN kein Internet, die Mobilen Daten ausschalten.
+
+Kommt keine Verbindung zustande, nennt die App den wahrscheinlichen Grund. In Hallen- und Gast-WLANs, deren Router du nicht einstellen kannst, ist der QR-Code der sichere Weg. Auf dem Gerät, das selbst den Hotspot stellt, nutzt Safari für eine solche Direktverbindung nur den Mobilfunk; eine Einstellung dafür gibt es nicht.
 
 ## Dateien
 
@@ -149,7 +189,7 @@ Dateinamen beginnen mit Saison und Datum, zum Beispiel `2026-27_2026-12-23_Heim_
 ## Installieren und aktualisieren
 
 **Bereitstellen (einmalig)**
-1. Den Inhalt dieses Ordners in ein GitHub-Repository hochladen (Branch `main`, oberste Ebene).
+1. Den Inhalt dieses Ordners in ein GitHub-Repository hochladen (Branch `main`, oberste Ebene). Die Ordner `node_modules`, `ios`, `www` und `ausgabe` gehören nicht dazu; sie entstehen erst beim Testen oder beim Bau der iOS-App.
 2. *Settings → Pages* → „Deploy from a branch“, Branch `main`, Ordner `/ (root)`.
 
 **Installieren**
@@ -160,7 +200,8 @@ Dateinamen beginnen mit Saison und Datum, zum Beispiel `2026-27_2026-12-23_Heim_
 **Aktualisieren**
 1. In der App **Alles als Datei sichern**.
 2. Im Repository *Add file → Upload files*, den Inhalt des neuen Ordners samt Unterordnern hineinziehen, *Commit changes*.
-3. Nach ein bis zwei Minuten die App online öffnen, vollständig schließen, neu starten. Für die Kopplung beide Geräte auf denselben Stand bringen.
+3. Von 1.0 kommend: `app.js`, `home.js`, `learn.js` und `sync.js` im Repository löschen, ihr Inhalt liegt jetzt in `js/`.
+4. Nach ein bis zwei Minuten die App online öffnen, vollständig schließen, neu starten. Für die Kopplung beide Geräte auf denselben Stand bringen.
 
 Das Symbol auf dem Home-Bildschirm dabei nicht löschen, sonst können gespeicherte Spiele verloren gehen. Bei eigenen Änderungen an den Dateien `CACHE` in `sw.js` hochzählen.
 
@@ -176,13 +217,34 @@ Sicherungen und Exporte enthalten Namen und Trikotnummern:
 ## Bekannte Grenzen
 
 - Noch nicht in der Halle erprobt.
-- An echten Geräten noch nicht bestätigt: Ziehen mit dem Finger, Drucken und PDF, ZIP-Download, AirDrop, QR-Übertragung mit echter Kamera, Bildschirm-an. Antippen geht immer als Ersatz zum Ziehen.
+- An echten Geräten noch nicht bestätigt: Ziehen mit dem Finger, Drucken und PDF, ZIP-Download, AirDrop, Video, Bildschirm-an. Antippen geht immer als Ersatz zum Ziehen.
+- *Live mitlesen* ist *experimentell*: bisher nur in einem Heimnetz erfolgreich.
 - Der DVW-Export ist *experimentell*: noch nicht in einem Zielprogramm geprüft.
+- Die iOS-App ([Anleitung](ios-auslieferung/ANLEITUNG.md)) ist vorbereitet, aber noch nie gebaut worden.
 - Wohin der Ball vom Block abprallt, steht in der CSV, nicht in der DVW-Datei.
 - Nur ein Gerät erfasst, das zweite liest nur.
 - Die App nur in einem Fenster oder Tab öffnen.
 
 ## Versionshistorie
+
+### 1.1 (27.12.2026)
+
+*Neu für beendete Spiele*
+- **Satzverlauf** mit Punktekurve, Serien, Auszeiten und Wechseln
+- **Video** zum Spiel, mit Sprung zu jeder Aktion
+- **Gegnerblatt** und **Spielerinnenbogen** zum Drucken
+
+*Verbindung*
+- Stand per QR-Code ist nicht mehr *experimentell*
+- Live mitlesen nennt bei Fehlschlag den wahrscheinlichen Grund; Router-Einstellungen beschrieben
+
+*Behoben*
+- Nachgetragene Ballwechsel bekommen eine Uhrzeit zwischen ihren Nachbarn statt der aktuellen
+
+*Unterbau*
+- Code in einzelne Dateien unter `js/` aufgeteilt
+- Automatische Tests liegen bei
+- Anleitung und Skripte für eine spätere iOS-App
 
 ### 1.0 (26.12.2026)
 
@@ -231,6 +293,8 @@ Erste Beta: Erfassung mit Linien und Zonen, Rotation und Libero, Profile, Statis
 - [ ] Spielstand, Sätze und Wechsel stimmen mit dem Spielberichtsbogen überein
 - [ ] Sichern, Sicherung laden und PDF auf iPad und iPhone
 - [ ] Stand-Übertragung iPad–iPhone in der Halle
+- [ ] Live mitlesen an einem zweiten Router
+- [ ] Video vom iPad und iPhone laden, zuordnen, abspielen
 - [ ] Eine zweite Person kommt mit „Scouting lernen“ allein zurecht
 - [ ] Mit dem Verein geklärt: Name der App, Spielerinnendaten, Impressum
 
@@ -242,15 +306,40 @@ Mit Unterstützung von KI programmiert.
 - Barlow Semi Condensed (SIL Open Font License 1.1): `fonts/LICENSE-OFL.txt`
 - Für die App selbst ist keine Lizenz vergeben. Eine Markenprüfung des Namens „AlliScout“ ist nicht erfolgt.
 
+## Tests
+
+Für Änderungen an der App, zum Nutzen nicht nötig. Braucht Node.js ab Version 20.
+
+```
+cd tests
+npm run einrichten     # einmalig, lädt Playwright und einen Testbrowser
+npm test               # alles, rund 7 Minuten
+npm run schnell        # ohne Simulation und Zufallsklicks
+node start.js video    # nur Tests, deren Name „video“ enthält
+```
+
+Die Tests bedienen die App in einem Chromium-Browser. Safari auf iPad und iPhone ersetzen sie nicht.
+
+Sollen sie bei jedem Hochladen auf GitHub laufen: im Repository *Add file → Create new file*, Name `.github/workflows/tests.yml`, Inhalt aus `tests/github/tests.yml`.
+
 ## Aufbau des Ordners
 
 | Datei | Inhalt |
 |---|---|
 | `index.html`, `style.css` | Seite und Gestaltung |
-| `app.js` | Erfassung, Regeln, Statistik, Export |
-| `home.js` | Startseite, Korrigieren, Teamanalyse, Coach-Info |
-| `learn.js` | Grundlagen, Übung, Bewertungstrainer |
-| `sync.js` | Übertragung per QR-Code und Live-Kopplung |
+| `js/kern.js` | Zustand, Speichern, Symbole, Feldzeichnung |
+| `js/regeln.js` | Rotation, Libero, Wechsel, Satzende |
+| `js/erfassung.js`, `js/feld.js`, `js/ziehen.js` | Eingabe, Spielfeld, Ziehen |
+| `js/start.js`, `js/spiele.js`, `js/assistent.js` | Startseite, Spiele verwalten, Spiel-Setup |
+| `js/korrigieren.js` | Nachträgliches Korrigieren |
+| `js/statistik.js`, `js/berichte.js`, `js/video.js` | Auswertung, Satzverlauf und Bögen, Video |
+| `js/export.js` | Dateien sichern und laden |
+| `js/koppeln.js` | QR-Code und Live |
+| `js/lernen.js`, `js/hilfe.js` | Lernbereich, Kurzhilfe |
+| `js/aktionen.js`, `js/boot.js` | Knöpfe und Neuzeichnen, Start |
+| `js/nativ.js` | Sichern und Drucken in der iOS-App |
 | `recht.html` | Impressum und Datenschutzerklärung |
 | `sw.js`, `manifest.json` | Offline-Betrieb und Installation |
 | `libs/`, `fonts/`, `icons/`, `testdaten/` | Bibliotheken, Schrift, Symbole, Testspiele |
+| `tests/` | Automatische Tests |
+| `ios-auslieferung/` | Anleitung und Skripte für die iOS-App |
