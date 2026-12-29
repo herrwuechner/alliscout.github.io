@@ -1,5 +1,5 @@
 /* AlliScout · Grundlagen: Zustand, Speichern, Symbole, Feldzeichnung */
-const APP_NAME='AlliScout',APP_VER='1.3';
+const APP_NAME='AlliScout',APP_VER='1.3.1';
 
 const $=s=>document.querySelector(s),KEY="vbscout1";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -13,7 +13,7 @@ const save=()=>{if(VIEW||UI.tut||UI.peek)return;let j='';
  /* Undo-Stapel nur für offene Sätze und den aktuellen Satz behalten, sonst läuft der Speicher voll */
  for(const x of S.games||[]){if(x.done&&x.id!==S.cur)x.hist=[];else if(x.hist&&x.hist.length>150)x.hist.splice(0,x.hist.length-150)}
  S.ts=Date.now();try{j=JSON.stringify(S)}catch(e){return}
- try{localStorage.setItem(KEY,j)}catch(e){try{localStorage.removeItem(KEY)}catch(_){}msg='Kleiner Speicher voll: Es wird nur noch in der Datenbank gesichert. Bitte auf der Startseite eine Sicherung speichern und alte Spiele löschen.'}
+ try{localStorage.setItem(KEY,j)}catch(e){try{localStorage.removeItem(KEY)}catch(_){}msg='Der Browserspeicher ist voll. Gesichert wird nur noch in der Datenbank der App. Bitte auf der Startseite eine Sicherung speichern und alte Spiele löschen.'}
  clearTimeout(_idbT);_idbT=setTimeout(()=>IDB.set(j),250);
  if(window.SYNC)SYNC.push()};
 const G=()=>S.games.find(g=>g.id===S.cur),T=id=>S.teams.find(t=>t.id===id);

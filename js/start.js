@@ -13,12 +13,12 @@ function vHome(){const L=matchList(),open=L.find(m=>!m.done),pr=profOf(),size=Ma
  teamsWith=S.teams.filter(t=>S.games.some(g=>(g.h==t.id||g.a==t.id)&&g.ev.length)).sort((a,b)=>(b.own||0)-(a.own||0)),
  unsaved=L.filter(m=>!isSaved(m.ss)).length;
  let resume='';if(open){const last=open.ss[open.ss.length-1],nx=last.done?'Aufstellung für Satz '+(last.set+1):`Satz ${last.set}, Stand ${last.sc.H}:${last.sc.A}`;
-  resume=`<button class='resume' data-a='hcont' data-v='${open.id}'>${ic('capture')}<span><small>Weiter scouten</small><b>${esc(tnm(open.h))} – ${esc(tnm(open.a))}</b><i>${nx} · Sätze ${open.wH}:${open.wA}</i></span></button>`}
+  resume=`<button class='resume' data-a='hcont' data-v='${open.id}'>${ic('capture')}<span><small>Weiter erfassen</small><b>${esc(tnm(open.h))} – ${esc(tnm(open.a))}</b><i>${nx} · Sätze ${open.wH}:${open.wA}</i></span></button>`}
  return`<div class='pad home'>${msg?`<p class='msg'>${esc(msg)}</p>`:''}${resume}
  <div class='tiles'>${tile('hnew','plus','Neues Spiel','Teams und Startaufstellung wählen')}
   ${tile('tab','teams','Teams und Kader',S.teams.length?S.teams.length+' Team(s) angelegt':'Noch kein Team angelegt','data-v="teams"')}
   <label class='tile filetile'>${ic('stats')}<b>Nur analysieren</b><span>Eine oder mehrere Spieldateien auswerten</span><input type='file' data-imp='an' accept='.json,application/json' multiple hidden></label>
-  ${tile('tab','book','Scouting lernen',S.tutDone?'Tutorial wiederholen, Bewertung üben':'Für neue Scouts: hier anfangen','data-v="learn"')}</div>
+  ${tile('tab','book','Scouting lernen',S.tutDone?'Tutorial wiederholen, Bewertung üben':'Einstieg für neue Scouts','data-v="learn"')}</div>
 
  <div class='hsec'><h3>Profil</h3><div class='seg'>${Object.keys(PROF).map(k=>`<button data-a='prof' data-v='${k}' class='${pr==k?'on':''}'>${PROF[k].n}</button>`).join('')}</div><button data-a='gp'>${ic('gear')}Mehr Einstellungen</button>
   <p class='fine'>${pr=='own'?'Eigene Auswahl aus den Einstellungen.':PROF[pr].d} Spielformat: Best of ${2*opt().win-1} (${opt().win} Gewinnsätze), Sätze bis ${opt().p}.</p></div>
@@ -26,14 +26,14 @@ function vHome(){const L=matchList(),open=L.find(m=>!m.done),pr=profOf(),size=Ma
  <div class='hsec'><h3>Meine Spiele</h3>${L.length?L.map(m=>`<div class='mrow'><div class='mi'><b>${esc(tnm(m.h))} – ${esc(tnm(m.a))}</b><span>${dstr(m.t)} · Sätze ${m.wH}:${m.wA} (${m.ss.map(x=>x.sc.H+':'+x.sc.A).join(', ')})${m.done?(m.decided?'':' · beendet'):' · läuft'} ${isSaved(m.ss)?`<em class='bkst ok'>gesichert</em>`:`<em class='bkst no'>nicht gesichert</em>`}</span></div>
    <div class='mb'>${m.done?(m.decided?'':`<button data-a='mreopen' data-v='${m.id}'>Wieder öffnen</button>`):`<button data-a='hcont' data-v='${m.id}' class='on'>Weiter</button><button data-a='mend' data-v='${m.id}'>${ic('flag')}Beenden</button>`}<button data-a='hana' data-v='${m.id}'>${ic('stats')}Analyse</button>${isSaved(m.ss)?'':`<button data-a='hsave' data-v='${m.id}' class='sv'>Sichern</button>`}<button data-a='hexp' data-v='${m.id}'>${ic('export')}Export</button><button data-a='hdel' data-v='${m.id}' class='bad' title='Spiel löschen'>${ic('trash')}</button></div></div>`).join(''):`<p class='fine'>Noch keine Spiele gespeichert.</p>`}</div>
 
- ${teamsWith.length?`<div class='hsec'><h3>Teamanalyse über mehrere Spiele</h3><p class='fine'>Alle gespeicherten Spiele eines Teams zusammen, mit Spielauswahl und Vergleich der Spielerinnen. Fürs eigene Team oder zur Vorbereitung auf einen Gegner.</p><div class='row'>${teamsWith.map(t=>{const n=new Set(S.games.filter(g=>g.h==t.id||g.a==t.id).map(g=>g.m||g.id)).size;return`<button data-a='hteam' data-v='${t.id}' class='${t.own?'on':''}'>${esc(t.name)} <small>${t.own?'eigenes Team · ':''}${n} Spiel${n>1?'e':''}</small></button>`}).join('')}</div></div>`:''}
+ ${teamsWith.length?`<div class='hsec'><h3>Teamanalyse über mehrere Spiele</h3><p class='fine'>Alle gespeicherten Spiele eines Teams zusammen, mit Spielauswahl und Vergleich der Spielerinnen. Für das eigene Team oder zur Vorbereitung auf einen Gegner.</p><div class='row'>${teamsWith.map(t=>{const n=new Set(S.games.filter(g=>g.h==t.id||g.a==t.id).map(g=>g.m||g.id)).size;return`<button data-a='hteam' data-v='${t.id}' class='${t.own?'on':''}'>${esc(t.name)} <small>${t.own?'eigenes Team · ':''}${n} Spiel${n>1?'e':''}</small></button>`}).join('')}</div></div>`:''}
 
  <div class='hsec'><h3>Daten sichern und löschen</h3>${unsaved?`<p class='warnbox'>${unsaved} Spiel(e) noch nicht als Datei gesichert.</p>`:''}<div class='row'><button data-a='hbak'>${ic('export')}Alles als Datei sichern</button><label class='filebtn'>${ic('file')}Sicherung laden<input type='file' data-imp='all' accept='.json,application/json' multiple hidden></label></div>
   <p class='fine'>Die Daten liegen nur auf diesem Gerät (zurzeit ${size} KB). Nach jedem Spieltag eine Sicherung speichern. In Sicherungen stehen Namen: nicht in offene Gruppen stellen.</p>
   ${installed?'':`<p class='fine'><b>Ohne Internet nutzen:</b> Seite einmal online öffnen und zum Home-Bildschirm hinzufügen (iPad/iPhone: Teilen → „Zum Home-Bildschirm“; Android: Menü → „App installieren“).</p>`}
   <div class='row delrow'><button class='bad' data-a='cf' data-v='games' ${S.games.length?'':'disabled'}>${ic('trash')}Alle Spiele löschen</button></div></div>
  <div class='hsec'><h3>Testspiele zum Ausprobieren</h3><div class='tests'>
-  <button data-a='htest' data-v='teams'><b>Nur Mannschaften</b><span>selbst ab Spiel-Setup loslegen</span></button>
+  <button data-a='htest' data-v='teams'><b>Nur Mannschaften</b><span>ab dem Spiel-Setup selbst beginnen</span></button>
   <button data-a='htest' data-v='halb'><b>Angefangenes Spiel</b><span>1,5 Sätze, weiter erfassen</span></button>
   <button data-a='htest' data-v='voll'><b>Fertiges Spiel</b><span>5 Sätze, alle Auswertungen</span></button></div></div>
  <p class='fine legal'><a href='recht.html'>Impressum und Datenschutz</a></p></div>`}
@@ -120,8 +120,8 @@ function briefData(g,k){const o=opp(k),ev=g.ev,st=pstat(ev,k),so=pstat(ev,o),nam
  wr=weakR(mine),owr=weakR(theirs),ta=topA(mine),ota=topA(theirs),ace=theirs.filter(x=>x.s.ace>=2).sort((a,b)=>b.s.ace-a.s.ace)[0];
  let zone=null;if(ota){const z={};ev.filter(e=>e.k==o&&e.act=='A'&&e.pl==ota.n&&e.to).forEach(e=>z[e.to]=(z[e.to]||0)+1);const b=Object.entries(z).sort((a,b)=>b[1]-a[1])[0];if(b&&b[1]>=2)zone={z:b[0],n:b[1],of:Object.values(z).reduce((a,b)=>a+b,0)}}
  const h=[];
- if(st.S_>=6&&st.se/st.S_>.18)h.push([9,`Aufschlag: ${st.se} Fehler bei ${st.S_} Aufschlägen. Etwas Risiko rausnehmen, Ball ins Feld.`]);
- if(wr&&pcn(wr.s.rpos,wr.s.R_)<.4)h.push([8,`Annahme: ${name(k,wr.n)} steht unter Druck (${pc(wr.s.rpos,wr.s.R_)} positiv, ${wr.s.R_}×). Riegel anpassen, Nachbarinnen helfen.`]);
+ if(st.S_>=6&&st.se/st.S_>.18)h.push([9,`Aufschlag: ${st.se} Fehler bei ${st.S_} Aufschlägen. Aufschlag mit weniger Risiko spielen.`]);
+ if(wr&&pcn(wr.s.rpos,wr.s.R_)<.4)h.push([8,`Annahme: ${name(k,wr.n)} steht unter Druck (${pc(wr.s.rpos,wr.s.R_)} positiv, ${wr.s.R_}×). Annahmeriegel anpassen, benachbarte Spielerinnen unterstützen.`]);
  if(st.A_>=8&&(st.ae+st.ab)/st.A_>.25)h.push([7,`Angriff: ${st.ae+st.ab} Fehler oder Blocks bei ${st.A_} Angriffen. Bei schlechtem Zuspiel sicher und lang spielen.`]);
  if(ota&&zone)h.push([8,`Gegnerin ${name(o,ota.n)} punktet am meisten (${ota.s.ak}), oft nach Zone ${zone.z} (${zone.n} von ${zone.of}). Abwehr dorthin.`]);
  else if(ota&&ota.s.ak>=3)h.push([6,`Gegnerin ${name(o,ota.n)} punktet am meisten (${ota.s.ak}). Block auf sie einstellen.`]);
@@ -138,11 +138,11 @@ function briefHtml(){const g0=G();if(!g0){UI.brief=null;return''}const b=UI.brie
  <table class='bf'><tr><th></th><th>${esc(teamName(g,k))}</th><th>${esc(teamName(g,d.o))}</th></tr>
  ${row('Punkte',g.sc[k],g.sc[d.o])}${row('Aufschlag Ass / Fehler',s.ace+' / '+s.se,t.ace+' / '+t.se)}${row('Annahme positiv',pc(s.rpos,s.R_),pc(t.rpos,t.R_))}${row('Angriff Punktquote',pc(s.ak,s.A_),pc(t.ak,t.A_))}${row('Angriff Fehler + geblockt',s.ae+s.ab,t.ae+t.ab)}${row('Blockpunkte',t.ab,s.ab)}</table>
  ${(dp=>dp.short.length?`<p class='fine'>Erfassung: ${dp.short.join(', ')}.</p>`:'')(depth(b.sc=='match'?covSets(g0):[g0].filter(x=>x.ev.length)))}
- <p class='fine'>Punkte durch eigene Fehler verschenkt: ${ops}. Die Hinweise sind Faustregeln aus den erfassten Zahlen, kein Ersatz für den Blick aufs Feld.</p>
- <div class='row'>${VIEW?'':"<button data-a='qrsnd'>Ans Handy (QR-Code)</button>"}<button class='on' data-a='bx'>Schließen</button></div></div></div>`}
+ <p class='fine'>Punkte durch eigene Fehler abgegeben: ${ops}. Die Hinweise sind Faustregeln aus den erfassten Zahlen, kein Ersatz für den Blick aufs Feld.</p>
+ <div class='row'>${VIEW?'':"<button data-a='qrsnd'>Per QR-Code übertragen</button>"}<button class='on' data-a='bx'>Schließen</button></div></div></div>`}
 
 /* ---------- Aktionen ---------- */
-function anImport(txt){let j;try{j=JSON.parse(txt)}catch(e){msg='Import fehlgeschlagen: kein gültiges JSON.';render();return}
+function anImport(txt){let j;try{j=JSON.parse(txt)}catch(e){msg='Import nicht möglich: Die Datei ist beschädigt oder keine AlliScout-Datei.';render();return}
  if(!j||!(j.games||[]).length){msg='Diese Datei enthält kein Spiel, nur Kader oder Einstellungen. Über „Teams und Kader“ laden.';render();return}
  delete j.modes;delete j.rfd;delete j.rfd62;const ids=j.games.map(g=>g&&g.id);peekStart();UI.peek.txt.push(JSON.stringify(j));UI.an=1;UI.dest='stats';importR(JSON.stringify(j),'keep');
  /* Mehrere Spiele geladen: gleich die Teamanalyse des Teams zeigen, das in den meisten davon vorkommt */
@@ -153,7 +153,7 @@ function anImport(txt){let j;try{j=JSON.parse(txt)}catch(e){msg='Import fehlgesc
 const goMatch=(id,where)=>{const m=matchList().find(x=>x.id==id);if(!m)return null;pend={};UI.su=null;UI.vg=null;S.cur=m.ss[m.ss.length-1].id;if(where)tab=where;return m};
 Object.assign(A7,{
  share:()=>{const g=G();if(g)shareMatch(g);return 0},
- hnew:()=>{if(S.teams.length<2){tab='teams';msg='Für ein Spiel braucht es zwei Teams: anlegen, importieren oder auf der Startseite die Test-Mannschaften laden.';return}
+ hnew:()=>{if(S.teams.length<2){tab='teams';msg='Für ein Spiel werden zwei Teams benötigt: anlegen, importieren oder auf der Startseite die Test-Mannschaften laden.';return}
   const h=ownTeam().id,a=S.teams.find(t=>t.id!=h).id;UI.an=0;UI.pk=null;UI.su=suNew(h,a);tab='setup';if(UI.su.last)msg='Aufstellung aus dem letzten Spiel vorbelegt. Bitte prüfen.'},
  hcont:(a,d)=>{const m=matchList().find(x=>x.id==d.v);if(!m)return;UI.an=0;pend={};const o=m.ss.find(x=>!x.done);if(o){S.cur=o.id;tab='live'}else{const l=m.ss[m.ss.length-1];S.cur=l.id;setEnd(l)}},
  hana:(a,d)=>{UI.an=1;goMatch(d.v,'stats')},

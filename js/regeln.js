@@ -36,7 +36,7 @@ function autoLib(g,k,force){const lb=g.lib||(g.lib={}),own=g.srv==k,who=k=='H'?'
   if(z<1){delete lb[k];b=null}
   else if(!isBack(z)||(z==1&&own)){/* darf hier nicht stehen */
    if(!canReturn(g,k,b)){addHint(g,who+'Bitte den Libero #'+b.n+' auswechseln, er darf hier nicht stehen.');return}
-   libSet(g,k,'out');addHint(g,who+'Libero raus, #'+b.mb+' ist zurück.');b=null;if(!force)return}}
+   libSet(g,k,'out');addHint(g,who+'Libero ausgewechselt, #'+b.mb+' ist zurück.');b=null;if(!force)return}}
  const P=libPlan(g,k);if(!P.on)return;
  if(g.lhold&&g.lhold[k]!==undefined){if(g.lhold[k]==g.srv)return;delete g.lhold[k]}
  const lr=g.lr&&g.lr[k];if(!force&&lr&&lr.p==g.pts.length)return;
@@ -44,7 +44,7 @@ function autoLib(g,k,force){const lb=g.lib||(g.lib={}),own=g.srv==k,who=k=='H'?'
  if(!b){if(w.z){const mb=g.lu[k][w.z];libSet(g,k,'in',w.n,w.z);addHint(g,who+'Libero #'+w.n+' für #'+mb+'.')}return}
  const z=g.lu[k].indexOf(b.n);
  if(w.z==z){if(w.n!=b.n){const o=b.n;libSet(g,k,'swap',w.n);addHint(g,who+'Libero #'+w.n+' für Libero #'+o+'.')}}
- else if(canReturn(g,k,b)){libSet(g,k,'out');addHint(g,who+'Libero raus, #'+b.mb+' ist zurück.')}}
+ else if(canReturn(g,k,b)){libSet(g,k,'out');addHint(g,who+'Libero ausgewechselt, #'+b.mb+' ist zurück.')}}
 function libFix(g,force){for(const k of['H','A']){autoLib(g,k,force);if(force)autoLib(g,k,force)}}
 /* Prueft einen Libero-Wechsel von Hand. err = nicht moeglich, warn = Regelverstoss, trotzdem erfassbar */
 function libCheck(g,k,op,n,z){const b=g.lib&&g.lib[k],own=g.srv==k;
@@ -65,7 +65,7 @@ function libTake(g,k,n){libInit(g);if(!g.libs[k].includes(n))return'';const P=Ob
  if(P.duo==null)P.duo=P.a!=P.d?1:0;if(P.duo)P[f]=n;else P.a=P.d=n;g.lp=Object.assign({},g.lp,{[k]:P});return' #'+n+' bleibt'+(P.duo?own?' beim eigenen Aufschlag':' in der Annahme':'')+' im Einsatz.'}
 function libDo(g,k,op,n,z,tk){snap(g);jlog(g,{t:'lib',k,op,n,z,tk:tk?1:0});const b=g.lib&&g.lib[k],o=b?b.n:0,mb=op=='in'?g.lu[k][z]:(b?b.mb:0);libSet(g,k,op,n,z,1);const keeps=tk&&op!='out'?libTake(g,k,n):'';
  g.lhold=Object.assign({},g.lhold,{[k]:g.srv});
- g.hint=(op=='in'?'Libero #'+n+' für #'+mb+'.':op=='out'?'Libero raus, #'+mb+' ist zurück.':'Libero #'+n+' für Libero #'+o+'.')+(keeps||holdMsg(g,k))}
+ g.hint=(op=='in'?'Libero #'+n+' für #'+mb+'.':op=='out'?'Libero ausgewechselt, #'+mb+' ist zurück.':'Libero #'+n+' für Libero #'+o+'.')+(keeps||holdMsg(g,k))}
 function libAct(g,k,op,n,z){const c=libCheck(g,k,op,n,z);if(c.err){msg=c.err;return false}if(c.warn){g.q=(g.q||[]).concat([{t:'lib',k,op,n,z}]);return true}libDo(g,k,op,n,z,1);return true}
 /* Libero faellt aus (Regel 19.4): darf nicht zurueck. Neu benannt werden darf nur, wenn kein zweiter Libero mehr da ist */
 function libLose(g,k,n,repl){snap(g);libInit(g);jlog(g,{t:'lose',k,n,repl});const b=g.lib&&g.lib[k];if(b&&b.n==n&&canReturn(g,k,b))libSet(g,k,'out');
@@ -100,7 +100,7 @@ function subCount(g,k,out,inn,c){const L=g.lu[k];L[L.indexOf(out)]=inn;if(c.exc)
 function subApply(g,k,out,inn){const c=subCheck(g,k,out,inn);if(c.err){msg=c.err;return false}snap(g);jlog(g,{t:'sub',k,out,inn});subCount(g,k,out,inn,c);libFix(g);return true}
 /* Libero raus und fuer die zurueckgekehrte Spielerin gleich wechseln */
 function libSubCheck(g,k,inn){const b=g.lib&&g.lib[k];if(!b||!canReturn(g,k,b))return{err:'Es steht kein Libero auf dem Feld.'};if(g.lu[k].includes(inn))return{err:'Spielerin steht schon auf dem Feld.'};return normCheck(g,k,b.mb,inn)}
-function libSubApply(g,k,inn){const c=libSubCheck(g,k,inn);if(c.err){msg=c.err;return}snap(g);jlog(g,{t:'lsub',k,inn});const mb=g.lib[k].mb;libSet(g,k,'out',0,0,1);subCount(g,k,mb,inn,c);g.hint='Libero raus, Wechsel #'+inn+' für #'+mb+'.';libFix(g)}
+function libSubApply(g,k,inn){const c=libSubCheck(g,k,inn);if(c.err){msg=c.err;return}snap(g);jlog(g,{t:'lsub',k,inn});const mb=g.lib[k].mb;libSet(g,k,'out',0,0,1);subCount(g,k,mb,inn,c);g.hint='Libero ausgewechselt, Wechsel #'+inn+' für #'+mb+'.';libFix(g)}
 /* Bankspielerin n auf die Feldspielerin t: was passiert dann? */
 function moveInfo(g,k,n,t){const z=g.lu[k].indexOf(t),b=g.lib&&g.lib[k];if(z<1)return{bad:'Diese Spielerin steht nicht auf dem Feld.'};
  const wrap=(c,ok)=>c.err?{bad:c.err}:{ok,warn:c.warn||''};
@@ -111,7 +111,7 @@ function moveInfo(g,k,n,t){const z=g.lu[k].indexOf(t),b=g.lib&&g.lib[k];if(z<1)r
   if(libGone(g,k,n))return{bad:'#'+n+' ist als Libero ausgefallen.'};
   if(b)return{ok:'#'+b.mb+' zurück, Libero für #'+t,warn:'Zwei Libero-Wechsel ohne Ballwechsel dazwischen.'};
   return wrap(libCheck(g,k,'in',n,z),'Libero #'+n+' für #'+t)}
- if(b&&t==b.n){if(n==b.mb)return wrap(libCheck(g,k,'out'),'Libero raus, #'+n+' zurück');return wrap(libSubCheck(g,k,n),'Libero raus, dann #'+n+' für #'+b.mb)}
+ if(b&&t==b.n){if(n==b.mb)return wrap(libCheck(g,k,'out'),'Libero auswechseln, #'+n+' zurück');return wrap(libSubCheck(g,k,n),'Libero auswechseln, dann #'+n+' für #'+b.mb)}
  return wrap(subCheck(g,k,t,n),'Wechsel: #'+n+' für #'+t)}
 function moveIn(g,k,n,t){if(!g||g.done)return;const z=g.lu[k].indexOf(t),b=g.lib&&g.lib[k],i=moveInfo(g,k,n,t);if(i.bad){msg=i.bad;return}
  if(isLib(g,k,n)){if(b&&t==b.n)libAct(g,k,'swap',n,z);else if(b)g.q=(g.q||[]).concat([{t:'lmove',k,n,z}]);else libAct(g,k,'in',n,z);return}

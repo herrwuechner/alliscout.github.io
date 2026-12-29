@@ -1,22 +1,26 @@
 /* AlliScout · Einstellungen, Aktionen, Rueckfragen, Rendern */
+const TOS=[0,10,15,20,30,45,60];
+/* Reihenfolge: Profil mit Schaltern, Annahme, Angriff/Abwehr, Ansicht, Heatmaps, Spielformat */
 function modesBody(){const o=opt(),pr=profOf(),row=(k,t,d)=>`<label class='tgl'><input type='checkbox' data-opt='${k}' ${o[k]?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`,
   sg=(k,t,d,ch)=>`<div class='tgl2'><b>${t}</b><small>${d}</small><div class='seg'>${ch.map(([v,l])=>`<button data-a='optv' data-o='${k}' data-v='${v}' class='${o[k]==v?'on':''}'>${l}</button>`).join('')}</div></div>`,
   seg=(k,ch)=>`<div class='seg'>${ch.map(([v,l])=>`<button data-a='optv' data-o='${k}' data-v='${v}' class='${o[k]==v?'on':''}'>${l}</button>`).join('')}</div>`;
- return`<div class='tgl2'><b>Profil</b><small>${pr=='own'?'Eigene Auswahl. Ein Profil antippen setzt die Schalter darunter neu.':PROF[pr].d}</small><div class='seg'>${Object.keys(PROF).map(k=>`<button data-a='prof' data-v='${k}' class='${pr==k?'on':''}'>${PROF[k].n}</button>`).join('')}</div></div>
- <div class='tgl2'><b>Spielformat</b><small>Gilt für neu begonnene Spiele. Der Entscheidungssatz geht bis 15.</small><div class='row'>${seg('win',[[3,'Best of 5 (3 Gewinnsätze)'],[2,'Best of 3 (2 Gewinnsätze)']])}${seg('p',[[25,'bis 25'],[20,'bis 20']])}</div></div>`+
+ return`<div class='tgl2'><b>Profil</b><small>${pr=='own'?'Eigene Auswahl. Ein Profil antippen setzt die Schalter darunter neu.':PROF[pr].d}</small><div class='seg'>${Object.keys(PROF).map(k=>`<button data-a='prof' data-v='${k}' class='${pr==k?'on':''}'>${PROF[k].n}</button>`).join('')}</div></div>`+
  det('sw','Einzelne Schalter',
- sg('rd','Bewertungstiefe','Ausführlich: # + ! - / =. Einfach: + ! - = (perfekt zählt als gut, Überpass als schlecht).',[['full','Ausführlich'],['simple','Einfach']])+row('ty','Aufschlag- und Angriffsart','Knöpfe am Spielfeldrand. Float und Hart sind vorgewählt und zählen ohne Antippen.')+row('blk','Block','Geblockter Angriff bucht automatisch den Blockpunkt, Blockerin wählbar. Abpraller vom Block mit einer zweiten Linie.')+row('nb','Zahl der Blockspielerinnen','Beim Angriff 0 bis 3 antippen. Auswertung: Angriff gegen Einer-, Doppel- und Dreierblock.')+row('dig','Abwehr','Nach abgewehrtem Angriff wird die Abwehr bewertet.')+row('set','Zuspiel-Tempo','Zusätzliche Tempo-Zeile (1, 2, H, P) für die Zuspielstatistik.')+row('call','Laufweg der Mittelblockerin','Bei der Annahme antippen: Aufsteiger vorn, Schuss, Kopf, Einbeiner. Auswertung: wohin wird dann zugespielt?')+
- sg('af','Aufstellung bei Angriff und Abwehr','Rollen-Schema: Außen auf 4 und 6, Mitte auf 3, Libero auf 5, Z/Diagonal auf 2 bzw. 1. Reguläre Positionen: jede Spielerin steht auf ihrer Zone.',[['fix','Rollen-Schema'],['pos','Reguläre Positionen']])+row('rsA','Angriffsart zurücksetzen','Nach jedem Angriff wieder auf Hart stellen (sonst bleibt die Auswahl).')+row('rsS','Aufschlagart zurücksetzen','Nach jedem Aufschlag wieder auf Float stellen (sonst bleibt die Auswahl).'))}
+ sg('rd','Bewertungstiefe','Ausführlich: # + ! - / =. Einfach: + ! - = (perfekt zählt als positiv, Überpass als negativ).',[['full','Ausführlich'],['simple','Einfach']])+row('ty','Aufschlag- und Angriffsart','Auswahl neben der Bewertung. Float und Hart sind vorgewählt und zählen ohne Antippen.')+row('blk','Block','Geblockter Angriff bucht automatisch den Blockpunkt, Blockerin wählbar. Abpraller vom Block mit einer zweiten Linie.')+row('nb','Zahl der Blockspielerinnen','Beim Angriff 0 bis 3 antippen. Auswertung: Angriff gegen Einer-, Doppel- und Dreierblock.')+row('dig','Abwehr','Nach abgewehrtem Angriff wird die Abwehr bewertet.')+row('set','Zuspiel-Tempo','Zusätzliche Tempo-Zeile (1, 2, H, P) für die Zuspielstatistik.')+row('call','Laufweg der Mittelblockerin','Bei der Annahme antippen: Aufsteiger vorn, Schuss, Kopf, Einbeiner. Auswertung: wohin wird dann zugespielt?')+
+ row('rsA','Angriffsart zurücksetzen','Nach jedem Angriff wieder auf Hart stellen (sonst bleibt die Auswahl).')+row('rsS','Aufschlagart zurücksetzen','Nach jedem Aufschlag wieder auf Float stellen (sonst bleibt die Auswahl).'))+
+ rfSettings()+
+ sg('af','Aufstellung bei Angriff und Abwehr','Rollen-Schema: Außen auf 4 und 6, Mitte auf 3, Libero auf 5, Z/Diagonal auf 2 bzw. 1. Reguläre Positionen: jede Spielerin steht auf ihrer Zone.',[['fix','Rollen-Schema'],['pos','Reguläre Positionen']])+
+ tribSettings()+`<label class='tgl2 tosel'><b>Heatmaps in der Auszeit</b><small>Nach dem Tippen auf eine Auszeit erscheinen die Heatmaps des Gegners. Anzeigedauer:</small><select data-optn='tos'>${TOS.map(v=>`<option value='${v}' ${+o.tos==v?'selected':''}>${v?v+' Sekunden':'Nicht anzeigen'}</option>`).join('')}</select></label>
+ <div class='tgl2'><b>Spielformat</b><small>Gilt für neu begonnene Spiele. Der Entscheidungssatz geht bis 15.</small><div class='row'>${seg('win',[[3,'Best of 5 (3 Gewinnsätze)'],[2,'Best of 3 (2 Gewinnsätze)']])}${seg('p',[[25,'bis 25'],[20,'bis 20']])}</div></div>`}
+function rfSettings(){const nr=Object.keys(S.rfd||{}).length+Object.keys(S.rfd62||{}).length,nt=S.teams.filter(hasRf).length;return`<div class='tgl2'><b>Annahme-Aufstellung</b><small>${nr?'Der allgemeine Standard ist angepasst.':'Es gilt die Vorgabe.'} ${nt?nt+' Team(s) mit eigenen Anpassungen.':''}</small><div class='row'><button data-a='wz'>${ic('setup')}Annahme-Standard einrichten</button>${nt?`<button data-a='wzclr'>Team-Anpassungen löschen</button>`:''}</div></div>`}
 /* Aufklappbarer Abschnitt, der beim Neuzeichnen offen bleibt */
 const det=(id,sum,body,cls)=>`<details class='det${cls?' '+cls:''}' data-d='${id}' ${UI.dopen&&UI.dopen[id]?'open':''}><summary>${sum}</summary><div>${body}</div></details>`;
 document.addEventListener('toggle',e=>{const d=e.target.dataset&&e.target.dataset.d;if(d)(UI.dopen||(UI.dopen={}))[d]=e.target.open},true);
 function overlays(){let h='';
  if(UI.hp)h+=`<div class='ov'><div class='pnl help'>${helpPanel()}</div></div>`;
- if(UI.gp){const nr=Object.keys(S.rfd||{}).length+Object.keys(S.rfd62||{}).length,nt=S.teams.filter(hasRf).length;h+=`<div class='ov'><div class='pnl modes gp'><h3>Einstellungen</h3><p class='fine'>Gelten für alle Spiele.</p>${modesBody()}
-  <div class='tgl2'><b>Annahme-Aufstellung</b><small>${nr?'Der allgemeine Standard ist angepasst.':'Es gilt die Vorgabe.'} ${nt?nt+' Team(s) mit eigenen Anpassungen.':''}</small><div class='row'><button data-a='wz'>${ic('setup')}Annahme-Standard einrichten</button>${nt?`<button data-a='wzclr'>Team-Anpassungen löschen</button>`:''}</div></div>
-  ${tribSettings()}
-  ${det('sich','Einstellungen sichern oder zurücksetzen',`<p class='fine'>Datei mit Schaltern und Annahme-Standard. Beim Import werden beide übernommen.</p><div class='row'><button data-a='setx'>${ic('export')}Exportieren</button><label class='filebtn'>${ic('file')}Importieren<input type='file' data-imp='set' accept='.json,application/json' hidden></label></div><div class='row'><button class='bad' data-a='cf' data-v='dflt'>Alle Einstellungen auf Standard</button></div>`)}${msg?`<p class='msg'>${esc(msg)}</p>`:''}
-  <div class='row'><button class='on' data-a='gp'>Fertig</button></div></div></div>`}
+ if(UI.gp)h+=`<div class='ov'><div class='pnl modes gp'><h3>Einstellungen</h3><p class='fine'>Gelten für alle Spiele.</p>${modesBody()}
+  ${det('sich','Einstellungen sichern oder zurücksetzen',`<p class='fine'>Datei mit Schaltern und Annahme-Standard. Beim Import werden beide übernommen.</p><div class='row'><button data-a='setx'>${ic('export')}Exportieren</button><label class='filebtn'>${ic('file')}Importieren<input type='file' data-imp='set' accept='.json,application/json' hidden></label></div><div class='row'><button class='bad' data-a='cf' data-v='dflt'>Alle Einstellungen zurücksetzen</button></div>`)}${msg?`<p class='msg'>${esc(msg)}</p>`:''}
+  <div class='row'><button class='on' data-a='gp'>Fertig</button></div></div></div>`
  if(UI.kor)h+=korHtml();
  if(UI.wz)h+=wzHtml();
  if(UI.lpp)h+=lpPanel();
@@ -38,10 +42,10 @@ const A7={
  undo:()=>{const g=G();if(!g)return;
   /* Eine gezogene, noch nicht bewertete Linie verschwindet zuerst allein */
   if(pend.sv||(pend.act=='A'&&pend.x)){msg='Rückgängig: Die gezogene Linie ('+(pend.sv?'Aufschlag':'Angriff')+') ist verworfen.';pend={};return}
-  const n=g.hist.length;if(!n){msg='Nichts zum Zurücknehmen.';pend={};return}
+  const n=g.hist.length;if(!n){msg='Es gibt keine Aktion, die rückgängig gemacht werden kann.';pend={};return}
   const what=undoName(g);undo();pend={};const L=sw()?'A':'H';msg='Rückgängig: '+what+'. Stand '+g.sc[L]+':'+g.sc[opp(L)]+'.'},
  pt:(a,d,g)=>{if(!g||g.done)return;snap(g);g.ev.push({t:Date.now(),k:d.v,pl:0,act:'P',res:'',z:0,to:0,s:g.srv,r:g.rot[d.v],set:g.set,pt:d.v});award(g,d.v);pend={};chkSet(g)},
- to:(a,d,g)=>{if(!g||g.done)return;if(g.to[d.v]<2){setTimeoutUsed(g,d.v);toOpen(g,d.v)}else msg='Max. 2 Auszeiten.'},toclose:()=>{toClose()},
+ to:(a,d,g)=>{if(!g||g.done)return;if(g.to[d.v]<2){setTimeoutUsed(g,d.v);toOpen(g,d.v)}else msg='Beide Auszeiten dieses Satzes sind bereits genommen.'},toclose:()=>{toClose()},
  sub:()=>{UI.sub=UI.sub?0:1},set:(a,d)=>{UI[d.key]=d.v},
  tnew:()=>{const n={id:uid(),name:'Neues Team',own:0,players:[]};S.teams.push(n);UI.ed=n.id},
  tdel:(a,d)=>{askDelTeam(d.t||UI.ed)},
@@ -94,7 +98,7 @@ const A7={
  star:(a,d)=>{const u=UI.su;u.zm=u.zm||{};u.zm[d.sk=='sh'?'H':'A']=+d.n},
  zans:(a,d)=>{const u=UI.su,q=u.zq;if(!q)return;u.zok[d.k]=q.sig;u.zm=u.zm||{};u.zm[d.k]=+d.n;u.zq=null},
  start0:()=>{const u=UI.su;autoZ(u);const m=n=>new Set(n.slice(1)).size<6||n.slice(1).includes(0);
-  if(u.h==u.a)msg='Heim und Gast müssen verschieden sein.';else if(m(u.lh)||m(u.la))msg='Aufstellung unvollständig oder doppelt.';else if(!u.sh||!u.sa)msg='Bitte die Zuspielerin markieren (Z).';else if(libInSix(u))msg='Ein Libero steht in der Startsechs. Bitte ins Feld „L“ setzen.';
+  if(u.h==u.a)msg='Heim und Gast müssen verschieden sein.';else if(m(u.lh)||m(u.la))msg='Aufstellung unvollständig oder doppelt.';else if(!u.sh||!u.sa)msg='Bitte die Zuspielerin markieren (Z).';else if(libInSix(u))msg='Ein Libero steht in der Startsechs. Bitte auf das Feld „L“ setzen.';
   else{const n=mkGame(u.h,u.a,+u.set,u.srv,u.lh.slice(),u.la.slice(),u.sh,u.sa);n.m=u.m||n.id;const pv=u.m&&S.games.find(x=>(x.m||x.id)==u.m);n.fmt=pv?{...fmtOf(pv)}:{w:+opt().win,p:+opt().p,tb:15};n.t0=Date.now();n.sw=u.sw?1:0;n.slu={H:u.lh.slice(),A:u.la.slice()};n.sst={H:u.sh,A:u.sa};n.s2={};['H','A'].forEach(k=>{if(u.s2&&u.s2[k]&&(k=='H'?u.lh:u.la).includes(u.s2[k]))n.s2[k]=u.s2[k]});n.libs={};n.lp={};n.lpick={};for(const k of['H','A']){const P=suPlan(u,k),arr=n.lu[k],lost=(u.lo&&u.lo[k])||[],libs=libNs(P).filter(x=>!lost.includes(x));
    suT(u,k).players.forEach(p=>{if(p.pos=='L'&&libs.length<2&&!libs.includes(p.n)&&!arr.includes(p.n)&&!lost.includes(p.n))libs.push(p.n)});
    n.libs[k]=libs.slice(0,2);n.lp[k]={a:P.a,d:P.d,sa:P.sa.slice(),sd:P.sd.slice(),on:P.on};n.lpick[k]=P.a||P.d||0}
@@ -107,7 +111,7 @@ const A7={
    else ls.push(`${t.name}: 6-2 mit ${nm(k=='H'?u.sh:u.sa)} und ${nm(s2)}. Zugespielt wird jeweils von der Hinterfeld-Zuspielerin, die vordere spielt Diagonal.`)});
   ['H','A'].forEach(k=>{const t=suT(u,k),P=suPlan(u,k);suArr(u,k).slice(1).forEach(n=>{const p=t.players.find(p=>p.n==n);if(p&&p.pos=='L')ls.push(`${t.name}: #${n} ${p.name} ist im Kader als Libero geführt, steht aber in der Startsechs und spielt diesen Satz als Feldspielerin.`)});
    if(P.on&&((P.a&&!P.sa.length)||(P.d&&!P.sd.length)))ls.push(`${t.name}: Für den Libero ist keine Spielerin zum Ersetzen gewählt, er wird dann nicht automatisch eingewechselt.`)});
-  const run=u.m&&S.games.find(x=>(x.m||x.id)==u.m&&x.set==+u.set);if(run)ls.push(`Satz ${u.set} dieses Spiels gibt es schon (${run.sc.H}:${run.sc.A}). Er würde ein zweites Mal angelegt. Zum Weiterscouten unten bei „Sätze dieses Spiels“ auf „Öffnen“ tippen.`);
+  const run=u.m&&S.games.find(x=>(x.m||x.id)==u.m&&x.set==+u.set);if(run)ls.push(`Satz ${u.set} dieses Spiels gibt es schon (${run.sc.H}:${run.sc.A}). Er würde ein zweites Mal angelegt. Zum Weitererfassen unten bei „Sätze dieses Spiels“ auf „Öffnen“ tippen.`);
   askStart(u,ls)},
  tsw:()=>{const u=UI.su,sw=(o,a,b)=>{const t=o[a];o[a]=o[b];o[b]=t};sw(u,'h','a');sw(u,'lh','la');sw(u,'sh','sa');u.zm=u.zm||{};sw(u.zm,'H','A');u.s2=u.s2||{};sw(u.s2,'H','A');u.lp=u.lp||{};sw(u.lp,'H','A');u.lo=u.lo||{};sw(u.lo,'H','A');UI.pk=null;u.srv=u.srv=='H'?'A':'H';u.m=0;u.setM=0;u.zq=null;u.zok={}},
  clr:()=>{const u=UI.su;u.lh=[0,0,0,0,0,0,0];u.la=[0,0,0,0,0,0,0];u.sh=0;u.sa=0;u.zm={};u.zok={};u.zq=null;for(const k of['H','A']){const P=suPlan(u,k);P.a=P.d=0}UI.pk=null},
@@ -134,7 +138,7 @@ function act(a,d){/* Wer die Übung verlässt, bekommt zuerst seine eigenen Date
  if(!KEEPMSG.includes(a))msg='';if(a!='rfname')UI.rfl=null;
  if(UI.kor&&g&&g.id==UI.kor.id&&(a=='pt'||a=='rot'||a=='srvsw'))UI.kor.undo.push(JSON.stringify(g));
  const r=h(a,d,g);if(r!==0){save();render()}}
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.dev){S.dev=Object.assign({},S.dev,{[t.dataset.dev]:t.checked?1:0});save();render()}else if(t.dataset&&t.dataset.opt){opt()[t.dataset.opt]=t.checked?1:0;save();render()}else if(t.dataset&&t.dataset.fmt!=null){const[w,p]=t.value.split('-');opt().win=+w;opt().p=+p;save();render()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.dev){S.dev=Object.assign({},S.dev,{[t.dataset.dev]:t.checked?1:0});save();render()}else if(t.dataset&&t.dataset.opt){opt()[t.dataset.opt]=t.checked?1:0;save();render()}else if(t.dataset&&t.dataset.optn){opt()[t.dataset.optn]=+t.value;save();render()}else if(t.dataset&&t.dataset.fmt!=null){const[w,p]=t.value.split('-');opt().win=+w;opt().p=+p;save();render()}});
 function vBoard7(g){return`<div class='sb2' style='margin:8px'><div class='side'>${esc(teamName(g,'H'))}</div><div class='sc'>${g.sc.H}</div><div class='mid1'>Satz ${g.set} · Läufer ${lno(g.rot.H)}:${lno(g.rot.A)}</div><div class='sc'>${g.sc.A}</div><div class='side'>${esc(teamName(g,'A'))}</div></div>`}
 function vTick7(g){return`<div class='tick' style='flex-wrap:wrap;margin:0 8px'>${g.ev.slice(-6).map(e=>`<span style='border-left:5px solid ${QC[e.res]||'#9aa'};padding-left:4px'>${new Date(e.t).toTimeString().slice(0,8)} ${esc(lab7(g,e))}</span>`).join('')}</div>`}
 let lastTab7=null;

@@ -25,7 +25,7 @@ const OUT=process.argv[2];
   if(lv==1){const t=await p.evaluate(()=>UI.dr.task.to);await line('#dcv',[9,5,3,5]);
    ok(T_+'Linie in die falsche Richtung zaehlt nicht',await p.evaluate(()=>UI.dr.i==0&&!UI.dr.res&&!!UI.dr.note),0);
    const wrong=await p.evaluate(t=>{const r=zRect(1,t==1?5:1);return[.5,8,r[0]+1.5,r[1]+1.5]},t);await line('#dcv',wrong);
-   ok(T_+'Falsche Zone wird als daneben gemeldet',await p.evaluate(()=>UI.dr.res&&!UI.dr.res.ok)&&/Daneben/.test(await p.locator('.dfb').innerText()),0);
+   ok(T_+'Falsche Zone wird als daneben gemeldet',await p.evaluate(()=>UI.dr.res&&!UI.dr.res.ok)&&/Nicht getroffen/.test(await p.locator('.dfb').innerText()),0);
    await click("[data-a='drnext']")}
   let good=0;for(let i=lv==1?1:0;i<10;i++){await line('#dcv',await solve());good+=await p.evaluate(()=>UI.dr.res&&UI.dr.res.ok?1:0);if(i==2)await shot('linie'+lv);await click("[data-a='drnext']")}
   const res=await p.evaluate(lv=>({txt:document.querySelector('#v .lesson p').textContent,best:S.best['line'+lv]}),lv);
@@ -61,7 +61,7 @@ const OUT=process.argv[2];
  await capture(0,[{to:1},{res:'-'}]);
  ok(T_+'Vor dem Punkt bleibt die Aufgabe stehen',/bekommt den Ball/.test(await p.locator('.rcard').innerText()),0);
  await p.evaluate(()=>{act('pt',{v:'A'})});let card=await p.locator('.rcard').innerText();
- ok(T_+'Abweichungen werden benannt (Ziel und Wertung)',/Ziel Zone 1 statt Zone 5/.test(card)&&/Wertung - statt =/.test(card),card);
+ ok(T_+'Abweichungen werden benannt (Ziel und Wertung)',/Ziel Zone 1 statt Zone 5/.test(card)&&/Bewertung - statt =/.test(card),card);
  await click("[data-a='ryagain']");ok(T_+'Noch einmal setzt den Ballwechsel zurueck',await p.evaluate(()=>G().ev.length==0&&G().sc.H+G().sc.A==0),0);
  const taps=[];for(let i=0;i<n;i++){taps.push(await capture(i));card=await p.locator('.rcard').innerText();
   ok(T_+`Ballwechsel ${i+1} richtig erfassbar`,/Alles richtig/.test(card),[card,await p.evaluate(()=>G().ev.map(e=>[e.act,e.k,e.pl,e.res,e.fz,e.to,e.ty]))]);

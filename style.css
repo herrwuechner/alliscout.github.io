@@ -120,7 +120,7 @@ th{background:#e3edf8!important;color:#003781}
 /* v8 */
 .bn.gr{opacity:.45;filter:grayscale(1)}
 .seg.hs{margin-bottom:6px}.hbody{overflow:auto;max-height:68vh}.hl{padding-left:20px;line-height:1.35}.hl li{margin:4px 0}.hlt td,.hlt th{text-align:left;white-space:normal}
-.tgl2{margin:6px 0}.tgl2 small{display:block;color:#587089;margin-bottom:4px}.pnl.modes{width:min(94vw,520px)}
+.tgl2{margin:6px 0}.tosel{display:block}.tosel select{min-height:44px;font-size:16px;width:100%;max-width:280px}.tgl2 small{display:block;color:#587089;margin-bottom:4px}.pnl.modes{width:min(94vw,520px)}
 .pnl.wz{width:min(96vw,980px)}.pnl.wz .ct{width:min(100%,max(340px,calc((92vh - 340px)*20/11)));flex:none;height:auto;aspect-ratio:20/11;margin:0 auto;touch-action:none;container-type:inline-size;position:relative}
 .wzp{pointer-events:none}.wzgh{position:absolute;transform:translate(-50%,-50%);width:8%;aspect-ratio:1;border-radius:50%;border:3px dashed #003781;background:#ffffff90;font:700 2.2cqw/1 inherit;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}
 .pc.zz{box-shadow:0 0 0 4px #fff}
@@ -296,7 +296,7 @@ main.tutm{display:flex;flex-direction:column}main.tutm>.live{flex:1;min-height:0
 .tdemo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.tdemo path{stroke:#ffb300;stroke-width:.18;stroke-dasharray:.45 .3;fill:none}.tdemo .s,.tdemo .e{fill:none;stroke:#ffb300;stroke-width:.14;animation:tdb 1s ease-in-out infinite}.tdemo .m{fill:#ffb300;stroke:#000;stroke-width:.05}@keyframes tdb{50%{opacity:.25}}
 /* Kopfzeile: Reiter dürfen nie unter das Logo rutschen */
 nav{justify-content:safe center;min-width:0}
-@media(max-width:700px){header{flex-wrap:wrap;row-gap:2px}header .brand{margin-right:auto}nav{order:10;flex:0 0 100%;justify-content:space-between}nav button{flex:1;justify-content:center;padding:6px 2px}}
+@media(max-width:520px){header{flex-wrap:wrap;row-gap:2px}header .brand{margin-right:auto}nav{order:10;flex:0 0 100%;justify-content:space-between}nav button{flex:1;justify-content:center;padding:6px 2px}}
 /* Schmalere Tablets (hochkant): Kopfzeile ohne Beschriftungen, damit alle Reiter passen */
 @media(max-width:900px){#st.off span{display:none}header{gap:6px}nav button{padding-left:8px;padding-right:8px}}
 /* Niedrige Bildschirme (Telefon quer): Feld behält seine Größe, die Seite lässt sich scrollen */
@@ -551,15 +551,16 @@ html.native body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe
 }
 /* Hochformat (iPad): Stand schmal oben, Feld in der Mitte. Links die Wertungen, ihre Mitte liegt auf Netzhoehe, die Arten
    kleiner und mit Abstand darueber und darunter. Rechts die Baenke am Netz, darunter der Hinweis, aussen die Knoepfe */
-.live.trib.tport{--sw:112px;--cw:min(calc((100cqh - 46px)*11/20),calc(100cqw - 2*var(--sw) - 14px));--ch:calc(var(--cw)*20/11);
- grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:40px auto;gap:6px 7px;align-content:start;padding:4px 6px}
+.live.trib.tport{--sw:112px;--sr:84px;--cw:min(calc((100cqh - 46px)*11/20),calc(100cqw - var(--sw) - var(--sr) - 14px));--ch:calc(var(--cw)*20/11);
+ grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:40px auto;gap:6px 7px;align-content:start;padding:4px 6px}
 .live.trib.tport>.stage{grid-area:2/2;height:var(--ch)}.live.trib.tport .ct.rot{width:var(--cw);height:var(--ch);aspect-ratio:auto}
 .fscore{grid-area:1/2;width:var(--cw);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:#fff;border:1px solid #cdd9e6;border-radius:12px;padding:0 6px;min-width:0}
 .fteam{display:flex;align-items:center;gap:6px;min-width:0;font-size:15px}.fteam.r{flex-direction:row-reverse}
 .fteam>i{width:9px;height:22px;border-radius:3px;flex:none;border:1px solid #10253d33}.fteam>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fteam>small{color:var(--mu);font-weight:600;font-size:12px;flex:none}.fteam>.to{flex:none;min-height:32px;padding:2px 7px;font-size:12px;display:flex;align-items:center;gap:3px;margin-left:auto}.fteam.r>.to{margin:0 auto 0 0}
 .fpts{display:flex;align-items:center;gap:7px;color:#003781}.fpts .sc{min-width:0;padding:0;font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.fpts small{font-size:11px;color:var(--mu);white-space:nowrap}.fpts .ball{width:18px;height:18px}
-.live.trib.tport>.fl{grid-area:2/1;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);gap:0;overflow:visible;height:var(--ch);--key:clamp(74px,calc(var(--ch)*.093),116px)}
+.live.trib.tport>.fl{grid-area:2/1;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);gap:0;overflow:visible;height:var(--ch);width:clamp(var(--sw),calc((100cqw - var(--cw) - 14px)/2),150px);--key:clamp(72px,calc(var(--ch)*.0885),112px)}
+.feck{grid-area:1/1;display:flex;min-width:0}.feck.r{grid-area:1/3;justify-content:flex-end}.feck button{width:min(100%,112px);min-width:0;min-height:0;height:40px;padding:0 4px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:5px}.feck .ic{width:17px;height:17px;margin:0;flex:none}
 .fa{display:flex;flex-direction:column;align-items:center;min-height:0}.fa.o{justify-content:flex-end;padding-bottom:clamp(22px,calc(var(--ch)*.045),56px)}.fa.u{padding-top:clamp(22px,calc(var(--ch)*.045),56px)}
 .fa .ttype{flex-direction:column;gap:6px;width:76%;max-width:120px}
 .live.trib.tport .fa .ttype button{flex:none;height:clamp(38px,calc(var(--ch)*.037),46px);min-height:0;font-size:16px;padding:0;min-width:0}
@@ -567,19 +568,19 @@ html.native body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe
 .live.trib.tport .fl .rate2 button{min-height:0;font-size:15px;padding:2px;min-width:0}.live.trib.tport .fl .rate2 b{font-size:32px;min-width:0;width:88%}
 .live.trib.tport .fl .rate2.dfl button.dflx{grid-column:auto;min-height:0}
 .fr{grid-area:2/3;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:var(--ch);min-width:0}
-.fh{display:flex;flex-direction:column;gap:7px;min-height:0;min-width:0}.fh.o>.bench{margin-top:auto!important}.live.trib.tport .fh.u>.fbt{margin-top:auto}
-.live.trib.tport .fr .fbt{flex:none;width:auto;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.fh{display:flex;flex-direction:column;gap:7px;min-height:0;min-width:0}.fh.o{padding-top:14px}.fh.o>.bench{margin-top:auto!important}.live.trib.tport .fh.u>.fbt{margin-top:auto}
+.live.trib.tport .fr .fbt{flex:none;width:auto;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
 .live.trib.tport .fr .fbt button[data-a]{grid-column:auto;min-width:0;min-height:0;height:clamp(40px,calc(var(--ch)*.043),52px);padding:2px 4px;font-size:14px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;margin:0;line-height:1.1}
 .live.trib.tport .fr .fbt button.und{height:clamp(58px,calc(var(--ch)*.068),84px);font-size:16px!important}
 .live.trib.tport .fr .fbt .ic,.live.trib.tport .fr .fbt .lbadge{width:18px;height:18px;margin:0;flex:none}
-/* mit Tempo, Block oder Laufwegen: Knoepfe oben zu zweit, damit die Auswahl Platz hat */
-.live.trib.tport.ext .fr .fbt.two{grid-template-columns:repeat(2,minmax(0,1fr))}.live.trib.tport.ext .fr .fbt.two button[data-a]{flex-direction:column;gap:1px;font-size:11px}
 .live.trib.tport .fr .optrow{flex:none;gap:5px}.live.trib.tport .fr .optrow .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.live.trib.tport .fr .optrow .strip>span{grid-column:1/-1;font-size:11px;line-height:1}
 .live.trib.tport .fr .optrow .strip button{min-width:0;min-height:40px;padding:0;font-size:13px}.live.trib.tport .fr .optrow .tempo,.live.trib.tport .fr .optrow .calls{grid-template-columns:repeat(2,minmax(0,1fr))}
-.live.trib.tport .fr .bench{flex:0 1 auto;min-height:58px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;overflow:auto;align-content:start;grid-auto-rows:max-content}
-.live.trib.tport .fr .bench .bt{font-size:11px;text-align:center;margin:0}.live.trib.tport .fr .bench .bs{font-size:10.5px;text-align:center;margin:0}
-.live.trib.tport .fr .bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:46px;padding:1px;min-width:0}
-.live.trib.tport .fr .bn b{font-size:20px;line-height:1.05;min-width:0}.live.trib.tport .fr .bn span{flex:none;font-size:11.5px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.live.trib.tport .fr .bench{flex:0 1 auto;min-height:58px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:4px;overflow:auto;align-content:start;grid-auto-rows:max-content}
+.live.trib.tport .fr .bench .bt{font-size:11px;text-align:center;margin:0;grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.live.trib.tport .fr .bench .bs{font-size:10.5px;text-align:center;margin:0;grid-column:1/-1}
+.live.trib.tport .fr .bn{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;min-height:34px;padding:1px 5px;min-width:0}
+.live.trib.tport .fr .bn b{font-size:19px;line-height:1.05;min-width:23px;text-align:center}.live.trib.tport .fr .bn span{flex:1 1 0;min-width:0;font-size:12px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* viele Spielerinnen auf der Bank: zwei Spalten, damit nichts aus dem Bild rutscht */
+.live.trib.tport .fr .bench:has(.bn:nth-child(9)){grid-template-columns:repeat(2,minmax(0,1fr))}.live.trib.tport .fr .bench:has(.bn:nth-child(9)) .bn{flex-direction:column;justify-content:center;gap:0;padding:1px}.live.trib.tport .fr .bench:has(.bn:nth-child(9)) .bn b{min-width:0;font-size:17px}.live.trib.tport .fr .bench:has(.bn:nth-child(9)) .bn span{flex:none;max-width:100%;font-size:10px}
 .live.trib.tport .fr .bn i{display:none}.live.trib.tport .fr .bn.lb i{display:block;font-size:9px;line-height:1}
 .live.trib.tport .fr .tick{display:flex;flex:0 1 auto;flex-direction:column;gap:2px;font-size:11px;min-height:0;overflow:hidden}
 .live.trib.tport .fr .guide{flex:none;position:relative;display:block;min-height:0;padding:6px 6px 6px 8px;margin:0}
@@ -589,14 +590,28 @@ html.native body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe
 @container (max-height:1000px){.fteam>small{display:none}}
 @container (max-height:1120px){
  .live.trib.tport .fr .tick{display:none}
- .live.trib.tport .fr .fbt{grid-template-columns:repeat(2,minmax(0,1fr))}.live.trib.tport .fr .fbt button[data-a]{flex-direction:column;gap:1px;font-size:10.5px;padding:1px}
- .live.trib.tport .fr .fbt button.tsf,.live.trib.tport .fr .fbt button.und{grid-column:1/-1;flex-direction:row;font-size:14px!important}
- .live.trib.tport .fr .guide .gt{font-size:12.5px;line-height:1.2}.live.trib.tport .fr .bn{min-height:42px}.live.trib.tport .fl .rate2 button{font-size:13px}
+ .live.trib.tport .fr .fbt button[data-a]{gap:4px;font-size:12px;padding:1px 2px}.live.trib.tport .fr .fbt .ic,.live.trib.tport .fr .fbt .lbadge{width:15px;height:15px}
+ .live.trib.tport .fr .fbt button.und{flex-direction:column;gap:2px;font-size:13.5px!important}
+ .live.trib.tport .fr .bench:has(.bn:nth-child(7)){grid-template-columns:repeat(2,minmax(0,1fr))}.live.trib.tport .fr .bench:has(.bn:nth-child(7)) .bn{flex-direction:column;justify-content:center;gap:0;padding:1px}.live.trib.tport .fr .bench:has(.bn:nth-child(7)) .bn b{min-width:0;font-size:17px}.live.trib.tport .fr .bench:has(.bn:nth-child(7)) .bn span{flex:none;max-width:100%;font-size:10px}
+ .live.trib.tport .fr .bench:has(.bn:nth-child(9)) .bn{min-height:26px}.live.trib.tport .fr .bench:has(.bn:nth-child(9)) .bn span,.live.trib.tport .fr .bench:has(.bn:nth-child(9)) .bn i{display:none}
+ .live.trib.tport .fr .guide .gt{font-size:12.5px;line-height:1.2}.live.trib.tport .fr .bn{min-height:31px}.live.trib.tport .fl .rate2 button{font-size:13px}
  .fteam{font-size:13px;gap:4px}.fpts .sc{font-size:24px}
+}
+/* Schmale Tablets: die rechte Spalte ist nur gut 80 Punkte breit */
+@container (max-width:830px){
+ .live.trib.tport .fr .fbt button[data-a]{gap:4px;font-size:12px;padding:1px 2px}.live.trib.tport .fr .fbt .ic,.live.trib.tport .fr .fbt .lbadge{width:15px;height:15px}
+ .live.trib.tport .fr .fbt button.und{flex-direction:column;gap:2px;font-size:13.5px!important}
+ .live.trib.tport .fr .guide .gt{font-size:12.5px;line-height:1.2}
+ .live.trib.tport .fr .optrow .strip button{font-size:11px;flex-direction:column;line-height:1;gap:0}.live.trib.tport .fr .optrow .strip button b{font-size:14px;margin:0}
+}
+/* Browserleiste und volle Bank: Reihen flacher */
+@container (max-height:930px){
+ .live.trib.tport .fr .fbt{gap:6px}.live.trib.tport .fr .bench{gap:3px;padding:3px}.live.trib.tport .fr .bench:has(.bn:nth-child(7)) .bn{min-height:24px}.live.trib.tport .fr .bench:has(.bn:nth-child(7)) .bn span,.live.trib.tport .fr .bench:has(.bn:nth-child(7)) .bn i{display:none}
+ .live.trib.tport .fr .optrow .strip button{min-height:32px}
 }
 /* Normale Ansicht hochkant (Tablet): Feld ueber die volle Breite, darunter links die Auswahl, rechts Bewertung und
    Rueckgaengig (rechte Hand mit Stift). Die Bank liegt klein ueber dem Feld, weg von der Hand */
-@media (orientation:portrait) and (min-width:601px) and (min-height:501px){
+@media (min-width:721px) and (min-height:501px) and (max-aspect-ratio:82/100),(min-width:521px) and (max-width:720.98px) and (min-height:501px) and (max-aspect-ratio:72/100){
  .live:not(.trib){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto 1fr;column-gap:10px;row-gap:6px;align-content:start;height:auto;min-height:100%;--key:clamp(68px,6.4vh,96px)}
  main.tutm>.live:not(.trib){flex:none;height:auto;min-height:auto}
  .live:not(.trib)>.sb2{grid-area:1/1/2/3}.live:not(.trib)>.stage{grid-area:2/1/3/3}.live:not(.trib)>.rhead{grid-area:3/1/4/3}
@@ -623,9 +638,9 @@ html.native body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe
  .live:not(.trib) .bench .bn b{min-width:0;font-size:16px;line-height:1.1}.live:not(.trib) .bench .bn span{flex:none;max-width:100%;font-size:9px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .live:not(.trib) .bench .bn i{display:none}.live:not(.trib) .bench .bn.lb i{display:block;font-size:8px;line-height:1;font-style:normal}
 }
-@media (orientation:portrait) and (min-width:601px) and (min-height:501px) and (max-height:1300px){.live:not(.trib)>.tick{display:none}}
+@media (min-width:721px) and (min-height:501px) and (max-aspect-ratio:82/100) and (max-height:1300px),(min-width:521px) and (max-width:720.98px) and (min-height:501px) and (max-aspect-ratio:72/100) and (max-height:1300px){.live:not(.trib)>.tick{display:none}}
 /* kleinere Tablets hochkant: enger setzen */
-@media (orientation:portrait) and (min-width:601px) and (min-height:501px) and (max-height:1150px){
+@media (min-width:721px) and (min-height:501px) and (max-aspect-ratio:82/100) and (max-height:1150px),(min-width:521px) and (max-width:720.98px) and (min-height:501px) and (max-aspect-ratio:72/100) and (max-height:1150px){
  .live:not(.trib){row-gap:4px;padding-top:3px;padding-bottom:3px}
  .live:not(.trib) .sb2 .sc{font-size:30px}.live:not(.trib)>.sb2{padding-top:0;padding-bottom:0}.live:not(.trib) .sbt{gap:0}
  .live:not(.trib)>.tools2 button{min-height:38px}.live:not(.trib)>.tools2 button.und,.live:not(.trib)>.tools2 button[data-a='sfault']{min-height:44px}
@@ -673,7 +688,7 @@ html.native body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe
 .nxt.l{left:5%;width:45%;top:9.09%;height:81.82%}.nxt.r{left:50%;width:45%;top:9.09%;height:81.82%}
 .nxt.t{top:5%;height:45%;left:9.09%;width:81.82%}.nxt.b{top:50%;height:45%;left:9.09%;width:81.82%}
 /* Querformat: flacher Kopf, damit das Feld groesser wird */
-@media (orientation:landscape) and (min-width:701px) and (min-height:501px) and (max-height:1080px){
+@media (min-width:721px) and (min-height:501px) and (min-aspect-ratio:8201/10000) and (max-height:1080px),(min-width:601px) and (max-width:720.98px) and (min-height:501px) and (min-aspect-ratio:7201/10000) and (max-height:1080px){
  .live:not(.trib){gap:4px;padding-top:3px;padding-bottom:3px}
  .live:not(.trib)>.sb2{padding:0 10px;min-height:46px}
  .live:not(.trib)>.sb2 .sbt{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px}
@@ -685,10 +700,10 @@ html.native body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe
  main.tutm>.tutcard p{margin:1px 0;font-size:15px;line-height:1.2}
  main.tutm>.tutcard button{min-height:36px}
 }
-@media (orientation:landscape) and (min-height:501px) and (max-height:760px){.live:not(.trib)>.tick{display:none}}
+@media (min-width:721px) and (min-height:501px) and (min-aspect-ratio:8201/10000) and (max-height:760px),(min-width:601px) and (max-width:720.98px) and (min-height:501px) and (min-aspect-ratio:7201/10000) and (max-height:760px){.live:not(.trib)>.tick{display:none}}
 /* Querformat: Hinweis einzeilig ueber dem Feld, Baenke schmal, Wertungen mittig unter dem Feld, Arten kleiner links und rechts */
 .rhead>.ttype.t2{display:none}
-@media (orientation:landscape) and (min-width:901px) and (min-height:501px){
+@media (min-width:721px) and (min-height:501px) and (min-aspect-ratio:8201/10000),(min-width:601px) and (max-width:720.98px) and (min-height:501px) and (min-aspect-ratio:7201/10000){
  .live:not(.trib){--bw:76px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,56%) minmax(0,1fr);column-gap:0;row-gap:4px;align-content:start;
   grid-template-rows:auto 34px minmax(0,calc((100vw - 16px - 2*var(--bw) - 12px)*11/20)) auto minmax(84px,1fr) auto auto}
  .live:not(.trib)>.rhead{display:contents}
@@ -712,7 +727,7 @@ html.native body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe
  .live:not(.trib) .stage>.bench .bn b{min-width:0;font-size:19px;line-height:1.05}.live:not(.trib) .stage>.bench .bn span{flex:none;max-width:100%;font-size:11px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .live:not(.trib) .stage>.bench .bn i{display:none}.live:not(.trib) .stage>.bench .bn.lb i{display:block;font-size:9px;line-height:1;font-style:normal}
 }
-@media (max-width:600px){.rhead{flex-direction:column}.rhead>.ttype,.live:not(.trib)>.rhead>.ttype{width:auto}}
+@media (max-width:520px){.rhead{flex-direction:column}.rhead>.ttype,.live:not(.trib)>.rhead>.ttype{width:auto}}
 .qk{margin-top:8px;background:#f2f6fa;padding:6px 10px}.qk summary{font-weight:700;cursor:pointer;padding:4px 0}
 .qk label{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px}.qk label input{flex:1;min-width:0;min-height:40px;font-size:16px}.qk label{justify-content:space-between}.qk label input{max-width:70%}
 .qk button{width:100%;min-height:44px;font-weight:700}
@@ -729,3 +744,44 @@ html.native body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe
 .tohh{display:flex;align-items:center;gap:12px;position:sticky;top:-10px;background:#fff;z-index:2;padding:4px 0;margin:-4px 0 0}.tohh h3{margin:0;flex:1;min-width:0}.tohh h3 small{font-size:14px;font-weight:600;color:var(--mu);margin-left:6px}.tohh span{font-size:14px;color:var(--mu);white-space:nowrap}.tohh span b{color:#0b1b2e;font-variant-numeric:tabular-nums}.tohh button{min-height:44px;flex:none}
 .toh .leg3{font-size:12px;margin:2px 0}.toh .hg{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:6px}.toh .hc{padding:4px 6px}.toh .hc .fine{margin:2px 0}
 @media(max-width:600px){.tohh{flex-wrap:wrap}.tohh h3{flex-basis:100%;font-size:15px}}
+/* Schmale Bildschirme: sechs Bewertungen in zwei Reihen, damit die Bezeichnungen ganz lesbar sind */
+@media (max-width:520px){.rate2:has(button:nth-child(5)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.rate2 button{min-width:0;font-size:14px}}
+/* Schmalere Fenster und kleine Tablets im Querformat: gleiche Anordnung wie gross, nur enger.
+   Quer gilt, sobald das Feld ueber die volle Breite samt Tasten darunter nicht mehr in die Hoehe passt */
+@media (min-width:721px) and (min-height:501px) and (min-aspect-ratio:8201/10000),(min-width:601px) and (max-width:720.98px) and (min-height:501px) and (min-aspect-ratio:7201/10000){
+ .live:not(.trib){height:100%;min-height:0}
+ .live:not(.trib)>.stage{flex-direction:row;align-items:center;container-type:size}
+ .live:not(.trib)>.stage>.ct{order:0;max-width:100%}
+ .live:not(.trib) .stage>.bench{order:0;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;max-height:100%}
+ .live:not(.trib) .stage>.bench .bt,.live:not(.trib) .stage>.bench .bs{flex-basis:auto}
+ .live:not(.trib)>.sb2{flex-wrap:nowrap}.live:not(.trib)>.sb2 .mid1{order:0;flex-basis:0}
+ .live:not(.trib)>.tools2{flex-wrap:nowrap}.live:not(.trib)>.tools2 button{min-width:0}
+ main.tutm>.live:not(.trib){flex:1;height:auto;min-height:0}
+}
+@media (min-width:721px) and (min-height:501px) and (min-aspect-ratio:8201/10000) and (max-width:1000px),(min-width:601px) and (max-width:720.98px) and (min-height:501px) and (min-aspect-ratio:7201/10000) and (max-width:1000px){
+ .live:not(.trib){--bw:64px;grid-template-columns:minmax(0,1fr) minmax(0,60%) minmax(0,1fr)}
+ .live:not(.trib)>.rate2{gap:5px;max-height:112px}.live:not(.trib)>.rate2 button{font-size:13px;line-height:1.05}
+ .live:not(.trib)>.rhead>.ttype{width:calc(100% - 14px);gap:4px}.live:not(.trib)>.rhead>.ttype button{font-size:13.5px}
+ .live:not(.trib)>.rhead>.guide .gt{font-size:14px}.live:not(.trib)>.sb2{padding:0 4px}
+ .live:not(.trib)>.sb2 .mid1{gap:6px;font-size:11.5px;line-height:1.2}.live:not(.trib)>.sb2 .side{font-size:15px}
+ .live:not(.trib)>.optrow .strip button{min-width:0;padding-left:2px;padding-right:2px}
+}
+@media (min-width:721px) and (min-height:501px) and (min-aspect-ratio:8201/10000) and (max-width:780px),(min-width:601px) and (max-width:720.98px) and (min-height:501px) and (min-aspect-ratio:7201/10000) and (max-width:780px){
+ .live:not(.trib){--bw:54px;grid-template-columns:minmax(0,1fr) minmax(0,62%) minmax(0,1fr)}
+ .live:not(.trib)>.rate2 button{font-size:12px}.live:not(.trib)>.rhead>.ttype{width:calc(100% - 8px);gap:3px}.live:not(.trib)>.rhead>.ttype button{font-size:12px}
+ .live:not(.trib)>.sb2 .sc{font-size:28px;min-width:36px}
+ .live:not(.trib)>.tools2 button{font-size:13px}
+}
+/* Kleine Tablets und Tablets mit Browserleiste hochkant: Kopf in einer Zeile, Tasten etwas flacher, damit alles ohne Scrollen passt */
+@media (min-width:721px) and (min-height:501px) and (max-aspect-ratio:82/100) and (max-height:1040px),(min-width:521px) and (min-height:501px) and (max-aspect-ratio:72/100) and (max-width:720.98px){
+ .live:not(.trib){--key:clamp(52px,6.4vh,96px)}
+ .live:not(.trib)>.sb2{flex-wrap:nowrap;padding:0 4px;min-height:44px}.live:not(.trib)>.sb2 .mid1{order:0;flex:1.6 1 0;font-size:11.5px;line-height:1.2;padding:0}.live:not(.trib)>.sb2 .ma{display:none}
+ .live:not(.trib)>.sb2 .sbt{flex:1 1 0;min-width:0}.live:not(.trib)>.sb2 .side{font-size:14px}.live:not(.trib)>.sb2 .mini{margin:0}
+ .live:not(.trib)>.rhead>.guide .gp{display:none}.live:not(.trib)>.rhead>.guide .gt{order:0;flex:1 1 0;font-size:12.5px}
+ .live:not(.trib)>.rate2 button{font-size:13px;line-height:1.1;padding:1px}.live:not(.trib)>.rate2 b{font-size:20px}
+ .live:not(.trib)>.tools2{grid-area:6/1/7/3;display:flex}.live:not(.trib)>.tools2 button{flex:1 1 0}.live:not(.trib)>.tools2 button.und{flex:1.8 1 0;min-height:42px;font-size:15px!important}
+ .live:not(.trib)>.tools2 button[data-a='sfault']{font-size:12px;min-height:42px}
+ .live:not(.trib)>.spslot .strip button{min-height:40px}.live:not(.trib)>.optrow .strip button{min-height:36px}
+}
+@media (min-width:721px) and (min-height:501px) and (min-aspect-ratio:8201/10000) and (max-width:900px),(min-width:601px) and (max-width:720.98px) and (min-height:501px) and (min-aspect-ratio:7201/10000) and (max-width:900px){.live:not(.trib)>.rhead>.guide .gp,.live:not(.trib)>.sb2 .ma{display:none}}
+@media (min-width:721px) and (min-height:501px) and (min-aspect-ratio:8201/10000) and (max-width:720px),(min-width:601px) and (max-width:720.98px) and (min-height:501px) and (min-aspect-ratio:7201/10000) and (max-width:720px){.live:not(.trib)>.sb2 .mini small{display:none}}

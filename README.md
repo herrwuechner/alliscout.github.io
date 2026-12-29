@@ -4,7 +4,7 @@ Volleyball-Scouting für die Trainerbank. Aufschlag, Annahme, Angriff, Block und
 
 AlliScout ist eine Web-App (PWA) für iPad, iPhone, Android und Desktop-Browser. Nach dem ersten Laden funktioniert sie **ohne Internet**, alle Daten bleiben auf dem eigenen Gerät.
 
-**Version 1.3** · Stand 29.12.2026 · [Versionshistorie](#versionshistorie)
+**Version 1.3.1** · Stand 29.12.2026 · [Versionshistorie](#versionshistorie)
 
 Was als *experimentell* gekennzeichnet ist, hängt von Netz, Kamera oder fremden Programmen ab und ist noch nicht unter echten Bedingungen bestätigt.
 
@@ -23,7 +23,7 @@ Was als *experimentell* gekennzeichnet ist, hängt von Netz, Kamera oder fremden
 - Ball am Block: eine zweite Linie zeigt, wohin er abprallt (Profil Fortgeschritten)
 - Rotation, Läufer, Aufschlagrecht, Libero und Satzende führt die App selbst
 - Wechsel mit Regelprüfung, auch die außergewöhnliche Auswechslung nach dem 6. Wechsel
-- Auszeiten: 15 Sekunden lang die Heatmaps des Gegners, dazu Coach-Info für Auszeit und Satzpause
+- Auszeiten: Heatmaps des Gegners für 20 Sekunden (Dauer einstellbar), dazu Coach-Info für Auszeit und Satzpause
 - Rückgängig und nachträgliches Korrigieren jedes Ballwechsels
 - *Experimentell:* [Tribünen-Ansicht](#tribünen-ansicht-experimentell) zum Scouten von hinter dem Feld
 
@@ -50,7 +50,7 @@ Was als *experimentell* gekennzeichnet ist, hängt von Netz, Kamera oder fremden
 ## Erste Schritte
 
 1. App installieren (siehe [Installieren](#installieren-und-aktualisieren)).
-2. **Start → Teams und Kader:** beide Mannschaften anlegen. Am schnellsten geht **Viele auf einmal anlegen**.
+2. **Start → Teams und Kader:** beide Mannschaften anlegen. Am schnellsten geht **Mehrere Spielerinnen anlegen**.
 3. **Neues Spiel:** Aufstellung, Libero und ersten Aufschlag wählen, Satz starten.
 4. Scouten. Ein Fehler? **Rückgängig** oder **Korrigieren**.
 5. Nach dem Spiel **Spiel sichern (alles als ZIP)**.
@@ -74,7 +74,7 @@ Zum Ausprobieren liegen unten auf der Startseite drei Testspiele. Beim Laden wer
 
 Startseite → **Scouting lernen**. Nichts davon verändert gespeicherte Spiele.
 
-| Übung | So geht sie |
+| Übung | Ablauf |
 |---|---|
 | Grundlagen lesen | Zonen, Ballwechsel, Bewertungen, Rotation und Libero |
 | Üben am Spielfeld | Geführt: Die App sagt jeden Schritt an |
@@ -83,7 +83,7 @@ Startseite → **Scouting lernen**. Nichts davon verändert gespeicherte Spiele.
 | Bewertungstrainer | Situationen lesen und bewerten |
 | Ballwechsel selbst erfassen | Sechs Ballwechsel auf dem echten Erfassungsfeld ohne Anleitung. Die App zeigt danach, was stimmt. **Ansehen** spielt den Weg des Balls ab |
 
-Die besten Ergebnisse merkt sich das Gerät.
+Die besten Ergebnisse werden auf dem Gerät gespeichert.
 
 ## Tribünen-Ansicht (*experimentell*)
 
@@ -116,7 +116,7 @@ Gilt mit eingeschaltetem Block (Profil Fortgeschritten).
 
 | Ball fliegt | Knöpfe |
 |---|---|
-| ins Aus | Block-Aus · Noch erreicht |
+| ins Aus | Block-Out · Weitergespielt |
 | ins Feld hinter dem Block | Punkt · Abgewehrt |
 | zurück zur Angreiferin | Blockpunkt · Gesichert |
 
@@ -126,18 +126,18 @@ Die Blockerin schlägt die App vor, ein Antippen am Netz wählt eine andere. **O
 
 | Situation | Weg |
 |---|---|
-| Eben erst vertippt | **Rückgängig** |
+| Falsche Eingabe sofort bemerkt | **Rückgängig** |
 | Punkt, Spielerin oder Bewertung falsch | **Korrigieren**, Ballwechsel antippen, ändern, Übernehmen |
-| Ballwechsel vergessen oder zu viel | **Korrigieren**, nachtragen oder löschen |
+| Ballwechsel vergessen oder doppelt erfasst | **Korrigieren**, nachtragen oder löschen |
 | Wechsel vergessen | **Korrigieren**, „Wechsel nachtragen“, ab welchem Spielstand |
 | Falsche Nummer erfasst, niemand wurde gewechselt | Trikot antippen, „Nummer war falsch erfasst“. Zählt nicht als Wechsel |
 | Startaufstellung, Zuspielerin oder erster Aufschlag falsch | **Korrigieren**, „Satzbeginn“ |
 
-Nach jeder Änderung rechnet die App den Satz neu durch. Mit ⚠ markierte Ballwechsel passen danach nicht mehr zum Spielverlauf und sollten geprüft werden. Deshalb einen falschen Punkt möglichst früh richtigstellen und das Spiel danach neu sichern.
+Nach jeder Änderung rechnet die App den Satz neu durch. Mit ⚠ markierte Ballwechsel sind danach nicht mehr stimmig und sollten geprüft werden. Deshalb einen falschen Punkt möglichst früh richtigstellen und das Spiel danach neu sichern.
 
 ## Spiele und Kader verwalten
 
-- Die Startseite listet alle Spiele: weiter scouten, beenden, wieder öffnen, analysieren, sichern, exportieren, löschen.
+- Die Startseite listet alle Spiele: weiter erfassen, beenden, wieder öffnen, analysieren, sichern, exportieren, löschen.
 - Vor dem Start eines Satzes und vor dem Löschen von Spielen, Sätzen und Kadern fragt die App nach. Beim Löschen eines Spiels ist wählbar, ob die Kader samt Namen mit gelöscht werden.
 - **Nur analysieren** öffnet Spieldateien, ohne sie auf dem Gerät zu speichern.
 - **Alles als Datei sichern** und **Sicherung laden** übertragen den gesamten Bestand.
@@ -174,7 +174,16 @@ Wurde die Aufnahme zwischendurch angehalten, läuft die Zuordnung auseinander: n
 
 Float und Hart sind vorgewählt und zählen ohne Antippen. Eine andere Art tippst du nur an, wenn es auf dem Feld anders war.
 
-Jeder Punkt lässt sich einzeln schalten. „Einfach“ schafft eine Person allein, für „Fortgeschritten“ braucht es Übung oder eine zweite Person.
+Jeder Punkt lässt sich einzeln schalten. „Einfach“ ist für eine Person allein geeignet, „Fortgeschritten“ setzt Übung oder eine zweite Person voraus.
+
+| Bewertung | Annahme und Abwehr | Angriff |
+|---|---|---|
+| # | Perfekt: alle Angreiferinnen anspielbar | Punkt |
+| + | Positiv: erstes Tempo möglich | Positiv: der Gegner kann nur einen Dankeball zurückspielen |
+| ! | Eingeschränkt: kein erstes Tempo möglich | Blockkontrolle: die eigene Mannschaft spielt weiter |
+| - | Negativ: nur noch ein Notzuspiel | Abgewehrt: der Gegner spielt weiter |
+| / | Überpass: Ball geht direkt zum Gegner | Geblockt |
+| = | Fehler | Fehler |
 
 **Vergleichbarkeit:** Die App merkt sich bei jeder Aktion, was eingeschaltet war. Sind Sätze oder Spiele unterschiedlich genau erfasst, steht über der Auswertung ein Hinweis, und unvollständige Spalten sind mit * markiert.
 
@@ -189,18 +198,18 @@ Oben auf **Koppeln** tippen. Beide Wege kommen ohne eigenen Server und ohne Inte
 ### Stand per QR-Code (ohne Netz)
 
 1. Erfassungsgerät: **Stand zeigen**. Die Codes wechseln von selbst.
-2. Zweites Gerät: **Stand scannen** und draufhalten, bis alle Teile da sind.
+2. Zweites Gerät: **Stand scannen** und die Kamera auf den Code richten, bis alle Teile übertragen sind.
 3. Für den nächsten Stand **Neu scannen**.
 
 Ein Satz braucht wenige Sekunden, ein ganzes Fünf-Satz-Spiel etwa zehn. Mit **Nur Satz** geht es schneller. Übertragen wird der Stand in diesem Moment, passend für Auszeit und Satzpause. Den Knopf gibt es auch am Satzende und in der Coach-Info. Das lesende Gerät speichert nichts dauerhaft, seine eigenen Daten bleiben erhalten.
 
 ### Live mitlesen (*experimentell*)
 
-Beide Geräte müssen Gast im selben WLAN sein und direkt miteinander sprechen dürfen.
+Beide Geräte müssen Gast im selben WLAN sein und untereinander Daten austauschen können.
 
 | Netz | Live | QR-Code |
 |---|---|---|
-| Beide im selben WLAN (Router, Reise-Router, Hotspot eines dritten Handys) | ja, wenn der Router es erlaubt | ja |
+| Beide im selben WLAN (Router, Reise-Router, Hotspot eines dritten Geräts) | ja, wenn der Router es erlaubt | ja |
 | iPad oder iPhone stellt selbst den Hotspot | nein | ja |
 | Gar kein Netz | nein | ja |
 
@@ -270,6 +279,14 @@ Sicherungen und Exporte enthalten Namen und Trikotnummern:
 - Die App nur in einem Fenster oder Tab öffnen.
 
 ## Versionshistorie
+
+### 1.3.1 (29.12.2026)
+
+- Alle Texte überarbeitet: Knöpfe, Meldungen, Hilfe und Übungen sind einheitlich und präzise formuliert
+- **Bewertungen** heißen überall Perfekt, Positiv, Eingeschränkt, Negativ, Überpass und Fehler. „Eingeschränkt“ bedeutet: kein erstes Tempo möglich. Die gespeicherten Zeichen und die Auswertung bleiben gleich
+- **Heatmaps in der Auszeit** erscheinen 20 statt 15 Sekunden. In den Einstellungen lässt sich die Dauer von 10 bis 60 Sekunden wählen oder die Anzeige abschalten
+- **Einstellungen** neu geordnet: Profil mit einzelnen Schaltern, Annahme-Aufstellung, Aufstellung bei Angriff und Abwehr, Ansicht beim Erfassen, Heatmaps in der Auszeit, Spielformat, Sichern und Zurücksetzen
+- Umbenannt: „Mehrere Spielerinnen anlegen“, „Libero-Einsatz festlegen“, „Spielstand per QR-Code übertragen“, „Alle Einstellungen zurücksetzen“
 
 ### 1.3 (29.12.2026)
 

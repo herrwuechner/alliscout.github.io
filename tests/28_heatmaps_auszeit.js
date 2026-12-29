@@ -34,8 +34,14 @@ const OUT=process.argv[2];
  ok('Fenster passt ohne Scrollen aufs iPad',await E(()=>{const e=document.querySelector('.toh');return e.scrollHeight<=e.clientHeight+2}),await E(()=>{const e=document.querySelector('.toh');return[e.scrollHeight,e.clientHeight]}));await shot('auszeit');
  await click("[data-a='toclose']");ok('Schließen-Knopf beendet die Anzeige',await p.locator('.toh').count()==0,0);
  await click("[data-a='to'][data-v='A']");ok('Auszeit des Gegners zeigt ebenfalls den Gegner',await E(()=>UI.toh&&UI.toh.k)=='A',0);
- const rest=await E(()=>UI.toh.end-Date.now());ok('Anzeige läuft 15 Sekunden',rest>13000&&rest<=15000,rest);await w(1300);ok('Restzeit zählt herunter',+(await p.locator('#tosec').innerText())<=14,0);
+ const rest=await E(()=>UI.toh.end-Date.now());ok('Anzeige läuft 20 Sekunden',rest>18000&&rest<=20000,rest);await w(1300);ok('Restzeit zählt herunter',+(await p.locator('#tosec').innerText())<=19,0);
  await E(()=>{UI.toh.end=Date.now()+300});await w(900);ok('Fenster schließt von selbst, Erfassung geht weiter',await p.locator('.toh').count()==0&&await p.locator('#ov').count()==1,0);
+
+ /* Dauer in den Einstellungen waehlen, abschalten, zuruecksetzen */
+ const dauer=async v=>{await click('#gb');await p.selectOption("[data-optn='tos']",v);await w();await click(".gp .on[data-a='gp']");await E(()=>{G().to={H:0,A:0};render()});await click("[data-a='to'][data-v='H']");await w();return E(()=>UI.toh?UI.toh.end-Date.now():0)};
+ let dv=await dauer('45');ok('Einstellung 45 Sekunden wirkt',dv>43000&&dv<=45000,dv);await click("[data-a='toclose']");
+ dv=await dauer('0');ok('„Nicht anzeigen“ schaltet das Fenster ab, die Auszeit zählt trotzdem',dv==0&&await p.locator('.toh').count()==0&&await E(()=>G().to.H)==1,dv);
+ ok('Dauer steht in der Einstellungsdatei und wird mit zurückgesetzt',await E(()=>{const a=JSON.parse(teamJson(S.teams[0])).modes.tos;delete S.opt;return a===0&&+opt().tos==20}),0);
 
  /* ---------- Satzende und Spielende ---------- */
  await E(()=>{const g=G();while(!g.done){award(g,'H');chkSet(g)}g.q=[];tab='stats';save();render()});await w(300);Z=await col(1);

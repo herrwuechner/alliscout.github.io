@@ -56,8 +56,8 @@ function glance(d,players,rots,dist){const out=[];
  const srv=players.filter(p=>p.s.ace>=2).sort((a,b)=>b.s.ace-a.s.ace)[0];
  if(srv)out.push(`<b>Vorsicht beim Aufschlag:</b> ${who(d,srv.n)} mit ${srv.s.ace} Assen und ${srv.s.se} Fehlern bei ${srv.s.S_} Aufschlägen.`);
  const weak=rots.map((r,i)=>({i,r})).filter(x=>x.r.soN>=6).sort((a,b)=>a.r.so/a.r.soN-b.r.so/b.r.soN)[0];
- if(weak)out.push(`<b>Schwächster Läufer:</b> Läufer ${lno(weak.i)} macht nach eigener Annahme nur in ${share(weak.r.so,weak.r.soN)} der Ballwechsel den Punkt (${weak.r.soN} Ballwechsel). Dort mit Druck aufschlagen.`);
- [['Nach guter Annahme',x=>x.pq&&x.pq.src=='R'&&'#+'.includes(x.pq.q)],['Nach schwacher Annahme',x=>x.pq&&x.pq.src=='R'&&'!-/'.includes(x.pq.q)]].forEach(([t,f])=>{
+ if(weak)out.push(`<b>Schwächster Läufer:</b> Läufer ${lno(weak.i)} macht nach eigener Annahme nur in ${share(weak.r.so,weak.r.soN)} der Ballwechsel den Punkt (${weak.r.soN} Ballwechsel). Dort druckvoll aufschlagen.`);
+ [['Nach positiver Annahme',x=>x.pq&&x.pq.src=='R'&&'#+'.includes(x.pq.q)],['Nach negativer Annahme',x=>x.pq&&x.pq.src=='R'&&'!-/'.includes(x.pq.q)]].forEach(([t,f])=>{
   const a=dist.filter(f);if(a.length<6)return;const m=most(a,x=>x.col);out.push(m.n/m.of<.45?`<b>${t}:</b> Zuspiel verteilt, höchstens ${share(m.n,m.of)} auf eine Position (${m.of} Zuspiele).`:`<b>${t}:</b> ${share(m.n,m.of)} der Zuspiele gehen ${m.v=='H'?'ins Hinterfeld':'auf Position '+m.v} (${m.n} von ${m.of}).`)});
  return out.length?`<ul class='rglance'>${out.map(t=>`<li>${t}</li>`).join('')}</ul>`:`<p class='rnone'>Noch zu wenige Aktionen für eine Einschätzung.</p>`}
 
@@ -95,7 +95,7 @@ function playerSheet(d,n){const s=pstat(d.g.ev,d.k,n),t=pstat(d.g.ev,d.k),a=d.ev
   <div class='rcols'><div><h3>Angriffe</h3>${atk.length?repCourt(atk,d.k,'Angriffe'):"<p class='rnone'>Keine Angriffe.</p>"}</div><div><h3>Aufschläge</h3>${srv.length?repCourt(srv,d.k,'Aufschläge'):"<p class='rnone'>Keine Aufschläge.</p>"}</div></div>
   <p class='rleg'><i class='mk'></i>Punkt <i class='ms'></i>weiter im Spiel <i class='mf'></i>Fehler oder geblockt</p>
   <div class='rcols'><div><h3>Satz für Satz</h3>${rtable(['','Pkt','Asse / Fehler','Annahme pos.','Kill'],setRows)}</div>
-  <div class='rnotes'><h3>Das lief gut</h3><i></i><i></i><i></i><h3>Daran arbeiten wir</h3><i></i><i></i><i></i></div></div>${repFoot()}</section>`}
+  <div class='rnotes'><h3>Stärken</h3><i></i><i></i><i></i><h3>Entwicklungsfelder</h3><i></i><i></i><i></i></div></div>${repFoot()}</section>`}
 
 /* ---------- Satzverlauf ---------- */
 /* Ballwechsel eines Satzes mit Stand, Aufschlaegerin und den Eingriffen dazwischen */

@@ -17,19 +17,19 @@ const att=async(k)=>{await line(k=='H'?[5,2.5]:[15,8.5],k=='H'?[10.2,3]:[9.8,8])
 const touchX=k=>k=='H'?10.2:9.8;
 /* jeder Ausgang einmal, fuer die Mannschaft, die angreift */
 for(const [name,dest,v,expect] of [
- ['Block-Aus',k=>k=='H'?[13,.3]:[7,10.7],'#',{a:'#',b:'/',pt:'att'}],
+ ['Block-Out',k=>k=='H'?[13,.3]:[7,10.7],'#',{a:'#',b:'/',pt:'att'}],
  ['Punkt hinter dem Block',k=>k=='H'?[12,4]:[8,7],'#',{a:'#',b:'-',pt:'att'}],
  ['Blockpunkt',k=>k=='H'?[8,3.5]:[12,7.5],'/',{a:'/',b:'#',pt:'def'}],
  ['Gesichert',k=>k=='H'?[7,4]:[13,7],'!',{a:'!',b:'!',pt:''}],
  ['Abgewehrt',k=>k=='H'?[15,5]:[5,6],'-',{a:'-',b:'+',pt:''}],
- ['Noch erreicht',k=>k=='H'?[19.5,5]:[.4,5],'-',{a:'-',b:'+',pt:''}]]){
+ ['Weitergespielt',k=>k=='H'?[19.5,5]:[.4,5],'-',{a:'-',b:'+',pt:''}]]){
  const before=await state();if(before.ph=='S')await open();
  const k=await E(()=>opp(G().srv));const n0=(await state()).ev.length;
  await att(k);let st=await state();if(!(st.p=='A')){ok(name+': Angriff erfasst',false,st);continue}
- await line([touchX(k),k=='H'?3:8],dest(k),name=='Block-Aus'?'blk_drag.png':null);st=await state();
+ await line([touchX(k),k=='H'?3:8],dest(k),name=='Block-Out'?'blk_drag.png':null);st=await state();
  ok(name+': Abpraller erkannt, zwei Knoepfe plus "ohne Block"',st.dl&&st.labs.length==3&&/ohne Block/.test(st.labs[2]),st);
- if(name=='Block-Aus')await p.screenshot({path:'blk_rate.png'});
- if(name=='Noch erreicht')ok(name+': zweiter Knopf heisst so',/Noch erreicht/.test(st.labs[1]),st.labs);
+ if(name=='Block-Out')await p.screenshot({path:'blk_rate.png'});
+ if(name=='Weitergespielt')ok(name+': zweiter Knopf heisst so',/Weitergespielt/.test(st.labs[1]),st.labs);
  const sc0=(await state()).sc;await rate(v);st=await state();
  const nev=st.ev.slice(n0).filter(x=>x[0]!='E'),def=k=='H'?'A':'H',win=expect.pt=='att'?k:expect.pt=='def'?def:'';
  const a=nev.find(x=>x[0]=='A'),bb=nev.find(x=>x[0]=='B');
@@ -50,17 +50,17 @@ const blocker=await E(k=>G().lu[opp(k)][4],k);{const bb=await p.locator(`#v .pc[
 await att(k);st=await state();ok('neuer Strich der Angreiferin ersetzt den Angriff',st.p=='A'&&!st.dl,st);await rate('#');
 /* kurze Linie bis knapp vor das Netz */
 if((await state()).ph=='S')await open();k=await E(()=>opp(G().srv));await line(k=='H'?[5,3]:[15,8],k=='H'?[9.6,3]:[10.4,8]);st=await state();ok('Linie, die knapp vor dem Netz endet, zaehlt als am Netz',st.p=='A',st);
-await line([k=='H'?10.1:9.9,k=='H'?3:8],k=='H'?[13,.3]:[7,10.7]);await rate('#');st=await state();ok('danach Block-Aus moeglich',st.ev.some(x=>x.startsWith('B/')),st.ev.slice(-3));
+await line([k=='H'?10.1:9.9,k=='H'?3:8],k=='H'?[13,.3]:[7,10.7]);await rate('#');st=await state();ok('danach Block-Out moeglich',st.ev.some(x=>x.startsWith('B/')),st.ev.slice(-3));
 /* ohne Block-Einstellung: kein Abpraller */
 const snapGame=await E(()=>JSON.stringify(G()));
 await p.screenshot({path:'blk_live.png'});
 /* Korrigieren rechnet identisch nach und bleibt stabil */
 const rep=await E(()=>{const g=G(),steps=toSteps(g),r=replay(g,steps),f=x=>x.ev.map(e=>e.act+e.res+e.k+e.pl+(e.pt||'')+(e.d?'d':'')).join();return{same:f(g)==f(r.x),sc:[g.sc,r.x.sc],warn:r.warn.map(w=>w.msg),again:toSteps(r.x).length==steps.length}});
 ok('Korrigieren-Neuberechnung ergibt dasselbe',rep.same&&rep.again&&!rep.warn.length,rep);
-/* Block-Aus im Korrigierfenster oeffnen und unveraendert uebernehmen, dann Ergebnis aendern */
+/* Block-Out im Korrigierfenster oeffnen und unveraendert uebernehmen, dann Ergebnis aendern */
 const kr=await E(()=>{const g=G();korOpen(g.id);const d=korData(),i=d.steps.findIndex(s=>!s.j&&s.ev.some(e=>e.act=='B'&&e.res=='/'));korEdit(d,i,false);korSave();const g2=S.games.find(x=>x.id==g.id),d2=korData();const same=g2.sc.H==g.sc.H&&g2.sc.A==g.sc.A&&d2.steps.length==d.steps.length;
  korEdit(d2,i,false);const ed=UI.kor.ed,a=ed.ev.find(e=>e.act=='A'),bk=ed.ev.find(e=>e.act=='B');a.res='-';couple(ed,a);const r1=bk.res;bk.res='/';couple(ed,bk);const r2_=a.res;UI.kor=null;UI.se=null;render();return{same,r1,r2_}});
-ok('Korrigieren: Block-Aus bleibt ein Ballwechsel, Bewertungen ziehen mit',kr.same&&kr.r1=='+'&&kr.r2_=='#',kr);
+ok('Korrigieren: Block-Out bleibt ein Ballwechsel, Bewertungen ziehen mit',kr.same&&kr.r1=='+'&&kr.r2_=='#',kr);
 /* Statistik */
 await E(()=>{tab='stats';UI.sv='heat';UI.stT='H';render()});await w(400);await p.screenshot({path:'blk_heat.png'});
 ok('gleich genau erfasst: kein Hinweis',await E(()=>!document.querySelector('.depth')),await E(()=>(document.querySelector('.depth')||{}).textContent));

@@ -24,7 +24,9 @@ for(const[nm,vp]of[['iPad',{width:1180,height:820}],['iPhone',{width:390,height:
  ok(T_+'Nichts laeuft seitlich raus',await E(()=>document.documentElement.scrollWidth<=innerWidth));
  /* Einstellungen: ein Fenster, Abschnitte bleiben offen, Position bleibt */
  await tap('#gb');ok(T_+'Einstellungen: Schalter erst eingeklappt',!(await p.locator(".pnl.gp [data-opt='blk']").isVisible()));
- await tap(".pnl.gp details[data-d='sw']>summary");await p.locator(".pnl.gp [data-opt='call']").scrollIntoViewIfNeeded();const y0=await E(()=>document.querySelector('.pnl.gp').scrollTop);
+ const ord=await E(()=>[...document.querySelectorAll('.pnl.gp>.tgl2>b,.pnl.gp>details>summary,.pnl.gp>.row .on')].map(x=>x.firstChild.textContent.trim()).join('|'));
+ ok(T_+'Reihenfolge der Einstellungen',ord=='Profil|Einzelne Schalter|Annahme-Aufstellung|Aufstellung bei Angriff und Abwehr|Ansicht beim Erfassen|Heatmaps in der Auszeit|Spielformat|Einstellungen sichern oder zurücksetzen|Fertig',ord);
+ await tap(".pnl.gp details[data-d='sw']>summary");await p.locator(".pnl.gp [data-opt='call']").scrollIntoViewIfNeeded();const y0=await E(()=>{const g=document.querySelector('.pnl.gp');g.scrollTop=90;return g.scrollTop});
  await tap(".pnl.gp [data-opt='call']");const st=await E(()=>({call:opt().call,open:document.querySelector(".pnl.gp details[data-d='sw']").open,y:document.querySelector('.pnl.gp').scrollTop}));
  ok(T_+'Schalter umlegen: Abschnitt offen, Fenster springt nicht',st.call==1&&st.open&&y0>0&&Math.abs(st.y-y0)<3,{st,y0});
  await tap(".pnl.gp [data-opt='call']");await tap(".pnl.gp button[data-a='gp']");

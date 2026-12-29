@@ -191,7 +191,7 @@ const OUT=process.argv[2];
  await p.evaluate(()=>{tab='learn';render()});await w();await click("[data-a='tutgo']");await click("[data-a='tutnx']");
  ok('Lernbereich bleibt in der normalen Ansicht',await p.locator('.live.trib').count()==0&&await p.locator('#ov').count()==1&&!(await p.locator('#ov').getAttribute('data-rot')),0);
  await p.reload();await w(500);
- await click('#gb');await p.locator('details:has([data-v="dflt"])').evaluate(d=>d.open=true);await click("[data-a='cf'][data-v='dflt']");await click('.dlg button:has-text("Ja, auf Standard")');
+ await click('#gb');await p.locator('details:has([data-v="dflt"])').evaluate(d=>d.open=true);await click("[data-a='cf'][data-v='dflt']");await click('.dlg button:has-text("Ja, zurücksetzen")');
  ok('Auf Standard zurueckgesetzt: Ansicht ist wieder aus',await p.evaluate(()=>!tribSet()),0);
 
  /* ---------- Mit dem Finger ---------- */

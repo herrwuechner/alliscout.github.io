@@ -27,8 +27,8 @@ const IC={
  flag:'<path d="M5.5 21V4M5.5 4.5h12l-2.6 4 2.6 4h-12"/>'
 };
 const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
-const zd=r=>r==='S'?'Z':(r||''),opt=()=>{const o=S.opt||(S.opt={});if(o.blk==null)o.blk=0;if(o.dig==null)o.dig=0;if(o.set==null)o.set=0;if(!o.rd)o.rd='full';if(!o.af)o.af='fix';if(o.rsA==null)o.rsA=1;if(o.rsS==null)o.rsS=1;if(o.ty==null)o.ty=1;/* einmalig: das alte Profil Einfach hatte keine Art-Knoepfe */if(!o.v10){if(o.rd=='simple'&&!+o.ty&&!+o.blk&&!+o.dig&&!+o.set&&!+o.nb&&!+o.call)o.ty=1;o.v10=1}if(o.nb==null)o.nb=0;if(o.call==null)o.call=0;if(!o.win)o.win=3;if(!o.p)o.p=25;return o};
-const PROF={ll:{n:'Einfach',d:'Das Wesentliche: Aufschlag, Annahme in vier Stufen, Angriff. Float und Hart sind vorgewählt. Ohne Block, Abwehr und Tempo. Gut allein zu bewältigen.',o:{rd:'simple',ty:1,blk:0,dig:0,set:0,nb:0,call:0}},
+const zd=r=>r==='S'?'Z':(r||''),opt=()=>{const o=S.opt||(S.opt={});if(o.blk==null)o.blk=0;if(o.dig==null)o.dig=0;if(o.set==null)o.set=0;if(!o.rd)o.rd='full';if(!o.af)o.af='fix';if(o.rsA==null)o.rsA=1;if(o.rsS==null)o.rsS=1;if(o.ty==null)o.ty=1;if(o.tos==null)o.tos=20;/* einmalig: das alte Profil Einfach hatte keine Art-Knoepfe */if(!o.v10){if(o.rd=='simple'&&!+o.ty&&!+o.blk&&!+o.dig&&!+o.set&&!+o.nb&&!+o.call)o.ty=1;o.v10=1}if(o.nb==null)o.nb=0;if(o.call==null)o.call=0;if(!o.win)o.win=3;if(!o.p)o.p=25;return o};
+const PROF={ll:{n:'Einfach',d:'Das Wesentliche: Aufschlag, Annahme in vier Stufen, Angriff. Float und Hart sind vorgewählt. Ohne Block, Abwehr und Tempo. Für einen Scout allein geeignet.',o:{rd:'simple',ty:1,blk:0,dig:0,set:0,nb:0,call:0}},
  std:{n:'Standard',d:'Sechs statt vier Bewertungsstufen. Float und Hart sind vorgewählt.',o:{rd:'full',ty:1,blk:0,dig:0,set:0,nb:0,call:0}},
  l3:{n:'Fortgeschritten',d:'Zusätzlich Block samt Abpraller, Abwehr, Zuspiel-Tempo, Zahl der Blockspielerinnen und Laufweg der Mittelblockerin. Am besten zu zweit oder mit Übung.',o:{rd:'full',ty:1,blk:1,dig:1,set:1,nb:1,call:1}}};
 const profOf=()=>{const o=opt();return Object.keys(PROF).find(k=>Object.entries(PROF[k].o).every(([a,v])=>o[a]==v))||'own'};
@@ -39,13 +39,13 @@ const POSL=[['S','Zuspiel (Z)'],['AA','Außen (AA)'],['MB','Mitte (MB)'],['D','D
 const RROLE=['S','AA','MB','D','AA','MB'],roleFor=(lu,sz,z)=>sz<1?'':RROLE[((z-sz)%6+6)%6];
 /* Bewertungsskalen: ausführlich (6 Stufen) und einfach (4 Stufen) */
 const RL={
- R:[['#','Perfekt'],['+','Positiv'],['!','Ok'],['-','Negativ'],['/','Überpass'],['=','Fehler / Ass']],
+ R:[['#','Perfekt'],['+','Positiv'],['!','Eingeschränkt'],['-','Negativ'],['/','Überpass'],['=','Fehler / Ass']],
  A:[['#','Punkt'],['+','Positiv'],['!','Blockkontrolle'],['-','Abgewehrt'],['/','Geblockt'],['=','Fehler']],
- B:[['#','Blockpunkt'],['+','Abgeschwächt'],['!','Ball zurück'],['-','Berührung'],['/','Block-Out'],['=','Fehler']],
- D:[['#','Perfekt'],['+','Positiv'],['!','Ok'],['-','Negativ'],['/','Überpass'],['=','Fehler']]
+ B:[['#','Blockpunkt'],['+','Abgeschwächt'],['!','Zurück zum Gegner'],['-','Berührung'],['/','Block-Out'],['=','Fehler']],
+ D:[['#','Perfekt'],['+','Positiv'],['!','Eingeschränkt'],['-','Negativ'],['/','Überpass'],['=','Fehler']]
 };
 /* Annahmebewertung -> Aufschlagbewertung (die Wirkung ist gegenläufig) */
-const RLS={R:[['+','Gut'],['!','Ok'],['-','Schlecht'],['=','Fehler / Ass']],D:[['+','Gut'],['!','Ok'],['-','Schlecht'],['=','Fehler']],A:[['#','Punkt'],['-','Abgewehrt'],['/','Geblockt'],['=','Fehler']]};
+const RLS={R:[['+','Positiv'],['!','Eingeschränkt'],['-','Negativ'],['=','Fehler / Ass']],D:[['+','Positiv'],['!','Eingeschränkt'],['-','Negativ'],['=','Fehler']],A:[['#','Punkt'],['-','Abgewehrt'],['/','Geblockt'],['=','Fehler']]};
 const rlab=c=>(opt().rd=='simple'&&RLS[c])||RL[c];
 const R2S={'#':'-','+':'-','!':'!','-':'+','/':'/','=':'#'};
 const AL7={S:'Aufschlag',R:'Annahme',E:'Zuspiel',A:'Angriff',B:'Block',D:'Abwehr',P:'Punkt'};
@@ -143,7 +143,7 @@ function setEnd(g){UI.se=null;
   const s=startLU(g);UI.su={h:g.h,a:g.a,set:g.set+1,srv:g.f=='H'?'A':'H',lh:s.H.slice(),la:s.A.slice(),sh:g.st.H,sa:g.st.A,sw:g.sw?0:1,m:g.m||g.id,zm:{H:g.st.H,A:g.st.A},s2:Object.assign({},g.s2||{}),lo:Object.assign({},g.lout||{}),lp:{}};for(const k of['H','A']){const P=libPlan(g,k);UI.su.lp[k]={t:k=='H'?g.h:g.a,a:P.a,d:P.d,sa:P.sa.slice(),sd:P.sd.slice(),on:P.on}}
   tab='setup';msg='Satz '+g.set+' beendet ('+g.sc.H+':'+g.sc.A+'). Startaufstellung des letzten Satzes ist vorbelegt, Seiten sind getauscht. Bitte Aufstellung für Satz '+UI.su.set+' prüfen und starten.'}
 function sePanel(g){const ss=setsOf(g),wH=ss.filter(x=>x.done&&x.sc.H>x.sc.A).length,wA=ss.filter(x=>x.done&&x.sc.A>x.sc.H).length,fin=wH>=fmtOf(g).w||wA>=fmtOf(g).w||g.set>=maxSets(fmtOf(g)),w=g.sc.H>g.sc.A?'H':'A';
- return`<div class='ov'><div class='pnl se'><h3>${fin?'Spielende':'Satz '+g.set+' beendet'}</h3><p class='big'>${esc(teamName(g,'H'))} <b>${g.sc.H}:${g.sc.A}</b> ${esc(teamName(g,'A'))}</p><p>${fin?`Spiel beendet nach Sätzen ${wH}:${wA}. Weiter zu den Statistiken.`:`${esc(teamName(g,w))} gewinnt Satz ${g.set} (Sätze ${wH}:${wA}). Weiter zur Startaufstellung für Satz ${g.set+1}.`}</p><div class='col'>${fin?`<button class='${isSaved(ss)?'':'on'}' data-a='share'>${ic('export')}${isSaved(ss)?'✓ Gesichert · nochmals teilen':'Spiel als Datei sichern'}</button>`:`<button data-a='qrsnd'>${ic('link')}Stand ans Handy (QR-Code)</button><button data-a='share'>${ic('sync')}Stand teilen (AirDrop)</button>`}<button data-a='brief'>${ic('bulb')}${fin?'Coach-Info':'Coach-Info zur Pause'}</button><button class='${fin&&!isSaved(ss)?'':'on'}' data-a='sec'>${fin?'Spiel beenden, zu den Statistiken':'Satzende bestätigen, Aufstellung Satz '+(g.set+1)}</button><button data-a='sex'>Letzten Ballwechsel zurücknehmen</button><button data-a='kor' data-v='${g.id}'>${ic('fix')}Korrigieren</button>${fin?'':`<button data-a='mend' data-v='${g.m||g.id}'>${ic('flag')}Spiel hier beenden</button>`}</div></div></div>`}
+ return`<div class='ov'><div class='pnl se'><h3>${fin?'Spielende':'Satz '+g.set+' beendet'}</h3><p class='big'>${esc(teamName(g,'H'))} <b>${g.sc.H}:${g.sc.A}</b> ${esc(teamName(g,'A'))}</p><p>${fin?`Spiel beendet nach Sätzen ${wH}:${wA}. Weiter zu den Statistiken.`:`${esc(teamName(g,w))} gewinnt Satz ${g.set} (Sätze ${wH}:${wA}). Weiter zur Startaufstellung für Satz ${g.set+1}.`}</p><div class='col'>${fin?`<button class='${isSaved(ss)?'':'on'}' data-a='share'>${ic('export')}${isSaved(ss)?'✓ Gesichert · nochmals teilen':'Spiel als Datei sichern'}</button>`:`<button data-a='qrsnd'>${ic('link')}Spielstand per QR-Code übertragen</button><button data-a='share'>${ic('sync')}Stand teilen (AirDrop)</button>`}<button data-a='brief'>${ic('bulb')}${fin?'Coach-Info':'Coach-Info zur Pause'}</button><button class='${fin&&!isSaved(ss)?'':'on'}' data-a='sec'>${fin?'Spiel beenden, zu den Statistiken':'Satzende bestätigen, Aufstellung Satz '+(g.set+1)}</button><button data-a='sex'>Letzten Ballwechsel zurücknehmen</button><button data-a='kor' data-v='${g.id}'>${ic('fix')}Korrigieren</button>${fin?'':`<button data-a='mend' data-v='${g.m||g.id}'>${ic('flag')}Spiel hier beenden</button>`}</div></div></div>`}
 
 /* ---------- Eingabe auf dem Feld ---------- */
 /* Block-Abpraller: zweite Linie, die dort am Netz beginnt, wo die noch nicht bewertete Angriffslinie das Netz trifft */
@@ -157,7 +157,7 @@ const dSide=b=>b.out?'out':b.k==pend.k?'own':'opp';
 const dWhere=z=>z.side=='out'?'ins Aus':z.side=='own'?'zurück ins eigene Feld ('+z.z+szl(z.s)+')':'ins Feld dahinter ('+z.z+szl(z.s)+')';
 function setDefl(x0,y0,x1,y1){const b=geo(x1,y1);pend.dl=[x0,y0,x1,y1];pend.d=cn(x0,y0,x1,y1);pend.dz={side:dSide(b),k:b.k,z:b.z,s:b.s}}
 /* Nach einem Abpraller bleiben nur zwei Ausgaenge: Ball tot oder Ball wird gespielt */
-const dRates=()=>{const z=pend.dz;return z.side=='out'?[['#','Block-Aus'],[z.k==pend.k?'!':'-','Noch erreicht']]:z.side=='opp'?[['#','Punkt'],['-','Abgewehrt']]:[['/','Blockpunkt'],['!','Gesichert']]};
+const dRates=()=>{const z=pend.dz;return z.side=='out'?[['#','Block-Out'],[z.k==pend.k?'!':'-','Weitergespielt']]:z.side=='opp'?[['#','Punkt'],['-','Abgewehrt']]:[['/','Blockpunkt'],['!','Gesichert']]};
 function ovEnd(x0,y0,x1,y1){const g=G();if(!g||g.done)return;msg='';UI.rfl=null;if(Math.hypot(x1-x0,y1-y0)>1.2)g.hint='';
  if(g.ph=='A'&&atBlock(x0,y0)&&Math.hypot(x1-x0,y1-y0)>.6){UI.bp=null;setDefl(x0,y0,x1,y1);render();return}
  /* Linie bis zum Block, die knapp vor dem Netz endet: zaehlt als am Netz */

@@ -22,7 +22,7 @@ const SYNC=(()=>{
       if(role==='client'&&lastMsg&&age>12){c='warn';t='\u25cf verbunden, keine Daten seit '+age+' s'}
       else{c='ok';t='\u25cf verbunden'+(role==='client'&&lastMsg?' (vor '+age+' s)':role==='host'?' (Host)':'')}}
     else if(pc){const i=pc.iceConnectionState;
-      if(['failed','disconnected','closed'].includes(i)||(dc&&dc.readyState==='closed')){c='bad';t='\u25cf getrennt \u2013 tippen zum Neu-Koppeln'}
+      if(['failed','disconnected','closed'].includes(i)||(dc&&dc.readyState==='closed')){c='bad';t='\u25cf getrennt \u2013 zum erneuten Koppeln antippen'}
       else{c='warn';t='\u25cf koppelt \u2026'}}
     s.className=c;if(c=='off')s.innerHTML=ic('link')+'<span>Koppeln</span>';else s.textContent=t;
   }
@@ -127,7 +127,7 @@ const SYNC=(()=>{
   /* ---------- QR-Empfang ---------- */
   function progress(){
     const el=$id('qrprog');if(!el||!got)return;
-    el.innerHTML='<div class="qrsq">'+Array.from({length:got.n},(_,i)=>'<i class="'+(got.parts[i]?'on':'')+'"></i>').join('')+'</div><p><b>'+got.have+' von '+got.n+'</b> Teilen empfangen. Weiter draufhalten.</p>';
+    el.innerHTML='<div class="qrsq">'+Array.from({length:got.n},(_,i)=>'<i class="'+(got.parts[i]?'on':'')+'"></i>').join('')+'</div><p><b>'+got.have+' von '+got.n+'</b> Teilen empfangen. Kamera bitte weiter auf den Code richten.</p>';
   }
   function note(t){const el=$id('qrmsg');if(el)el.innerHTML=t?'<div class="err">'+h(t)+'</div>':''}
   function onFrame(r){
@@ -144,7 +144,7 @@ const SYNC=(()=>{
     try{
       const all=new Uint8Array(f.parts.reduce((s,p)=>s+p.length,0));let at=0;f.parts.forEach(p=>{all.set(p,at);at+=p.length});
       applyRx(JSON.parse(await unsqueeze(f.c,all)));
-    }catch(e){err=e&&e.message==='alt'?'Dieses Ger\u00e4t ist zu alt f\u00fcr die \u00dcbertragung. Bitte iOS aktualisieren.':'Der Code lie\u00df sich nicht lesen. Bitte noch einmal scannen.';step='qrScan';draw()}
+    }catch(e){err=e&&e.message==='alt'?'Dieses Ger\u00e4t unterst\u00fctzt die \u00dcbertragung nicht. Bitte iOS aktualisieren.':'Der Code lie\u00df sich nicht lesen. Bitte noch einmal scannen.';step='qrScan';draw()}
   }
   function applyRx(d){
     if(!d||d.v!==1||!Array.isArray(d.games)||!d.games.length)throw new Error('leer');
@@ -182,7 +182,7 @@ const SYNC=(()=>{
   const onHot=sdp=>addr(sdp).some(a=>a.indexOf('172.20.10.')===0);
   function hotWarn(){const a=pc&&pc.localDescription&&pc.localDescription.sdp,b=pc&&pc.remoteDescription&&pc.remoteDescription.sdp;if(!a||!b)return'';
     if(onHot(a)===onHot(b))return'';
-    return(onHot(a)?'Das andere Ger\u00e4t':'Dieses Ger\u00e4t')+' stellt offenbar selbst den Hotspot. Dann klappt die Live-Verbindung nicht. Nimm die \u00dcbertragung per QR-Code.'}
+    return(onHot(a)?'Das andere Ger\u00e4t':'Dieses Ger\u00e4t')+' stellt vermutlich selbst den Hotspot bereit. Dann ist keine Live-Verbindung m\u00f6glich. Bitte per QR-Code \u00fcbertragen.'}
   const enc=(k,sdp)=>'VB1:'+LZString.compressToEncodedURIComponent(JSON.stringify({k,s:sdp}));
   function dec(txt){
     txt=String(txt||'');const i=txt.indexOf('VB1:');if(i<0)throw new Error('Kein g\u00fcltiger Kopplungscode (muss mit VB1: beginnen).');
@@ -209,9 +209,9 @@ const SYNC=(()=>{
   function why(a,b){
     const x=a.filter(v4),y=b.filter(v4);
     if(x.length&&y.length){
-      if(!x.some(p=>y.some(q=>net(p)===net(q))))return'Die beiden Ger\u00e4te sind in verschiedenen Netzen ('+net(x[0])+'.x und '+net(y[0])+'.x). Beide mit demselben WLAN verbinden, nicht ins G\u00e4ste-WLAN. H\u00e4ngt ein zweiter Router dazwischen, muss er als Access Point laufen.';
-      return'Beide Ger\u00e4te sind im selben Netz ('+net(x[0])+'.x), d\u00fcrfen aber nicht miteinander sprechen. Im Router die Kommunikation zwischen WLAN-Ger\u00e4ten erlauben (FRITZ!Box: WLAN \u2192 Sicherheit; bei anderen: AP- oder Client-Isolation aus) und VPN ausschalten.'}
-    if(a.concat(b).some(s=>/\.local$/.test(s)))return'Die Ger\u00e4te finden sich nicht. Auf beiden die Kamera erlauben. Bleibt es dabei, trennt der Router die Ger\u00e4te (G\u00e4ste-WLAN, AP-Isolation oder gesperrtes Multicast).';
+      if(!x.some(p=>y.some(q=>net(p)===net(q))))return'Die beiden Ger\u00e4te sind in verschiedenen Netzen ('+net(x[0])+'.x und '+net(y[0])+'.x). Beide mit demselben WLAN verbinden, nicht ins G\u00e4ste-WLAN. Ist ein zweiter Router angeschlossen, muss er als Access Point laufen.';
+      return'Beide Ger\u00e4te sind im selben Netz ('+net(x[0])+'.x), k\u00f6nnen aber keine Daten austauschen. Im Router die Kommunikation zwischen WLAN-Ger\u00e4ten erlauben (FRITZ!Box: WLAN \u2192 Sicherheit; bei anderen: AP- oder Client-Isolation aus) und VPN ausschalten.'}
+    if(a.concat(b).some(s=>/\.local$/.test(s)))return'Die Ger\u00e4te finden einander nicht. Auf beiden die Kamera erlauben. Bleibt es dabei, trennt der Router die Ger\u00e4te (G\u00e4ste-WLAN, AP-Isolation oder gesperrtes Multicast).';
     return''}
   function fail(){const l=pc&&pc.localDescription,r=pc&&pc.remoteDescription;
     err=hotWarn()||(l&&r&&why(addr(l.sdp),addr(r.sdp)))||'Die Live-Verbindung kommt nicht zustande. Sie geht nur, wenn beide Ger\u00e4te Gast im selben WLAN sind, nicht mit iPad oder iPhone als Hotspot.';info='';draw()}
@@ -322,14 +322,14 @@ const SYNC=(()=>{
       <section class="pk"><h4>Live mitlesen <small>nur im gemeinsamen WLAN</small> <em class="xp">experimentell</em></h4>
       <p>Beide Ger\u00e4te sind Gast im selben WLAN: Router oder Hotspot eines <b>dritten</b> Ger\u00e4ts. <b>Nicht</b> m\u00f6glich, wenn iPad oder iPhone selbst den Hotspot stellt.</p>
       <div class="row"><button data-p="host">Live erfassen<small>iPad</small></button><button data-p="client">Live mitlesen<small>iPhone</small></button></div>
-      <details><summary>Live klappt nicht? Das muss das WLAN k\u00f6nnen</summary><ul><li>Beide Ger\u00e4te im selben WLAN, <b>nicht</b> im G\u00e4ste-WLAN.</li><li>Ger\u00e4te d\u00fcrfen untereinander sprechen. FRITZ!Box: <i>WLAN \u2192 Sicherheit \u2192 \u201e\u2026 WLAN-Ger\u00e4te d\u00fcrfen untereinander kommunizieren\u201c</i> anhaken. Andere Router: AP-/Client-Isolation ausschalten.</li><li>Kein zweiter Router dazwischen (Repeater nur als Repeater oder Access Point).</li><li>VPN aus, Kamera auf beiden Ger\u00e4ten erlauben.</li></ul><p>Hat das WLAN kein Internet, auf beiden Ger\u00e4ten die Mobilen Daten ausschalten. Manche Hallen-WLANs sperren die Verbindung zwischen Ger\u00e4ten. Dann per QR-Code \u00fcbertragen.</p></details></section>
+      <details><summary>Live-Verbindung kommt nicht zustande? Voraussetzungen im WLAN</summary><ul><li>Beide Ger\u00e4te im selben WLAN, <b>nicht</b> im G\u00e4ste-WLAN.</li><li>Die Ger\u00e4te m\u00fcssen untereinander Daten austauschen k\u00f6nnen. FRITZ!Box: <i>WLAN \u2192 Sicherheit \u2192 \u201e\u2026 WLAN-Ger\u00e4te d\u00fcrfen untereinander kommunizieren\u201c</i> anhaken. Andere Router: AP-/Client-Isolation ausschalten.</li><li>Kein zweiter Router dazwischen (Repeater nur als Repeater oder Access Point).</li><li>VPN aus, Kamera auf beiden Ger\u00e4ten erlauben.</li></ul><p>Hat das WLAN kein Internet, auf beiden Ger\u00e4ten die Mobilen Daten ausschalten. Manche Hallen-WLANs sperren die Verbindung zwischen Ger\u00e4ten. Dann per QR-Code \u00fcbertragen.</p></details></section>
       ${g?'<div class="row"><button data-p="share">Als Datei teilen (AirDrop)</button></div>':''}`;
   }
   function draw(){
     const el=P();if(!el||el.hidden)return;let b='';
     stopScan();
     const E=err?`<div class="err">${h(err)}</div>`:'',I=info?`<div class="inf">${h(info)}</div>`:'';
-    const pasteBox=(lab,act)=>`<details ${err?'open':''}><summary>Code als Text einf\u00fcgen (falls Kamera/Scan nicht klappt)</summary><textarea id="pin" placeholder="VB1:\u2026"></textarea><button data-p="${act}">${lab}</button></details>`;
+    const pasteBox=(lab,act)=>`<details ${err?'open':''}><summary>Code als Text einf\u00fcgen (falls das Scannen nicht möglich ist)</summary><textarea id="pin" placeholder="VB1:\u2026"></textarea><button data-p="${act}">${lab}</button></details>`;
     const codeBox=`<details><summary>Code als Text anzeigen / kopieren</summary><textarea id="codeTxt" readonly>${h(code)}</textarea><button data-p="copy">Code kopieren</button></details>`;
     const useQr=(p,lab)=>err?`<div class="row"><button data-p="${p}">${lab}</button></div>`:'';
     if(step==='menu'||step==='connected'){b=menu()}
@@ -337,7 +337,7 @@ const SYNC=(()=>{
       const g=G(),sets=setsOf(g).length;
       b=`${E}<div class="row qrbar">${sets>1?`<div class="seg"><button data-p="qrall" class="${outAll?'on':''}">Ganzes Spiel</button><button data-p="qrset" class="${outAll?'':'on'}">Nur Satz ${g.set} (schneller)</button></div>`:''}<button data-p="qrslow" class="${outSlow?'on':''}">Langsamer wechseln</button></div>
         <canvas id="qrc" class="qrc" role="img" aria-label="QR-Code mit dem Spielstand"></canvas><p class="inf" id="qrn">Wird erzeugt \u2026</p>
-        <p class="inf">Am zweiten Ger\u00e4t: <b>Koppeln \u2192 Stand scannen</b> und auf den Code halten, bis alle Teile da sind. Display hell stellen.</p>`;
+        <p class="inf">Am zweiten Ger\u00e4t: <b>Koppeln \u2192 Stand scannen</b> und auf den Code halten, bis alle Teile übertragen sind. Display hell stellen.</p>`;
     }else if(step==='qrScan'){
       b=`<p>Kamera auf den Code des Erfassungsger\u00e4ts halten.</p>${E}<div id="qrmsg"></div><video id="vid" class="sq"></video><div id="qrprog"></div><div class="row"><button data-p="menu">Zur\u00fcck</button></div>`;
     }else if(step==='hostOffer'){

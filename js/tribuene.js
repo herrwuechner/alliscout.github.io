@@ -29,16 +29,17 @@ function vTrib(g,P){const{st,sv,L,Rr,on,dfl,labs,toB,tempo,nbs,calls,rw,type,K}=
  court=`<div class='stage'><div class='ct rot'>${courtSvg(1)}${nextMark(g,L,1)}${chips(g,1)}${balls(g.srv,'',L)}<div class='tl l'>${esc(teamOf(g,L).name)}</div><div class='tl r'>${esc(teamOf(g,Rr).name)}</div><canvas id='ov' data-rot='1'></canvas></div></div>`,
  choose=`<div class='topt'>${pick}${tempo||nbs||calls?`<div class='optrow'>${tempo}${nbs}${calls}</div>`:''}${type}</div>`;
  if(TPORT.matches){
-  /* Hochformat: Stand schmal ueber dem Feld, links die Wertungen (Mitte auf Netzhoehe), rechts Baenke am Netz, Hinweis und Knoepfe */
+  /* Hochformat: Stand schmal ueber dem Feld, links die Wertungen (Mitte auf Netzhoehe), rechts Baenke am Netz, Hinweis und
+     Knoepfe untereinander. Seiten und Beenden liegen links und rechts vom Stand, weg von den haeufigen Knoepfen */
   const half=(k,pf,r)=>`<div class='fteam${r?' r':''}${sv==k?' srv':''}'><i style='background:${tcol(teamOf(g,k)).hx}'></i><b>${pf} ${esc(teamOf(g,k).name)}</b><small>L${lno(g.rot[k])}</small>${toB(k)}</div>`,
    ext=!!(o.set||o.nb||o.call);
   return`<div class='live trib tport${ext?' ext':''}'>
- <div class='fscore'>${half(Rr,'▲')}<div class='fpts'>${sv==Rr?BALL:''}<span class='sc'>${g.sc[Rr]}</span><small>Satz ${g.set}</small><span class='sc'>${g.sc[L]}</span>${sv==L?BALL:''}</div>${half(L,'▼',1)}</div>
+ <div class='feck'>${K.side}</div><div class='feck r'>${K.end}</div><div class='fscore'>${half(Rr,'▲')}<div class='fpts'>${sv==Rr?BALL:''}<span class='sc'>${g.sc[Rr]}</span><small>Satz ${g.set}</small><span class='sc'>${g.sc[L]}</span>${sv==L?BALL:''}</div>${half(L,'▼',1)}</div>
  ${court}
  <div class='tpan fl'><div class='fa o'>${type}</div>${rateHtml(labs,on,dfl)}<div class='fa u'>${typ2(type)}</div></div>
- <div class='fr'><div class='fh o'><div class='tools2 fbt two'>${K.brief}${K.side}${K.kor}${K.end}</div>${tempo||nbs||calls?`<div class='optrow'>${tempo}${nbs}${calls}</div>`:ext?'':tickHtml(g,3)}${bench(g,Rr)}</div>
+ <div class='fr'><div class='fh o'><div class='tools2 fbt two'>${K.brief}${K.kor}</div>${tempo||nbs||calls?`<div class='optrow'>${tempo}${nbs}${calls}</div>`:ext?'':tickHtml(g,3)}${bench(g,Rr)}</div>
   <div class='fh u'>${bench(g,L)}${guideBar(g,rw?Object.assign({},P,{tx:`<small>Du bewertest:</small><br>${rw}${P.det?'<br>'+P.det:''}`}):P)}
-   <div class='tools2 fbt'>${K.sub}${K.lib}${K.sf}${K.und}</div></div></div></div>`}
+   <div class='tools2 fbt'>${st==0?K.sf.replace('fehler','&shy;fehler'):''}${K.sub}${K.lib}${K.und}</div></div></div></div>`}
  return`<div class='live trib${left?' lefty':''}'>${side}${court}
  <div class='tpan'>${guideBar(g,P)}
   ${choose}

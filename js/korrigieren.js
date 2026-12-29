@@ -74,8 +74,8 @@ function replay(g,steps,rec){const ini=g.ini||{},lu0=startLU(g),st0=copy(g.sst||
 /* Aeltere Saetze einmal durchrechnen, damit sie ein Protokoll bekommen */
 const withJr=g=>g.jr?g:replay(g,toSteps(g,legacyJr(g)),g.pts).x;
 const jText=(g,j)=>{const t=teamOf(g,j.k||'H'),n=x=>pName(t,x),tn=esc(t.name);
- return j.t=='sub'?`Wechsel ${tn}: ${n(j.inn)} für ${n(j.out)}`:j.t=='lsub'?`Wechsel ${tn}: Libero raus, ${n(j.inn)} rein`:j.t=='to'?`Auszeit ${tn}`
- :j.t=='rot'?`Rotation ${tn} ${j.v>0?'vor':'zurück'} (von Hand)`:j.t=='srv'?`Aufschlag an ${esc(teamName(g,j.v))} (von Hand)`:j.t=='lib'?`Libero ${tn}: ${j.op=='out'?'raus':n(j.n)+(j.op=='swap'?' tauscht':' rein')}`
+ return j.t=='sub'?`Wechsel ${tn}: ${n(j.inn)} für ${n(j.out)}`:j.t=='lsub'?`Wechsel ${tn}: Libero ausgewechselt, ${n(j.inn)} eingewechselt`:j.t=='to'?`Auszeit ${tn}`
+ :j.t=='rot'?`Rotation ${tn} ${j.v>0?'vor':'zurück'} (von Hand)`:j.t=='srv'?`Aufschlag an ${esc(teamName(g,j.v))} (von Hand)`:j.t=='lib'?`Libero ${tn}: ${j.op=='out'?'ausgewechselt':n(j.n)+(j.op=='swap'?' getauscht':' eingewechselt')}`
  :j.t=='lmove'?`Libero ${tn}: ${n(j.n)} umgesetzt`:j.t=='lose'?`Libero ${tn}: ${n(j.n)} ausgefallen`:j.t=='plan'?`Libero-Einsatz ${tn} geändert`:j.t=='side'?'Seitenwechsel':j.t};
 
 /* ---------- Oberflaeche zum Korrigieren ---------- */
@@ -83,7 +83,7 @@ const canFix=g=>!!(g&&(g.slu||(g.hist&&g.hist[0])||!g.ev.length));
 const winE=e=>winOf(e)||(e.act=='B'&&e.res=='/'?opp(e.k):'');
 const S2R={'#':'=','+':'-','!':'!','/':'/','-':'+'};
 /* Der Aufschlag wird beim Erfassen aus der Annahme abgeleitet und hat darum keine eigene Tastenreihe */
-const RL_S=[['#','Ass'],['+','Druck'],['!','Ok'],['-','Leicht'],['/','Überpass'],['=','Fehler']];
+const RL_S=[['#','Ass'],['+','Positiv'],['!','Eingeschränkt'],['-','Negativ'],['/','Überpass'],['=','Fehler']];
 const sname=(g,k)=>esc(teamName(g,k)),kl=k=>k=='H'?'H':'G';
 function korOpen(id){const g=S.games.find(x=>x.id==id);if(!g)return;if(UI.peek){msg='Zum Korrigieren zuerst „In meine Spiele übernehmen“.';return}if(!canFix(g)){msg='Dieser Satz hat keine Startaufstellung und kann nicht nachträglich korrigiert werden.';return}
  UI.kor={id,undo:[],ed:null,sub:null,start:null,wasDone:!!g.done,fromSe:!!UI.se};UI.se=null;UI.brief=null;UI.sub=0;UI.pm=UI.lpp=null;pend={}}
@@ -149,7 +149,7 @@ function korSubHtml(d){const g=d.g,u=UI.kor.sub,sc=korScores(d.steps),pre=replay
  nm=n=>pName(t,n),sel=(f,list,cur)=>`<select data-kf='${f}'><option value='0'>wählen …</option>${list.map(n=>`<option value='${n}' ${n==cur?'selected':''}>${nm(n)}</option>`).join('')}</select>`;
  return`<h3>Wechsel nachtragen <small>Satz ${g.set}</small></h3><div class='row'>${seg('ksubk',[['H',sname(g,'H')],['A',sname(g,'A')]],u.k)}</div>
  <div class='kform'><span>Ab wann?</span><select data-kf='at'>${d.steps.map((s,i)=>s.j?'':`<option value='${i}' ${i==u.at?'selected':''}>ab dem Ballwechsel bei ${sc[i].before.H}:${sc[i].before.A}</option>`).join('')}<option value='${d.steps.length}' ${u.at==d.steps.length?'selected':''}>ab jetzt (${pre.sc.H==d.x.sc.H&&pre.sc.A==d.x.sc.A?d.x.sc.H+':'+d.x.sc.A:'Ende'})</option></select>
- <span>Raus</span>${sel('out',on,u.out)}<span>Rein</span>${sel('inn',u.out?bank.filter(n=>!subCheck(pre,u.k,u.out,n).err):bank,u.inn)}</div>
+ <span>Ausgewechselt</span>${sel('out',on,u.out)}<span>Eingewechselt</span>${sel('inn',u.out?bank.filter(n=>!subCheck(pre,u.k,u.out,n).err):bank,u.inn)}</div>
  <label class='tgl'><input type='checkbox' data-kf='re' ${u.re?'checked':''}> Aktionen der ausgewechselten Spielerin ab dann der eingewechselten zuschreiben</label>
  <div class='row kfoot'><button class='on' data-a='ksubgo'>Übernehmen</button><button data-a='kcan'>Abbrechen</button></div>`}
 function korStartHtml(d){const g=d.g,u=UI.kor.start,k=u.k,lu=startLU(g)[k],t=teamOf(g,k),st=(g.sst||g.st)[k],nm=n=>pName(t,n),bank=t.players.map(p=>p.n).filter(n=>!lu.includes(n)),
