@@ -1,5 +1,5 @@
 /* AlliScout · Grundlagen: Zustand, Speichern, Symbole, Feldzeichnung */
-const APP_NAME='AlliScout',APP_VER='1.1';
+const APP_NAME='AlliScout',APP_VER='1.3';
 
 const $=s=>document.querySelector(s),KEY="vbscout1";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -56,6 +56,16 @@ const RZ={1:1,2:2,3:3,4:4,5:5,6:6,7:5,8:6,9:1},CM={4:[1.5,1.5],3:[1.5,4.5],2:[1.
 const sw=()=>{try{if(tab=='setup'&&UI.su)return UI.su.sw?1:0;const g=G();return g&&g.sw?1:0}catch(e){return 0}},FL=()=>0,r2=v=>+v.toFixed(2),cn=(...v)=>(sw()!=FL()?v.map((c,i)=>(i%2?11:20)-c):v).map(r2);
 const posC=(k,d,l)=>k=='H'?[10-d,1+l]:[10+d,10-l];
 const pos=(k,d,l)=>{const q=posC((k=='H')!=!!sw()?'H':'A',d,l);return FL()?[20-q[0],11-q[1]]:q};
+/* Unterfelder: gespeichert wird seit der ersten Version mit eigenen Kennungen (A vorn links, C hinten rechts).
+   Angezeigt und exportiert wird die uebliche Benennung: A hinten rechts, B vorn rechts, C vorn links, D hinten links */
+const SZL={A:'C',C:'A'},szl=s=>SZL[s]||s||'';
+/* Aufschlag-Startzone: die Grundlinie in fuenf Abschnitten, von links aus Sicht der Mannschaft 5, 7, 6, 9, 1 */
+const srvZone=(x,y)=>[5,7,6,9,1][Math.max(0,Math.min(4,(x<10?y-1:10-y)/1.8|0))];
+/* Stift geht vor: der aufliegende Handballen darf keinen Strich beginnen, uebernehmen oder beenden.
+   cur = laufender Strich {id,type,t} oder null; ein Strich ohne Lebenszeichen gilt nach 8 Sekunden als beendet */
+const PEN={t:0};
+const penOk=(e,cur)=>{const now=Date.now(),busy=cur&&now-cur.t<8000;if(e.pointerType=='pen'){PEN.t=now;return!busy||cur.type!='pen'}return!busy&&!(e.pointerType=='touch'&&now-PEN.t<1200)};
+const sameP=(e,cur)=>{if(e.pointerType=='pen')PEN.t=Date.now();if(!cur||e.pointerId!=cur.id)return false;cur.t=Date.now();return true};
 const zctr=(k,z,s,c)=>{const m=ZM[z]||[1,1],o=SO[s]||[0,0];return(c?posC:pos)(k,m[0]*3+1.5+o[0],m[1]*3+1.5+o[1])};
 const geo=(x,y)=>{if(FL()){x=20-x;y=11-y}const cx=x-1,cy=y-1,lf=cx<9,k=(lf!=!!sw())?'H':'A',d=lf?9-cx:cx-9,l=lf?cy:9-cy,cl=v=>Math.min(8.99,Math.max(0,v)),dd=cl(d),ll=cl(l);return{k,out:d<0||d>9||l<0||l>9,z:[[4,3,2],[7,8,9],[5,6,1]][dd/3|0][ll/3|0],s:[['A','B'],['D','C']][dd%3>=1.5?1:0][ll%3>=1.5?1:0]}};
 const mkx=(o,q)=>{const a=geo(o[0],o[1]),b=geo(q[0],q[1]);return{p:cn(o[0],o[1],q[0],q[1]),to:b.out?0:b.z,ts:b.out?'':b.s,ot:b.out?1:0,fz:a.z,fs:a.s}};
@@ -79,7 +89,8 @@ function snap(g){g.upd=Date.now();g.hist.push(JSON.stringify({nj:(g.jr||[]).leng
 function undo(){const g=G();if(!g||!g.hist.length)return;g.upd=Date.now();const s=JSON.parse(g.hist.pop());
  Object.assign(g,{lu:s.lu,rot:s.rot,sc:s.sc,srv:s.srv,subs:s.subs,to:s.to,ph:s.ph,lib:s.lib,sw:s.sw,st:s.st||g.st,libs:s.libs||undefined,lp:s.lp||undefined,lhold:s.lhold||undefined,lr:s.lr||undefined,lout:s.lout||undefined,pair:s.pair||{},lpick:s.lpick||undefined,sd:s.sd||0,done:0,q:[],hint:''});
  g.ev.length=Math.min(g.ev.length,s.ne);g.pts.length=Math.min(g.pts.length,s.np);if(g.jr&&s.nj!=null)g.jr.length=Math.min(g.jr.length,s.nj)}
-function courtSvg(){let s=COURTSVG+`<g fill='#fff' fill-opacity='.18' font-size='1.5' text-anchor='middle' dominant-baseline='central'>`;for(const t of['H','A'])for(let z=1;z<=9;z++){const p=zctr(t,z,'');s+=`<text x='${p[0]}' y='${p[1]}'>${z}</text>`}return s+'</g></svg>'}
+function courtSvg(rot){let s=COURTSVG+`<g fill='#fff' fill-opacity='.18' font-size='1.5' text-anchor='middle' dominant-baseline='central'>`;for(const t of['H','A'])for(let z=1;z<=9;z++){const p=zctr(t,z,'');s+=`<text x='${p[0]}' y='${p[1]}'${rot?` transform='rotate(90 ${p[0]} ${p[1]})'`:''}>${z}</text>`}
+ s+='</g>';return rot?s.replace("viewBox='0 0 20 11' preserveAspectRatio='none'>","viewBox='0 0 11 20' preserveAspectRatio='none'><g transform='translate(0 20) rotate(-90)'>")+'</g></svg>':s+'</svg>'}
 function aggG(g){if(g.vir)return g;const gs=S.games.filter(x=>(x.m||x.id)==(g.m||g.id));return{...g,ev:gs.flatMap(evQ),pts:gs.flatMap(x=>x.pts),sc:{H:gs.reduce((a,x)=>a+x.sc.H,0),A:gs.reduce((a,x)=>a+x.sc.A,0)},ns:gs.length}}
 /* ---------- v5: Bank, Wechsel per Drag and drop, Spielerauswahl ---------- */
 const BALL=`<svg class='ball' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><defs><clipPath id='blc'><circle cx='50' cy='50' r='47'/></clipPath><radialGradient id='blg' cx='36%' cy='30%' r='78%'><stop offset='0' stop-color='#fff' stop-opacity='.5'/><stop offset='.4' stop-color='#fff' stop-opacity='0'/><stop offset='.8' stop-color='#000' stop-opacity='.06'/><stop offset='1' stop-color='#000' stop-opacity='.32'/></radialGradient></defs><g clip-path='url(#blc)'><rect width='100' height='100' fill='#f6f6f3'/><g transform='rotate(0 50 50)'><path d='M50 50C52 28 70 8 104 4L104 30C84 30 64 38 50 50Z' fill='#e2262f'/><path d='M50 50C64 38 84 30 104 30L104 56C84 54 64 56 50 50Z' fill='#12975b'/></g><g transform='rotate(120 50 50)'><path d='M50 50C52 28 70 8 104 4L104 30C84 30 64 38 50 50Z' fill='#e2262f'/><path d='M50 50C64 38 84 30 104 30L104 56C84 54 64 56 50 50Z' fill='#12975b'/></g><g transform='rotate(240 50 50)'><path d='M50 50C52 28 70 8 104 4L104 30C84 30 64 38 50 50Z' fill='#e2262f'/><path d='M50 50C64 38 84 30 104 30L104 56C84 54 64 56 50 50Z' fill='#12975b'/></g><g fill='none' stroke='#6d7b73' stroke-width='.7' stroke-opacity='.7'><path transform='rotate(0 50 50)' d='M50 50C52 28 70 8 104 4M50 50C64 38 84 30 104 30M50 50C84 54 64 56 104 56'/><path transform='rotate(120 50 50)' d='M50 50C52 28 70 8 104 4M50 50C64 38 84 30 104 30M50 50C84 54 64 56 104 56'/><path transform='rotate(240 50 50)' d='M50 50C52 28 70 8 104 4M50 50C64 38 84 30 104 30M50 50C84 54 64 56 104 56'/></g><rect width='100' height='100' fill='url(#blg)'/></g><circle cx='50' cy='50' r='47' fill='none' stroke='#5b6b63' stroke-width='1.6'/></svg>`;

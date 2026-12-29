@@ -13,7 +13,7 @@ function dragHit(d,x,y){const inside=(e,m)=>{const r=e.getBoundingClientRect();r
   if(bench)return{el:bench,k:bk,kind:'bench'};
   let best=null,bd=1e9;all('#v .pc.slot').forEach(e=>{const r=e.getBoundingClientRect(),q=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(q<bd&&q<r.width*.95){bd=q;best=e}});
   return best?{el:best,k:suSide(best.dataset.key),kind:'slot',z:+best.dataset.z}:null}
- if(d.t=='bench'){const cv=document.getElementById('ov');if(!cv||!inside(cv,0))return null;const r=cv.getBoundingClientRect(),px=(x-r.left)/r.width*20,py=(y-r.top)/r.height*11;let best=null,bd=2.1;
+ if(d.t=='bench'){const cv=document.getElementById('ov');if(!cv||!inside(cv,0))return null;const[px,py]=ovXY(cv,x,y);let best=null,bd=2.1;
   for(const c of CHIPS){const q=Math.hypot(c.x-px,c.y-py);if(q<bd){bd=q;best=c}}
   return best?{el:document.querySelector(`#v .pc[data-k='${best.k}'][data-n='${best.n}']`),k:best.k,kind:'chip',n:best.n}:null}
  if(!bench)return null;const card=all('#v .bench .bn').find(c=>inside(c,2));return{el:card||bench,k:bk,kind:card?'card':'bench',n:card?+card.dataset.n:0}}
@@ -42,7 +42,7 @@ function dragMove(d,x,y,touch){const h=dragHit(d,x,y),v=dragVerdict(d,h);let e=d
  document.querySelectorAll('.dropok,.dropbad').forEach(q=>q.classList.remove('dropok','dropbad'));if(h&&h.el&&(v.ok||v.bad))h.el.classList.add(v.bad?'dropbad':'dropok');
  const g=d.t[0]=='s'?null:G(),t=(g?teamOf(g,d.k):UI.su&&suT(UI.su,d.k))||{},lib=d.t=='slib'||(g&&isLib(g,d.k,d.n)),c=tcol(lib?{col:lcolOf(t)}:t);
  e.className=touch?'touch':'';e.innerHTML=`<b style='background:${c.hx};color:${c.tx}'>${d.n}</b>${v.ok||v.bad?`<span class='${v.bad?'no':v.warn?'wa':'ok'}'>${esc(v.bad||v.ok)}</span>`:''}`;
- const w=e.offsetWidth/2,s=e.querySelector('span');e.style.left=x+'px';e.style.top=y+'px';if(s){const half=s.offsetWidth/2;s.style.left='calc(50% + '+Math.round(Math.max(half+4-x,Math.min(0,innerWidth-4-half-x)))+'px)'}}
+ const s=e.querySelector('span');e.style.left=x+'px';e.style.top=y+'px';if(s){const half=s.offsetWidth/2;s.style.left='calc(50% + '+Math.round(Math.max(half+4-x,Math.min(0,innerWidth-4-half-x)))+'px)'}}
 document.addEventListener('pointerdown',e=>{DRAG.eat=false;if(e.button>0||DRAG.s)return;const t=e.target;if(!t.closest||t.closest('[data-a=star]'))return;
  const el=t.closest('#v .bn[data-a=pick],#v .pc.slot,#v .lslot,#v .bn[data-a=bpick]');if(!el)return;const s=dragSrc(el);if(s)DRAG.s=Object.assign(s,{x:e.clientX,y:e.clientY,id:e.pointerId,on:0,touch:e.pointerType=='touch'})});
 document.addEventListener('pointermove',e=>{const d=DRAG.s;if(!d||e.pointerId!=d.id)return;if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)return;d.on=1;d.el.classList.add('dragsrc')}e.preventDefault();dragMove(d,e.clientX,e.clientY,d.touch)},{passive:false});

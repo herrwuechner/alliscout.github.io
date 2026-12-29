@@ -1,13 +1,44 @@
 /* AlliScout · CSV, DVW, ZIP, Dateinamen, Speichern und Oeffnen */
 /* ---------- Export ---------- */
 function csv(g){const q=v=>'"'+String(v).replace(/"/g,'""')+'"',t0=g.ev.length?g.ev[0].t:0;
- return'\ufeff'+['Satz;Zeit;Sekunden;Team;Nr;Name;Aktion;Bewertung;Startzone;Zielzone;Art;Laeufer;Tempo;Blockspielerinnen;Mitte laeuft;Block-Abpraller'].concat(g.ev.map(e=>[e.set,new Date(e.t).toISOString(),Math.round((e.t-t0)/1000),teamOf(g,e.k).name,e.pl,pn(g,e.k,e.pl),AL7[e.act]||e.act,e.res,e.fz?e.fz+(e.fs||''):e.z,e.to?e.to+(e.ts||''):'',e.act=='S'||e.act=='A'?TYL[e.ty||(e.act=='S'?'F':'h')]:'',lno(e.r),e.tp||'',e.nb==null?'':e.nb,e.call?CALLN[e.call]:'',e.d?(e.d[2]<1||e.d[2]>19||e.d[3]<1||e.d[3]>10?'Aus':(e.d[2]<10)==(e.k=='H')?'eigenes Feld':'gegnerisches Feld'):''].map(q).join(';'))).join('\n')}
-function dvwG(g0){const g=aggG(g0),h=T(g.h),a=T(g.a),L=['[3DATAVOLLEYSCOUT]','FILEFORMAT: 2.0','GENERATOR-DAY: '+new Date().toISOString(),'GENERATOR-IDP: '+APP_NAME,'MODES: '+depthText(covSets(g0)),'[3MATCH]',new Date().toLocaleDateString('de')+';;;;','[3TEAMS]',`${h.id};${h.name};${g.sc.H};;`,`${a.id};${a.name};${g.sc.A};;`];
- [['H',h],['A',a]].forEach(([k,t])=>{L.push('[3PLAYERS-'+k+']');t.players.forEach((p,i)=>L.push(`${k=='H'?0:1};${i+1};${p.n};;;;${p.name};;;${p.pos=='S'?'Z':p.pos};;`))});
- L.push('[3SCOUT]');let cur=0;const sc={H:0,A:0};
- let hold='';g.ev.forEach((e,i)=>{if(e.set!=cur){cur=e.set;sc.H=sc.A=0;L.push('**'+cur+'set')}
-  if(e.act!='P')L.push(`${e.k=='H'?'*':'a'}${pad(e.pl)}${e.act}${e.res}~~~${e.fz||e.z||''}${e.fs||''}${e.to||''}${e.ts||''}`);if(e.pt){sc[e.pt]++;hold=`${e.pt=='H'?'*':'a'}p${pad(sc.H)}:${pad(sc.A)}`}
-  /* der Block nach einem Punktangriff gehoert noch zum selben Ballwechsel */const n=g.ev[i+1];if(hold&&!(e.act=='A'&&n&&n.act=='B'&&!n.pt&&n.set==e.set)){L.push(hold);hold=''}});return L.join('\n')}
+ return'\ufeff'+['Satz;Zeit;Sekunden;Team;Nr;Name;Aktion;Bewertung;Startzone;Zielzone;Art;Laeufer;Tempo;Blockspielerinnen;Mitte laeuft;Block-Abpraller'].concat(g.ev.map(e=>[e.set,new Date(e.t).toISOString(),Math.round((e.t-t0)/1000),teamOf(g,e.k).name,e.pl,pn(g,e.k,e.pl),AL7[e.act]||e.act,e.res,e.fz?e.fz+szl(e.fs):e.z,e.to?e.to+szl(e.ts):'',e.act=='S'||e.act=='A'?TYL[e.ty||(e.act=='S'?'F':'h')]:'',lno(e.r),e.tp||'',e.nb==null?'':e.nb,e.call?CALLN[e.call]:'',e.d?(e.d[2]<1||e.d[2]>19||e.d[3]<1||e.d[3]>10?'Aus':(e.d[2]<10)==(e.k=='H')?'eigenes Feld':'gegnerisches Feld'):''].map(q).join(';'))).join('\n')}
+/* DVW nach dem Aufbau echter Data-Volley-Dateien. Code je Aktion: Team, Nummer, Grundtechnik, Art, Bewertung,
+   Kombination (2) und Zielzuspiel (1) leer, Startzone, Zielzone, Unterfeld, Schlagart, Zahl der Blockspielerinnen */
+const DVS={F:'H',J:'M',T:'Q'},DVA={'1':'Q','2':'M',H:'H',P:'M'},DVH={h:'H',s:'P',t:'T'},DVROLE={L:1,AA:2,D:3,MB:4,S:5};
+const dvt=s=>String(s??'').replace(/[;\r\n]+/g,' ').trim(),dv2=n=>String(n).padStart(2,'0');
+function dvwG(g0){const g=aggG(g0),h=T(g.h),a=T(g.a),sets=setsOf(g0),now=new Date(),L=[];
+ const day=t=>{const d=new Date(t);return dv2(d.getMonth()+1)+'/'+dv2(d.getDate())+'/'+d.getFullYear()},hms=t=>{const d=new Date(t);return dv2(d.getHours())+'.'+dv2(d.getMinutes())+'.'+dv2(d.getSeconds())};
+ const md=matchDay(g0),y=+season(md).slice(0,4),won=k=>sets.filter(x=>x.done&&x.sc[k]>x.sc[opp(k)]).length;
+ L.push('[3DATAVOLLEYSCOUT]','FILEFORMAT: 2.0',`GENERATOR-DAY: ${day(now)} ${hms(now)}`,`GENERATOR-IDP: ${APP_NAME}`,`GENERATOR-PRG: ${APP_NAME}`,`GENERATOR-REL: ${APP_VER}`,
+  '[3MATCH]',`${day(md)};;${y}/${y+1};;;;;;1;1;Z;0;`,';;;;;;;;',
+  '[3TEAMS]',`${h.id};${dvt(h.name)};${won('H')};;;16777215;`,`${a.id};${dvt(a.name)};${won('A')};;;16777215;`,
+  '[3MORE]',';;;;;;',';;;','[3COMMENTS]',`${depthText(covSets(g0))};;;;`,'[3SET]');
+ for(let i=0;i<5;i++){const x=sets[i];if(!x||!x.pts.length){L.push('True;;;;;;');continue}
+  const sc={H:0,A:0},mid={};x.pts.forEach(q=>{sc[q.w]++;for(const n of[8,16,21])if(!mid[n]&&sc[q.w]==n)mid[n]=sc.H+'-'+sc.A});
+  const ts=x.ev.map(e=>e.t).filter(Boolean);L.push(`True;${mid[8]||''};${mid[16]||''};${mid[21]||''};${x.sc.H}-${x.sc.A};${ts.length?Math.round((Math.max(...ts)-Math.min(...ts))/60000):''};`)}
+ /* Kader: Trikotnummer, laufende Nummer, Startposition je Satz (* = eingewechselt) */
+ let no=0;[['H',h],['A',a]].forEach(([k,t])=>{L.push('[3PLAYERS-'+(k=='H'?'H':'V')+']');t.players.forEach(p=>{const sp=[0,1,2,3,4].map(i=>{const x=sets[i];if(!x)return'';const z=((startLU(x)||{})[k]||[]).indexOf(p.n);return z>0?z:x.ev.some(e=>e.k==k&&e.pl==p.n)?'*':''});
+   L.push([k=='H'?0:1,p.n,++no,...sp,`${t.id}-${p.n}`,dvt(p.name)||'#'+p.n,'','',p.pos=='L'?'L':'',DVROLE[p.pos]||'','False','','',''].join(';'))})});
+ L.push('[3ATTACKCOMBINATION]','[3SETTERCALL]','[3WINNINGSYMBOLS]','=~~~#~~~=~~~~~~~=/~~#~~~=/~~#~~~=~~~~~~~=~~~~~~~=~~~~~~~','[3RESERVE]','[3SCOUT]');
+ sets.forEach((x,si)=>{if(!x.ev.length)return;const nr=x.set||si+1,pos={H:1,A:1},rot={},score={H:0,A:0};
+  for(const k of['H','A']){const e=x.ev.find(e=>e.k==k&&e.r!=null);rot[k]=x.pts[0]?x.pts[0].r[k]:e?e.r:0;pos[k]=lno(rot[k])}
+  const row=(code,t)=>{const c=Array(27).fill('');c[0]=code;c[7]=hms(t);c[8]=nr;c[9]=pos.H;c[10]=pos.A;L.push(c.join(';'))};
+  const t0=x.ev[0].t;for(const[k,m]of[['H','*'],['A','a']]){const st=((x.sst||x.st||{})[k])||0;if(st)row(`${m}P${dv2(st)}>LUp`,t0);row(`${m}z${pos[k]}>LUp`,t0)}
+  let ri=0,serve={type:'H',from:''},atk='H',hold=null;
+  x.ev.forEach((e,i)=>{
+   /* Rotation dieses Ballwechsels: aus der Punktfolge, sonst aus der Aktion selbst */
+   for(const[k,m]of[['H','*'],['A','a']]){const r=x.pts[ri]?x.pts[ri].r[k]:e.k==k&&e.r!=null?e.r:rot[k];if(r!=rot[k]){rot[k]=r;pos[k]=lno(r);row(`${m}z${pos[k]}`,e.t)}}
+   if(e.act!='P'){const m=e.k=='H'?'*':'a',A=e.act=='A',S=e.act=='S',R=e.act=='R';let type;
+    if(S){type=DVS[e.ty||'F'];serve={type,from:e.fz||''}}else if(R)type=serve.type;else if(A){type=DVA[e.tp]||'H';atk=type}else if(e.act=='E')type=DVA[e.tp]||'H';else type=atk;
+    const start=(S||A)?e.fz||'~':R?serve.from||'~':'~',end=(S||R||A)?e.to||'~':e.act=='B'&&[2,3,4].includes(e.z)?e.z:'~',sub=(S||R||A)&&end!='~'?szl(e.ts)||'~':'~';
+    row(`${m}${dv2(e.pl)}${e.act}${type}${e.res||'#'}~~~${start}${end}${sub}${A?DVH[e.ty||'h']||'~':'~'}${A&&e.nb!=null?e.nb:'~'}`.replace(/~+$/,''),e.t)}
+   if(e.pt){score[e.pt]++;ri++;hold={code:`${e.pt=='H'?'*':'a'}p${dv2(score.H)}:${dv2(score.A)}`,t:e.t}}
+   /* der Block nach einem Punktangriff gehoert noch zum selben Ballwechsel */
+   const n=x.ev[i+1];if(hold&&!(e.act=='A'&&n&&n.act=='B'&&!n.pt)){row(hold.code,hold.t);hold=null}});
+  if(x.done){const c=Array(27).fill('');c[0]=`**${nr}set`;c[7]=hms(x.ev[x.ev.length-1].t);c[8]=nr;L.push(c.join(';'))}});
+ return L.join('\n')}
+/* Data Volley erwartet den Windows-Zeichensatz und Windows-Zeilenenden */
+function winBytes(s){const t=s.replace(/\n/g,'\r\n'),out=new Uint8Array(t.length);for(let i=0;i<t.length;i++){let c=t.charCodeAt(i);if(c>255){const b=t[i].normalize('NFD').charCodeAt(0);c=b<256?b:63}out[i]=c}return out}
 function matchJson(g){return JSON.stringify({app:'alliscout',version:APP_VER,modes:opt(),rfd:S.rfd||{},rfd62:S.rfd62||{},teams:[T(g.h),T(g.a)],games:setsOf(g).map(x=>({...x,hist:[],q:[]}))})}
 function sheetHtml(g){return`<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'><title>AlliScout Spielbericht ${esc(teamName(g,'H'))} - ${esc(teamName(g,'A'))}</title><style>@page{size:A4 landscape;margin:8mm}body{margin:0;font:12px 'Barlow Semi Condensed',Arial,sans-serif;color:#000}.np{display:none}${VBLCSS}</style></head><body>${sheet(g)}</body></html>`}
 /* ZIP (ohne Kompression) */
@@ -60,7 +91,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!(t&&t.tagName=='INPUT
 function vExp(){const g=G();if(!g)return`<div class='pad'>Kein Spiel aktiv.</div>`;const o=UI.out;
  return`<div class='pad'><div class='np'>${msg?`<p class='msg'>${esc(msg)}</p>`:''}<h3>Spiel</h3><p class='bkline'>${isSaved(setsOf(g))?`<em class='bkst ok'>als Datei gesichert</em>`:`<em class='bkst no'>noch nicht gesichert</em> Am besten gleich „Spiel sichern“ antippen.`}</p><div class='row'><button class='on' data-a='zipx'>${ic('export')}Spiel sichern (alles als ZIP)</button><button data-a='print'>${ic('print')}Statistikbogen als PDF</button><button data-a='share'>${ic('sync')}Teilen (AirDrop)</button></div>
  ${det('exp','Einzelne Dateien',`<div class='row'><button data-a='gjson'>Spieldatei (JSON)</button><button data-a='dvw'>DVW <em class='xp'>experimentell</em></button><button data-a='csv'>CSV-Rohdaten</button><button data-a='bogen'>Statistikbogen (HTML)</button></div><p class='fine'>Die ZIP-Datei enthält alle diese Dateien und die Kader.</p>`)}
- <p class='fine'>Auf iPad und iPhone öffnet sich beim Sichern das Teilen-Menü: „In Dateien sichern“ wählen. Für das PDF im Druckdialog als PDF sichern. Dateinamen: Saison_Datum_Heim_vs_Gast. ${APP_NAME} ${APP_VER}</p></div>
+</div>
  <div class='rep ${o&&o.kind=='rep'?'show':''}'>${o&&o.kind=='rep'?sheet(g):''}</div></div>`}
 
 const readText=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=no;r.readAsText(f)});

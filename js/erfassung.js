@@ -65,7 +65,7 @@ function srvRec(g,rr){const s=pend.k,r=opp(s),x=pend.x,sr=R2S[rr];
 
 /* ---------- Geometrie / Raster ---------- */
 function snapLab(d,l){const zi=Math.min(2,d/3|0),zj=Math.min(2,l/3|0),zone=[[4,3,2],[7,8,9],[5,6,1]][zi][zj],i=Math.round(d/.75),j=Math.round(l/.75);
- if(i%2&&j%2)return zone+[['A','B'],['D','C']][(d%3)>=1.5?1:0][(l%3)>=1.5?1:0];
+ if(i%2&&j%2)return zone+[['C','B'],['D','A']][(d%3)>=1.5?1:0][(l%3)>=1.5?1:0];
  if(i%4==2&&j%4==2)return String(zone);return'Kreuz bei '+zone}
 function snapDL(d,l){const u=.75;d=Math.min(9,Math.max(u,d));l=Math.min(9,Math.max(0,l));let i=Math.round(d/u),j=Math.round(l/u);
  if((i+j)%2){const c=[[i+1,j],[i-1,j],[i,j+1],[i,j-1]].filter(q=>q[0]>=1&&q[0]<=12&&q[1]>=0&&q[1]<=12).map(q=>({q,e:Math.hypot(q[0]*u-d,q[1]*u-l)})).sort((a,b)=>a.e-b.e)[0];i=c.q[0];j=c.q[1]}
@@ -154,7 +154,7 @@ function atBlock(x,y){const l=pend.act=='A'&&pend.x&&pend.ln;if(!l||!opt().blk||
  const cy=l[2]==l[0]?l[1]:l[1]+(l[3]-l[1])*(10-l[0])/(l[2]-l[0]);
  return Math.hypot(x-10,y-cy)<=2.5||Math.hypot(x-l[2],y-l[3])<=1.8}
 const dSide=b=>b.out?'out':b.k==pend.k?'own':'opp';
-const dWhere=z=>z.side=='out'?'ins Aus':z.side=='own'?'zurück ins eigene Feld ('+z.z+z.s+')':'ins Feld dahinter ('+z.z+z.s+')';
+const dWhere=z=>z.side=='out'?'ins Aus':z.side=='own'?'zurück ins eigene Feld ('+z.z+szl(z.s)+')':'ins Feld dahinter ('+z.z+szl(z.s)+')';
 function setDefl(x0,y0,x1,y1){const b=geo(x1,y1);pend.dl=[x0,y0,x1,y1];pend.d=cn(x0,y0,x1,y1);pend.dz={side:dSide(b),k:b.k,z:b.z,s:b.s}}
 /* Nach einem Abpraller bleiben nur zwei Ausgaenge: Ball tot oder Ball wird gespielt */
 const dRates=()=>{const z=pend.dz;return z.side=='out'?[['#','Block-Aus'],[z.k==pend.k?'!':'-','Noch erreicht']]:z.side=='opp'?[['#','Punkt'],['-','Abgewehrt']]:[['/','Blockpunkt'],['!','Gesichert']]};
@@ -162,7 +162,7 @@ function ovEnd(x0,y0,x1,y1){const g=G();if(!g||g.done)return;msg='';UI.rfl=null;
  if(g.ph=='A'&&atBlock(x0,y0)&&Math.hypot(x1-x0,y1-y0)>.6){UI.bp=null;setDefl(x0,y0,x1,y1);render();return}
  /* Linie bis zum Block, die knapp vor dem Netz endet: zaehlt als am Netz */
  if(g.ph=='A'&&opt().blk&&(x0-10)*(x1-10)>0&&Math.abs(x1-10)<=1&&Math.abs(x0-10)>Math.abs(x1-10)+.5)x1=x0<10?10.15:9.85;
- const a=geo(x0,y0),b=geo(x1,y1),c0=chipAt(x0,y0),rch=!!(c0&&g.ph!='A'&&!pend.sv&&!UI.bp&&c0.k!=g.srv),ov=$('#ov'),slop=ov?22/(ov.getBoundingClientRect().width/20):.6,far=Math.hypot(x1-x0,y1-y0)>(rch?Math.max(.5,slop):1.2),o=opt();if(far)UI.bp=null;
+ const a=geo(x0,y0),b=geo(x1,y1),c0=chipAt(x0,y0),rch=!!(c0&&g.ph!='A'&&!pend.sv&&!UI.bp&&c0.k!=g.srv),ov=$('#ov'),slop=ov?22/(Math.max(ov.getBoundingClientRect().width,ov.getBoundingClientRect().height)/20):.6,far=Math.hypot(x1-x0,y1-y0)>(rch?Math.max(.5,slop):1.2),o=opt();if(far)UI.bp=null;
  if(!far){const c=chipAt(x0,y0);
   if(UI.bp){const q=UI.bp;UI.bp=null;if(!c)msg='Bitte auf ein Trikot tippen.';else if(c.k!=q.k)msg='Das ist die andere Mannschaft.';else moveIn(g,q.k,q.n,c.n);save();render();return}
   if(c){if(pend.sv&&c.k!=pend.k)pend.rl=c.n;
@@ -179,7 +179,7 @@ function ovEnd(x0,y0,x1,y1){const g=G();if(!g||g.done)return;msg='';UI.rfl=null;
    if(pl)UI.rfl={t:tm.id,m:q.m,r:q.r,z:c.z,key,v,old,nm:pl.name||'#'+c.n};msg='Annahmeposition für '+tm.name+', Läufer '+lno(q.r)+(q.m=='62'?' (6-2)':'')+' gespeichert ('+sp.lab+').';if(UI.rfl)UI.rfl.txt=msg}
   save();render();return}
  if(g.ph!='A'){const s=g.srv;if(b.k==s){msg='Aufschlag: Linie ins gegnerische Feld ziehen.';render();return}
-  const so=[(((s=='H')!=!!sw())!=!!FL())?.5:19.5,Math.min(10,Math.max(1,y0))],x=Object.assign(mkx(so,[x1,y1]),{ty:(o.ty&&UI.sty)||'F'});
+  const so=[(((s=='H')!=!!sw())!=!!FL())?.5:19.5,Math.min(10,Math.max(1,y0))],x=Object.assign(mkx(so,[x1,y1]),{ty:(o.ty&&UI.sty)||'F',fz:srvZone(so[0],so[1]),fs:''});
   if(b.out){snap(g);core(g,s,g.lu[s][1],'S','=',0,x,{aw:1});pend={};chkSet(g);msg='Aufschlag aus = Fehler';save();render();return}
   const rc=nearChip(opp(s),x1,y1,4);
   pend={act:'S',sv:1,k:s,pl:g.lu[s][1],rl:rc?rc.n:(g.lu[opp(s)][RZ[x.to]]||0),x,ln:[so[0],so[1],x1,y1]};render();return}
@@ -189,24 +189,29 @@ function ovEnd(x0,y0,x1,y1){const g=G();if(!g||g.done)return;msg='';UI.rfl=null;
  const zi=g.lu[a.k].indexOf(pl),role=g.lib&&g.lib[a.k]&&g.lib[a.k].n==pl?'L':roleAt(g,a.k,zi);
  const tp=o.set?(zi==1||zi>=5?'2':(role=='MB'?'1':'H')):'';
  pend={act:'A',k:a.k,pl,x,ln:[x0,y0,x1,y1],to:x.to,role,tp};render()}
-function bindOv(){const c=$('#ov');if(!c)return;const R=c.getBoundingClientRect();const dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));c.width=Math.round(R.width*dpr);c.height=Math.round(R.height*dpr);const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const cw={width:R.width,height:R.height},f=R.width/20,h=R.height/11,M=e=>[(e.clientX-R.left)/R.width*20,(e.clientY-R.top)/R.height*11];
- const L=(p,col,gh,ty,df)=>{x.clearRect(0,0,R.width,R.height);HNT(x,cw);
+/* Drehen oder Groessenaenderung: die Zeichenflaeche neu anpassen */
+let _ovRz=0;window.addEventListener('resize',()=>{clearTimeout(_ovRz);_ovRz=setTimeout(()=>{if(tab=='live'&&!VIEW)bindOv();if(document.querySelector('canvas[data-s]'))heat()},200)});
+function bindOv(){const c=$('#ov');if(!c)return;const R=c.getBoundingClientRect();const dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));c.width=Math.round(R.width*dpr);c.height=Math.round(R.height*dpr);const x=c.getContext('2d'),rot=!!c.dataset.rot;
+ /* Gezeichnet wird immer im Querformat-Feld (20 x 11). Gedreht liegt dessen linke Seite unten, die Schrift bleibt aufrecht */
+ const cw=rot?{width:R.height,height:R.width}:{width:R.width,height:R.height},f=cw.width/20,h=cw.height/11,M=e=>ovXY(c,e.clientX,e.clientY),
+  turn=()=>rot?x.setTransform(0,-dpr,dpr,0,0,R.height*dpr):x.setTransform(dpr,0,0,dpr,0,0),scr=(X,Y)=>rot?[Y,R.height-X]:[X,Y],flat=()=>x.setTransform(dpr,0,0,dpr,0,0);turn();
+ const L=(p,col,gh,ty,df)=>{x.clearRect(0,0,cw.width,cw.height);HNT(x,cw);
   if(gh){const q=pos(gh.k,gh.d,gh.l),rr=Math.min(f,h)*.75;x.save();x.strokeStyle='#003781';x.lineWidth=3;x.setLineDash([6,4]);x.beginPath();x.arc(q[0]*f,q[1]*h,rr,0,7);x.stroke();x.setLineDash([]);x.fillStyle='#003781';x.beginPath();x.arc(q[0]*f,q[1]*h,5,0,7);x.fill();
-   x.font='700 '+Math.round(h*.6)+'px "Barlow Semi Condensed",sans-serif';x.textAlign='center';const tw=x.measureText(gh.lab).width+14;x.fillStyle='#003781';x.fillRect(q[0]*f-tw/2,q[1]*h-rr-h*.85,tw,h*.7);x.fillStyle='#fff';x.fillText(gh.lab,q[0]*f,q[1]*h-rr-h*.3);x.restore();return}
+   flat();const c0=scr(q[0]*f,q[1]*h);x.font='700 '+Math.round(h*.6)+'px "Barlow Semi Condensed",sans-serif';x.textAlign='center';const tw=x.measureText(gh.lab).width+14;x.fillStyle='#003781';x.fillRect(c0[0]-tw/2,c0[1]-rr-h*.85,tw,h*.7);x.fillStyle='#fff';x.fillText(gh.lab,c0[0],c0[1]-rr-h*.3);x.restore();return}
   if(!p)return;
   if(df){DR(x,[p[0],p[1],df[0],df[1]],f,h,ty,1);DFL(x,df,f,h);return}
   DR(x,p,f,h,ty);
   const gg=G();if(gg&&gg.ph=='A'&&!pend.sv&&Math.hypot(p[2]-p[0],p[3]-p[1])>.6){const a=geo(p[0],p[1]),b=geo(p[2],p[3]),nc=nearChip(a.k,p[0],p[1],.7),n=pend.act=='A'?pend.pl:nc&&!(gg.lib&&gg.lib[a.k]&&gg.lib[a.k].n==nc.n)?nc.n:attacker(gg,a.k,a.z),
-   tag=(t,px,py)=>{x.save();x.font='700 '+Math.max(13,Math.round(h*.52))+'px "Barlow Semi Condensed",sans-serif';x.textAlign='center';x.textBaseline='middle';const w=x.measureText(t).width+12,bh=Math.max(18,h*.68),X=Math.min(cw.width-w/2-2,Math.max(w/2+2,px*f)),Y=Math.max(bh/2+2,py*h-h*.9);x.fillStyle='#0b1b2e';x.fillRect(X-w/2,Y-bh/2,w,bh);x.fillStyle='#fff';x.fillText(t,X,Y+1);x.restore()};
-   if(a.k!=b.k){tag('aus '+a.z+a.s+(n?' · #'+n:''),p[0],p[1]);if(!b.out)tag(b.z+b.s,p[2],p[3])}}};
- let s=null,dc=null,cc=null,bd=null,df=false;const off=e=>{const r=c.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom},base=()=>L(pend.ln,(pend.x&&TYC[pend.x.ty])||'#fff',null,pend.act=='A'&&pend.x?pend.x.ty:'',pend.act=='A'&&pend.dl);base();
- c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);s=M(e);const g=G();dc=(g&&g.ph!='A'&&!pend.sv&&!UI.bp)?chipAt(s[0],s[1]):null;if(dc&&dc.k==g.srv)dc=null;cc=chipAt(s[0],s[1]);bd=null;
+   tag=(t,px,py)=>{x.save();flat();x.font='700 '+Math.max(13,Math.round(h*.52))+'px "Barlow Semi Condensed",sans-serif';x.textAlign='center';x.textBaseline='middle';const w=x.measureText(t).width+12,bh=Math.max(18,h*.68),at=scr(px*f,py*h),X=Math.min(R.width-w/2-2,Math.max(w/2+2,at[0])),Y=Math.max(bh/2+2,at[1]-h*.9);x.fillStyle='#0b1b2e';x.fillRect(X-w/2,Y-bh/2,w,bh);x.fillStyle='#fff';x.fillText(t,X,Y+1);x.restore()};
+   if(a.k!=b.k){tag('aus '+a.z+szl(a.s)+(n?' · #'+n:''),p[0],p[1]);if(!b.out)tag(b.z+szl(b.s),p[2],p[3])}}};
+ let s=null,dc=null,cc=null,bd=null,df=false,cur=null;const off=e=>{const r=c.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom},base=()=>L(pend.ln,(pend.x&&TYC[pend.x.ty])||'#fff',null,pend.act=='A'&&pend.x?pend.x.ty:'',pend.act=='A'&&pend.dl);base();
+ c.onpointerdown=e=>{if(!penOk(e,cur))return;if(cur){dragEnd();base()}cur={id:e.pointerId,type:e.pointerType,t:Date.now()};c.setPointerCapture(e.pointerId);s=M(e);const g=G();dc=(g&&g.ph!='A'&&!pend.sv&&!UI.bp)?chipAt(s[0],s[1]):null;if(dc&&dc.k==g.srv)dc=null;cc=chipAt(s[0],s[1]);bd=null;
   /* Abpraller: am Netz stehen die Blockerinnen, der Strich darf sie nicht zur Bank ziehen */df=!!(g&&g.ph=='A'&&atBlock(s[0],s[1]));if(df)cc=null};
- c.onpointermove=e=>{if(!s)return;const m=M(e);
+ c.onpointermove=e=>{if(!sameP(e,cur)||!s)return;const m=M(e);
   if(df){if(Math.hypot(m[0]-s[0],m[1]-s[1])>.3)L(pend.ln,(pend.x&&TYC[pend.x.ty])||'#fff',null,pend.x.ty,[s[0],s[1],m[0],m[1]]);return}
   if(cc&&off(e)){const d={t:'chip',k:cc.k,n:cc.n};if(dragHit(d,e.clientX,e.clientY)){bd=d;L(null,'');dragMove(d,e.clientX,e.clientY,e.pointerType=='touch');return}}
   if(bd){bd=null;dragEnd()}
   if(dc){if(geo(m[0],m[1]).k==dc.k){const gg=G(),cur=fm(gg,dc.k,dc.z),t0=tc(s[0],s[1]),t=tc(m[0],m[1]),sp=snapDL(cur[0]+t.d-t0.d,cur[1]+t.l-t0.l);L(null,'',{k:dc.k,d:sp.d,l:sp.l,lab:sp.lab})}else L(null,'')}else{const gg=G(),ty=gg&&gg.ph=='A'?(UI.aty||'h'):(UI.sty||'F');L([s[0],s[1],m[0],m[1]],TYC[ty],null,gg&&gg.ph=='A'?ty:'')}};
- c.onpointerup=e=>{if(!s)return;const m=M(e),o=s,q=cc&&off(e)?{t:'chip',k:cc.k,n:cc.n}:null,h=q&&dragHit(q,e.clientX,e.clientY);s=null;dc=null;cc=null;bd=null;dragEnd();
+ c.onpointerup=e=>{if(!sameP(e,cur)||!s)return;cur=null;const m=M(e),o=s,q=cc&&off(e)?{t:'chip',k:cc.k,n:cc.n}:null,h=q&&dragHit(q,e.clientX,e.clientY);s=null;dc=null;cc=null;bd=null;dragEnd();
   /* Auf Touch folgt noch ein Klick an derselben Stelle: er darf in keinem neu geoeffneten Fenster landen */DRAG.eat=true;
-  if(h){msg='';dragDrop(q,h);save();render();return}ovEnd(o[0],o[1],m[0],m[1])};c.onpointercancel=()=>{s=null;dc=null;cc=null;bd=null;dragEnd()};}
+  if(h){msg='';dragDrop(q,h);save();render();return}ovEnd(o[0],o[1],m[0],m[1])};c.onpointercancel=e=>{if(!sameP(e,cur))return;cur=null;s=null;dc=null;cc=null;bd=null;dragEnd();base()};}

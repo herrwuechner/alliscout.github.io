@@ -11,18 +11,18 @@ await E(()=>{opt().ty=0;save()});await p.reload();await w(500);ok('selbst ausgeb
 await E(async()=>{importR(await (await fetch('testdaten/Testspiel_teams.json')).text());const[h,a]=S.teams.map(t=>t.id);setProf('ll');UI.dlg=null;UI.su=suNew(h,a);tab='setup';render();A7.start0(null,{});save();render()});await w(300);
 const pt=(x,y)=>E(([x,y])=>{const r=document.getElementById('ov').getBoundingClientRect();return[r.left+x/20*r.width,r.top+y/11*r.height]},[x,y]);
 const line=async(a,b)=>{const s=await pt(...a),t=await pt(...b);await p.mouse.move(...s);await p.mouse.down();await p.mouse.move((s[0]+t[0])/2,(s[1]+t[1])/2);await p.mouse.move(...t);await p.mouse.up();await w()};
-const dock=()=>E(()=>[...document.querySelectorAll('.tydock .th:not(.off) button.on')].map(x=>x.textContent));
+const dock=()=>E(()=>[...document.querySelectorAll('.ttype button.on')].map(x=>x.textContent));
 ok('Einfach: Knoepfe sichtbar, Float vorgewaehlt',(await dock()).includes('Float'),await dock());
 await line([.6,8],[15,6]);await p.screenshot({path:'v10_einfach.png'});await p.click("#v .rate2 [data-v='+']");await w();
 await line([15,8.5],[4,8]);ok('Angriff: Hart vorgewaehlt',(await dock()).includes('Hart'),await dock());await p.click("#v .rate2 [data-v='#']");await w();
 let ev=await E(()=>G().ev.map(e=>e.act+(e.ty||'')));ok('ohne Antippen: Float und Hart gespeichert',ev.includes('SF')&&ev.includes('Ah'),ev);
 /* Abweichung antippen */
-const srv=await E(()=>(G().srv=='H')!=!!sw()?'H':'A');await line(srv=='H'?[.6,8]:[19.4,3],srv=='H'?[15,6]:[5,5]);await p.locator(".tydock .th:not(.off) button[data-v='J']").first().click();await w();await p.click("#v .rate2 [data-v='+']");await w();
-const att=srv=='H'?'A':'H';await line(att=='H'?[5,2.5]:[15,8.5],att=='H'?[16,3]:[4,8]);await p.locator(".tydock .th:not(.off) button[data-v='t']").first().click();await w();await p.click("#v .rate2 [data-v='#']");await w();
+const srv=await E(()=>(G().srv=='H')!=!!sw()?'H':'A');await line(srv=='H'?[.6,8]:[19.4,3],srv=='H'?[15,6]:[5,5]);await p.locator(".ttype button[data-v='J']").first().click();await w();await p.click("#v .rate2 [data-v='+']");await w();
+const att=srv=='H'?'A':'H';await line(att=='H'?[5,2.5]:[15,8.5],att=='H'?[16,3]:[4,8]);await p.locator(".ttype button[data-v='t']").first().click();await w();await p.click("#v .rate2 [data-v='#']");await w();
 ev=await E(()=>G().ev.map(e=>e.act+(e.ty||'')));ok('angetippt: Jump-Float und Tipp gespeichert',ev.includes('SJ')&&ev.includes('At'),ev);
 ok('CSV nennt die Art',await E(()=>{const t=csv(aggG(G()));return/"Float"/.test(t)&&/"Hart"/.test(t)&&/"Jump-Float"/.test(t)&&/"Tipp"/.test(t)}));
 /* Schalter aus: keine Knoepfe, Float und Hart zaehlen trotzdem */
-await E(()=>{opt().ty=0;UI.sty='J';UI.aty='t';save();render()});await w();ok('Schalter aus: keine Art-Knoepfe',await E(()=>!document.querySelector('.tydock')));
+await E(()=>{opt().ty=0;UI.sty='J';UI.aty='t';save();render()});await w();ok('Schalter aus: keine Art-Knoepfe',await E(()=>!document.querySelector('.ttype')));
 {const n0=await E(()=>G().ev.length),sv=await E(()=>(G().srv=='H')!=!!sw()?'H':'A');await line(sv=='H'?[.6,8]:[19.4,3],sv=='H'?[15,6]:[5,5]);await p.click("#v .rate2 [data-v='+']");await w();const at=sv=='H'?'A':'H';await line(at=='H'?[5,2.5]:[15,8.5],at=='H'?[16,3]:[4,8]);await p.click("#v .rate2 [data-v='#']");await w();
  const nw=await E(n=>G().ev.slice(n).filter(e=>e.act=='S'||e.act=='A').map(e=>e.act+e.ty),n0);ok('Schalter aus: Float und Hart gespeichert',nw.join()=='SF,Ah',nw)}
 await E(()=>{opt().ty=1;save();render()});

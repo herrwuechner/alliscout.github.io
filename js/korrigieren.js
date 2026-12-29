@@ -50,7 +50,7 @@ function replay(g,steps,rec){const ini=g.ini||{},lu0=startLU(g),st0=copy(g.sst||
   if(st.j){doJ(st.j);continue}
   if(over==1){say('Der Satz wäre schon bei '+x.sc.H+':'+x.sc.A+' beendet gewesen.');over=2}
   if(rec){const p=rec[ri];if(p&&p.r){setSrv(x,p.s);for(const k of['H','A'])for(let i=0;i<6&&x.rot[k]!=p.r[k];i++)rotBy(x,k,1)}}
-  let prev='',at=-1,later=null;
+  let at=-1;
   const evs=st.ev.filter(it=>it.j||it.act!='E');
   const push=e=>{const z=x.lu[e.k].indexOf(e.pl);Object.assign(e,{s:x.srv,r:x.rot[e.k],set:x.set,z:z>0?z:0});x.ev.push(e)};
   const scored=()=>{const w=st.w;if(!w||at<0)return;x.ev[at].pt=w;award(x,w);x.q=[];if(!over&&finished())over=1};

@@ -4,7 +4,7 @@ Volleyball-Scouting für die Trainerbank. Aufschlag, Annahme, Angriff, Block und
 
 AlliScout ist eine Web-App (PWA) für iPad, iPhone, Android und Desktop-Browser. Nach dem ersten Laden funktioniert sie **ohne Internet**, alle Daten bleiben auf dem eigenen Gerät.
 
-**Version 1.1** · Stand 27.12.2026 · [Versionshistorie](#versionshistorie)
+**Version 1.3** · Stand 29.12.2026 · [Versionshistorie](#versionshistorie)
 
 Was als *experimentell* gekennzeichnet ist, hängt von Netz, Kamera oder fremden Programmen ab und ist noch nicht unter echten Bedingungen bestätigt.
 
@@ -12,19 +12,24 @@ Was als *experimentell* gekennzeichnet ist, hängt von Netz, Kamera oder fremden
 
 **Vorbereiten**
 - Teams mit Nummer, Name und Position (Z, AA, MB, D, L), Trikotfarben, „Unsere Mannschaft“
-- Spiel-Setup: Startaufstellung ziehen oder antippen, Libero-Plan, eine oder zwei Zuspielerinnen (6-2), Spielformat (2 oder 3 Gewinnsätze, 25 oder 20 Punkte, Entscheidungssatz bis 15)
+- Schnellanlage: alle Trikotnummern in eine Zeile tippen, Namen sind freiwillig
+- Spiel-Setup: Startaufstellung ziehen oder antippen, Libero-Plan, eine oder zwei Zuspielerinnen (6-2), Spielformat (Best of 3 oder Best of 5, 25 oder 20 Punkte, Entscheidungssatz bis 15)
 - Annahme-Aufstellung je Läufer: allgemein, je Team oder an eine Spielerin gebunden
 
 **Erfassen**
 - Aufschlag und Angriff als Linie, Zonen 1–9 mit Unterfeldern A–D
+- Mit Finger oder Stift. Schreibt der Stift, zählt der aufliegende Handballen nicht
+- Die Feldhälfte, von der die nächste Linie erwartet wird, ist in der Trikotfarbe gerahmt; der Hinweis sagt, wessen Aktion du bewertest
 - Ball am Block: eine zweite Linie zeigt, wohin er abprallt (Profil Fortgeschritten)
 - Rotation, Läufer, Aufschlagrecht, Libero und Satzende führt die App selbst
 - Wechsel mit Regelprüfung, auch die außergewöhnliche Auswechslung nach dem 6. Wechsel
-- Auszeiten, Coach-Info für Auszeit und Satzpause
+- Auszeiten: 15 Sekunden lang die Heatmaps des Gegners, dazu Coach-Info für Auszeit und Satzpause
 - Rückgängig und nachträgliches Korrigieren jedes Ballwechsels
+- *Experimentell:* [Tribünen-Ansicht](#tribünen-ansicht-experimentell) zum Scouten von hinter dem Feld
 
 **Auswerten**
-- Heatmaps für Angriff und Aufschlag (Kill und Ass grün, Fehler rot, Rest grau)
+- Heatmaps für Angriff und Aufschlag: Farbfläche für die Ziele, darüber die Linien (Kill und Ass grün, Fehler rot, Rest grau)
+- Aufschlag im Satz in der Reihenfolge der nächsten Aufschlägerinnen, mit dem Läufer, gegen den sie aufschlagen
 - Statistikbogen, Effizienz, Zuspielverteilung, Radar
 - Spielerinnen vergleichen (Tabelle, Direktvergleich, Verlauf)
 - Teamanalyse über mehrere Spiele, fürs eigene Team oder den Gegner
@@ -39,12 +44,13 @@ Was als *experimentell* gekennzeichnet ist, hängt von Netz, Kamera oder fremden
 - *Experimentell:* live mitlesen im gemeinsamen WLAN
 
 **Lernen**
-- Grundlagen, geführtes Üben am Spielfeld, Bewertungstrainer, Checkliste fürs erste Spiel
+- [Scouting lernen](#scouting-lernen): Grundlagen, geführtes Üben, drei Übungen auf dem Spielfeld, Bewertungstrainer, Checkliste fürs erste Spiel
+- Kurzhilfe unter **?** mit häufigen Fragen
 
 ## Erste Schritte
 
 1. App installieren (siehe [Installieren](#installieren-und-aktualisieren)).
-2. **Start → Teams und Kader:** beide Mannschaften anlegen.
+2. **Start → Teams und Kader:** beide Mannschaften anlegen. Am schnellsten geht **Viele auf einmal anlegen**.
 3. **Neues Spiel:** Aufstellung, Libero und ersten Aufschlag wählen, Satz starten.
 4. Scouten. Ein Fehler? **Rückgängig** oder **Korrigieren**.
 5. Nach dem Spiel **Spiel sichern (alles als ZIP)**.
@@ -63,6 +69,42 @@ Zum Ausprobieren liegen unten auf der Startseite drei Testspiele. Beim Laden wer
 | Strafpunkt (rote Karte) | **Korrigieren → Stand jetzt anpassen** |
 | Seiten wechseln | **Seiten** |
 | Spiel vorzeitig beenden | **Beenden** |
+
+## Scouting lernen
+
+Startseite → **Scouting lernen**. Nichts davon verändert gespeicherte Spiele.
+
+| Übung | So geht sie |
+|---|---|
+| Grundlagen lesen | Zonen, Ballwechsel, Bewertungen, Rotation und Libero |
+| Üben am Spielfeld | Geführt: Die App sagt jeden Schritt an |
+| Linien treffen | Die App nennt Zonen, du ziehst die Linie. Drei Stufen (Aufschlag, Angriff, Zonen mit A bis D), je 10 Aufgaben mit Zeit |
+| Zuschauen und nachzeichnen | Ein Ball fliegt übers Feld, danach zeichnest du seinen Weg. Drei Geschwindigkeiten, Abweichung in Metern |
+| Bewertungstrainer | Situationen lesen und bewerten |
+| Ballwechsel selbst erfassen | Sechs Ballwechsel auf dem echten Erfassungsfeld ohne Anleitung. Die App zeigt danach, was stimmt. **Ansehen** spielt den Weg des Balls ab |
+
+Die besten Ergebnisse merkt sich das Gerät.
+
+## Tribünen-Ansicht (*experimentell*)
+
+Für das Scouten von der Tribüne hinter dem Feld, zum Beispiel beim ersten Spiel eines Doppelspieltags mit zwei fremden Mannschaften. Das Feld steht hochkant: Das Netz liegt quer, eine Mannschaft unten bei dir, die andere oben.
+
+**Einschalten:** Zahnrad → Einstellungen → **Tribünen-Ansicht**. Nur dort, und nur für dieses Gerät.
+
+| Bereich | Inhalt |
+|---|---|
+| Hochkant, über dem Feld | Stand und Auszeiten, schmal |
+| Hochkant, links | Bewertung, ihre Mitte auf Höhe des Netzes; Aufschlag- oder Angriffsart darüber und darunter |
+| Hochkant, rechts | Bänke oberhalb und unterhalb des Netzes, Hinweis, wen du bewertest, außen die übrigen Knöpfe |
+| Quer | Stand und Bank auf der einen, Hinweis, Bewertung und Knöpfe auf der anderen Seite |
+
+- Unten steht die Mannschaft, die im Spiel-Setup links steht. Tauschen mit dem Pfeil-Knopf im Setup oder mit **Seiten** beim Erfassen.
+- War es eine andere Spielerin, ihr Trikot auf dem Feld antippen.
+- Im Querformat sitzt das Bedienfeld rechts oder links, wie es zur Hand passt (in den Einstellungen).
+- Gespeichert wird dasselbe wie in der normalen Ansicht, die Auswertung bleibt unverändert.
+- Am meisten Platz hat das Feld auf dem **iPad 13 Zoll hochkant**.
+- Quer und auf kleineren iPads geht es auch, mit kleinerem Feld.
+- Die Übungen **Linien treffen**, **Zuschauen und nachzeichnen** und **Ballwechsel selbst erfassen** zeigen das Feld ebenso gedreht. Nur die geführte Übung bleibt in der normalen Ansicht.
 
 ## Ball am Block
 
@@ -219,13 +261,56 @@ Sicherungen und Exporte enthalten Namen und Trikotnummern:
 - Noch nicht in der Halle erprobt.
 - An echten Geräten noch nicht bestätigt: Ziehen mit dem Finger, Drucken und PDF, ZIP-Download, AirDrop, Video, Bildschirm-an. Antippen geht immer als Ersatz zum Ziehen.
 - *Live mitlesen* ist *experimentell*: bisher nur in einem Heimnetz erfolgreich.
+- Die Tribünen-Ansicht ist *experimentell*: noch nicht in der Halle und nicht an echten Geräten erprobt.
 - Der DVW-Export ist *experimentell*: noch nicht in einem Zielprogramm geprüft.
+- Die Hochkant-Ansicht und das Erfassen mit Stift sind noch nicht an einem echten iPad erprobt.
 - Die iOS-App ([Anleitung](ios-auslieferung/ANLEITUNG.md)) ist vorbereitet, aber noch nie gebaut worden.
 - Wohin der Ball vom Block abprallt, steht in der CSV, nicht in der DVW-Datei.
 - Nur ein Gerät erfasst, das zweite liest nur.
 - Die App nur in einem Fenster oder Tab öffnen.
 
 ## Versionshistorie
+
+### 1.3 (29.12.2026)
+
+Pflegeversion: gleicher Funktionsumfang wie 1.2, aufgeräumt.
+
+*Behoben*
+- Die Listen in der Kurzhilfe sind wieder lesbar (in der letzten 1.2 weiß auf blau und abgeschnitten)
+
+*Aufgeräumt*
+- Tribünen-Ansicht quer: Der Hinweis, wen du bewertest, steht nur noch einmal da
+- Der Knopf „Wechsel“ zeigt keine Zahl mehr, der Stand steht an der Bank
+- Kurzhilfe an die neue Aufteilung angepasst
+- Alle Erfassungsansichten benutzen dieselben Bausteine; ungenutzter Code und ungenutzte Gestaltungsregeln entfernt
+
+### 1.2 (28./29.12.2026)
+
+*Neu*
+- **Tribünen-Ansicht** (*experimentell*): Erfassen von hinter dem Feld, mit quer liegendem Netz und eigenem Bedienfeld, eigens angeordnet für das iPad 13 Zoll hochkant
+- **Scouting lernen** mit drei neuen Übungen auf dem Spielfeld: Linien treffen, Zuschauen und nachzeichnen, Ballwechsel selbst erfassen
+
+- **Auszeit** zeigt 15 Sekunden lang die Heatmaps des Gegners
+- **Heatmaps** mit Farbfläche, feineren Linien, Position der Spielerin und Aufschlag in der Reihenfolge der nächsten Aufschlägerinnen samt Läufer
+- **Querformat** neu aufgeteilt: Hinweis in einer Zeile über dem Feld, Bewertung mittig darunter, schmale Bank, größeres Feld
+- **Hochkant** neu aufgeteilt: Feld und Bewertung groß, Bank als schmale Leiste
+- **Stift:** Schreibt der Stift, zählt der aufliegende Handballen nicht
+- **Schnellanlage** für Kader: alle Trikotnummern in eine Zeile, Libero und Zuspiel getrennt
+- **Häufige Fragen** in der Kurzhilfe
+
+*Verständlicher*
+- Die Tasten für die Art von Aufschlag und Angriff stehen fest bei der Bewertung statt in den Feldecken
+- Bei der Bewertung steht, wessen Aktion bewertet wird; die Feldhälfte der nächsten Linie ist in der Trikotfarbe gerahmt
+- **Rückgängig** verwirft zuerst eine noch nicht bewertete Linie und nennt, was entfernt wurde
+- In den Übungen ist das Feld größer
+- „Best of 5 (3 Gewinnsätze)“, „Libero: wer und für wen“, „2. Zuspielerin (nur 6-2)“
+- Kurs „Scouting lernen“ mit neuen Erklärungen und einem Bild der Erfassung; Erklärtexte vom Bildschirm in die Hilfe verlegt
+
+*Behoben*
+- Nach dem Scrollen oder Drehen des Geräts landet die gezogene Linie wieder genau unter dem Finger
+- Die Unterfelder A und C waren vertauscht. Gespeicherte Spiele zeigen jetzt die richtigen Buchstaben
+- Die Startzone beim Aufschlag richtet sich nach der Stelle hinter der Grundlinie (1, 9, 6, 7 oder 5)
+- DVW-Export (*experimentell*) neu aufgebaut, mit Windows-Zeichensatz und Windows-Zeilenenden
 
 ### 1.1 (27.12.2026)
 
@@ -294,6 +379,8 @@ Erste Beta: Erfassung mit Linien und Zonen, Rotation und Libero, Profile, Statis
 - [ ] Sichern, Sicherung laden und PDF auf iPad und iPhone
 - [ ] Stand-Übertragung iPad–iPhone in der Halle
 - [ ] Live mitlesen an einem zweiten Router
+- [ ] Tribünen-Ansicht einen Satz lang von der Tribüne aus benutzt
+- [ ] Ein Satz hochkant mit dem Stift erfasst
 - [ ] Video vom iPad und iPhone laden, zuordnen, abspielen
 - [ ] Eine zweite Person kommt mit „Scouting lernen“ allein zurecht
 - [ ] Mit dem Verein geklärt: Name der App, Spielerinnendaten, Impressum
@@ -330,12 +417,13 @@ Sollen sie bei jedem Hochladen auf GitHub laufen: im Repository *Add file → Cr
 | `js/kern.js` | Zustand, Speichern, Symbole, Feldzeichnung |
 | `js/regeln.js` | Rotation, Libero, Wechsel, Satzende |
 | `js/erfassung.js`, `js/feld.js`, `js/ziehen.js` | Eingabe, Spielfeld, Ziehen |
+| `js/tribuene.js` | Tribünen-Ansicht |
 | `js/start.js`, `js/spiele.js`, `js/assistent.js` | Startseite, Spiele verwalten, Spiel-Setup |
 | `js/korrigieren.js` | Nachträgliches Korrigieren |
 | `js/statistik.js`, `js/berichte.js`, `js/video.js` | Auswertung, Satzverlauf und Bögen, Video |
 | `js/export.js` | Dateien sichern und laden |
 | `js/koppeln.js` | QR-Code und Live |
-| `js/lernen.js`, `js/hilfe.js` | Lernbereich, Kurzhilfe |
+| `js/lernen.js`, `js/uebungen.js`, `js/hilfe.js` | Lernbereich, Übungen auf dem Spielfeld, Kurzhilfe |
 | `js/aktionen.js`, `js/boot.js` | Knöpfe und Neuzeichnen, Start |
 | `js/nativ.js` | Sichern und Drucken in der iOS-App |
 | `recht.html` | Impressum und Datenschutzerklärung |

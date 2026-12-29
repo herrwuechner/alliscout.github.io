@@ -148,7 +148,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:12px;break-inside:avoid}t
 #printroot .rcols{grid-template-columns:1fr 1fr}#printroot .rgrid{grid-template-columns:repeat(4,1fr)}#printroot .rcard{font-size:11px}#printroot .rtiles{grid-template-columns:repeat(6,1fr)}#printroot .rruns{columns:2}}`;document.head.appendChild(s)}catch(e){}})();
 
 /* Was wird gerade gezeigt? Liefert Titel und Inhalt, fuer Bildschirm, Drucker und Datei gleich */
-function repCurrent(){const g0=SG();if(!g0||!reportable(g0))return null;const kind=g0.vir?'geg':UI.stT;
+function repCurrent(){const g0=SG();if(!g0||!reportable(g0))return null;
  if(UI.sv=='verl'&&!g0.vir)return{title:matchBase(G()||g0)+'_Satzverlauf',body:flowHtml(g0)};
  if(UI.sv!='rep')return null;
  const d=repData(g0,g0.vir?'H':UI.stT),base=safeN((g0.vir?fstem():matchBase(G()||g0))+'_'+(UI.bx=='sp'?'Spielerinnenbogen':'Gegnerblatt')+'_'+d.name);

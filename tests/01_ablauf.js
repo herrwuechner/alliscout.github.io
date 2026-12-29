@@ -10,7 +10,7 @@ const {chromium}=require('playwright');
  // Tutorial komplett mit echten Zeigereingaben
  await click("[data-v='learn'].tile");await shot('02_lernen');
  await click("[data-a='tutgo']");await click("[data-a='tutnx']");await shot('03_tut_aufschlag');
- await drag(19.5,8,4.2,5.5);await click(".tydock:visible button[data-v='J']");await shot('04_tut_annahme');
+ await drag(19.5,8,4.2,5.5);await click(".ttype button[data-v='J']");await shot('04_tut_annahme');
  await click("[data-a='res'][data-v='+']");await shot('05_tut_angriff');await drag(9.1,2.9,16,8.8);await shot('05b_tut_zone');await click("[data-a='tutnx']");await click("[data-a='res'][data-v='#']");await click("[data-a='tutnx']");
  await drag(.5,8.5,15.5,5.5);await click("[data-a='res'][data-v='#']");await drag(11.5,8.5,4,3);await click("[data-a='res'][data-v='-']");await drag(8.5,8.5,17.5,2.5);await click("[data-a='res'][data-v='=']");
  await click("[data-a='undo']");await drag(8.5,8.5,17.5,2.5);await click("[data-a='res'][data-v='#']");await shot('06_tut_coach');

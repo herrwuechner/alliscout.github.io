@@ -7,7 +7,7 @@ const HANDY={W:'390',H:'844'};
 const TESTS=[['01_ablauf',['.']],['02_libero_ziehen',['.']],['03_libero_regeln'],['04_wechsel'],['05_wechsel_richtigstellen'],['06_zwei_liberos'],
  ['07_korrigieren_beenden'],['08_neu_durchrechnen',['60']],['09_dateinamen'],['10_spiele_und_kader'],['11_menues'],['12_block'],['13_standardwerte'],
  ['14_erfassungstiefe'],['15_testspiele'],['16_qr'],['17_live'],['18_nach_dem_spiel'],['18_nach_dem_spiel',[],HANDY],['19_mehrere_spiele'],
- ['20_video_abgleich'],['20_video_abgleich',[],HANDY],['21_app_huelle'],['22_offline'],['23_simulation',['12','16'],{},1],
+ ['20_video_abgleich'],['20_video_abgleich',[],HANDY],['21_app_huelle'],['22_offline'],['25_tribuene',['.']],['26_uebungen',['.']],['27_zonen_dvw'],['28_heatmaps_auszeit',['.']],['23_simulation',['12','16'],{},1],
  ['24_zufall',['7','1180','820'],{},1],['24_zufall',['11','390','844'],{},1]];
 
 const server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';
